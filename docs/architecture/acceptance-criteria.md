@@ -128,11 +128,13 @@ Status legend: ✅ met (evidence linked) · ⏳ not yet verified · ❌ not met 
 | 6.10 | Measures: unique scenarios, independent runs, reproduced incidents, detection coverage, recovery success rate, data integrity | ✅ measured (1 campaign, Linux container) | phase report §12 |
 | 6.11 | Invariants: no acknowledged write lost, replicas converge, single primary | ✅ 74/74 runs | `index.csv` |
 | 6.12 | All presets pass with GCC and Clang on Linux; tidy and format clean; Phase 4 output unchanged | ✅ tested (Linux container) | `results/phase-06/{gcc,clang}/` |
-| 6.13 | Builds and tests on the owner's Mac | ⏳ not run | |
-| 6.14 | CI green with the Phase 6 workflow | ⏳ not run | `ci.phase-06.yml` |
-| 6.15 | No AI authorship; no assistant commits; owner approval after independent review | ⏳ approval | phase report §20 |
+| 6.13 | Builds and tests on the owner's Mac | ✅ owner's Mac (Apple Silicon, AppleClang): debug 466/466, integration 26/26 on the existing lab volumes after the replica entrypoint port fix, quick chaos run `db-pause-replica-1` matched | `results/phase-06/integration/darwin-arm64.log` |
+| 6.14 | CI green with the Phase 6 workflow | ✅ CI run #13 on `da972e4` green (13m 8s), seen in the owner's GitHub Actions screenshot | GitHub Actions run #13 |
+| 6.15 | No AI authorship; no assistant commits; owner approval after independent review | ✅ approved by the owner on 2026-11-29 ("next") | `docs/PROGRESS.md` |
 
 ## Phase 7 — ML training and native C++ inference
+**Dropped by the owner on 2026-11-29** (trimmed plan, software engineering focus; ADR-0025). The
+original criteria are kept below for the record.
 - Leakage-safe splits per `docs/evaluation/experiment-protocols.md`; LR/RF/GB compared.
 - ONNX export; Python↔C++ parity within a stated tolerance; fallback and abstention paths tested.
 - Experiment 3 and 6 results recorded, including negative results *(T)*.
@@ -143,7 +145,22 @@ Status legend: ✅ met (evidence linked) · ⏳ not yet verified · ❌ not met 
 - Calibration scenarios separate from evaluation scenarios; Experiment 5 recorded *(T)*.
 
 ## Phase 9 — Recovery evaluation and ranking
-- Safety filter before ranking; ABSTAIN outcome; approval records; Experiments 4 and 8 recorded.
+Original criteria (not in the trimmed plan): safety filter before ranking; ABSTAIN outcome;
+approval records; Experiments 4 and 8 recorded.
+
+Trimmed plan (owner, 2026-11-29; ADR-0025): measure detection and recovery per fault type from
+the recorded Phase 6 runs.
+
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 9.1 | Per-run incident timeline from ground truth: time to detect, time to impact, impact seconds, unalerted impact, write downtime, time to recover, RTO / RPO, unserved writes | ✅ implemented and tested (8 unit tests) | `faulttwin-recovery`, `RecoveryEvalTest.*` |
+| 9.2 | Results per fault type (network faults split by path) and per category | ✅ measured, 74 runs | `results/phase-09/recovery/by-fault.csv`, `by-category.csv` |
+| 9.3 | Detection counted exactly as in Phase 6 (recomputed coverage matches 28/82 steps, 20/36 episodes) | ✅ tested | `results/phase-09/recovery/summary.json` |
+| 9.4 | Business-impact summary: user-impact seconds, the part with no alert, unserved writes, RTO / RPO compliance | ✅ measured | `results/phase-09/recovery/summary.md`, report §12 |
+| 9.5 | Byte-identical results on every build (recomputed from the committed datasets) | ✅ tested (Linux) | `cli.recovery_evaluation_reproduces` |
+| 9.6 | All presets pass with GCC and Clang on Linux; clang-tidy and clang-format clean | ✅ tested (Linux container): GCC and Clang, 4 presets each, 476/478 tests | `results/phase-09/{gcc,clang}/` |
+| 9.7 | Builds and tests on the owner's Mac; CI green | ⏳ pending (owner) | |
+| 9.8 | No AI authorship; no assistant commits; owner approval after independent review | ⏳ pending (owner) | `docs/PROGRESS.md` |
 
 ## Phase 10 — AI explanations and dashboard
 - Structured evidence, citation validation, prompt-injection tests, cost limits, no-key fallback.

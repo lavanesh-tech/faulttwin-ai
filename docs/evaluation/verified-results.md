@@ -88,3 +88,20 @@ values describe this lab on this host, not PostgreSQL in general.
 | Detection coverage, Phase 4 rules on the monitored path | same | steps 28/82 (34.1 %); episodes 20/36 (55.6 %); 0 baseline alerts | same, `index.csv` | MEASURED (1 campaign, container) |
 | Recovery | same | 74/74 within criteria; median 1.0 s, max 15.4 s after the last revert | same | MEASURED (1 campaign, container) |
 | Data integrity | same | 83,533 acknowledged writes, 0 lost; replicas converged and one primary in 74/74 | same | MEASURED (1 campaign, container) |
+
+## Phase 9 (recovery evaluation, trimmed plan)
+
+Computed by the AI assistant from the 74 committed Phase 6 runs (one Linux container lab
+campaign), with `faulttwin-recovery` on `da972e4` + uncommitted Phase 9. The output is
+recomputed and compared byte for byte by `cli.recovery_evaluation_reproduces`.
+**Not independently verified.**
+
+| Metric ID | Value | Runs | Artifact | Status |
+|---|---|---|---|---|
+| REC-IMPACT | 739.0 user-impact s in 36 of 74 runs | 74 | `results/phase-09/recovery/summary.json` | MEASURED (container lab) |
+| REC-BLIND | 445.0 s (60.2%) before any alert; client-path network 184.0 s, all unalerted | 74 | as above | MEASURED (container lab) |
+| MON-DETLAT | median 3.8 s, mean 6.8 s over 24 detected runs | 74 | as above | MEASURED (container lab) |
+| REC-TTR | median 1.0 s, mean 1.1 s, max 15.4 s after the revert | 74 | as above | MEASURED (container lab) |
+| REC-RTO / REC-RPO | 74/74 within 60 s; 74/74 with no acknowledged write lost | 74 | as above | MEASURED (container lab) |
+| REC-UNSERVED | 5,579 of 57,860 writes (9.6%) | 74 | as above | MEASURED (container lab) |
+

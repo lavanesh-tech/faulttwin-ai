@@ -134,3 +134,13 @@ Test split = seeds 1001–1040 (120 episodes), shifted = 2001–2040 (weaker fau
 
 Artifact: `results/phase-04/detection/linux-x86_64-container/`. DET-F1 / DET-LEAD (Experiment 3)
 stay PLANNED until Phase 6 data and the Phase 7 model exist.
+
+## Phase 9 — Recovery evaluation (from the recorded Phase 6 runs)
+
+| Metric ID | Business problem | Improvement | Baseline | Improved | Abs. diff | Rel. | Workload | Runs | Env | Command | Commit | Artifact | Status | Limitations | Possible wording |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| REC-BLIND | Incidents nobody is alerted to | Measured, not improved | — | 445.0 of 739.0 user-impact s before any alert (60.2%) | — | — | 37 scenarios × 2, 20 writes/s | 74 | Linux container lab, 1 campaign | `faulttwin-recovery results/phase-06/datasets <out>` | `da972e4` + uncommitted Phase 9 | `results/phase-09/recovery/` | MEASURED (container lab) | one lab and one campaign; detection = Phase 4 rules | "Built a recovery evaluator over 74 chaos runs and found that 60% of user-impact time raised no alert; client-path network faults were never detected" (only after the owner reproduces it) |
+| MON-DETLAT | Time to detect | Measured | — | median 3.8 s, mean 6.8 s (24 detected runs) | — | — | as above | 74 | as above | as above | as above | as above | MEASURED (container lab) | node failures ~3.5 s; replication faults ~16 s | template only |
+| REC-TTR | Recovery time | Measured | — | median 1.0 s, max 15.4 s after the fault is removed | — | — | as above | 74 | as above | as above | as above | as above | MEASURED (container lab) | database self-recovery after a scheduled revert; no failover, no operator | must not be called MTTR |
+| REC-RTO / REC-RPO | Recovery objectives | Measured | — | RTO (60 s) met 74/74; RPO = 0 met 74/74 | — | — | as above | 74 | as above | as above | as above | as above | MEASURED (container lab) | lab faults only | "validated RTO/RPO compliance across 74 chaos runs" (after reproduction) |
+| REC-UNSERVED | Lost business transactions | Measured | — | 5,579 of 57,860 writes after the first fault not served (9.6%) | — | — | as above | 74 | as above | as above | as above | as above | MEASURED (container lab) | unserved = offered − acknowledged; none of the acknowledged writes was lost | template only |

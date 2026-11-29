@@ -6,7 +6,7 @@ telemetry, detect anomalies, predict developing failures, simulate recovery stra
 discrete-event digital twin and recommend evidence-based actions. It is advisory: it does not
 execute destructive or production recovery actions.
 
-> **Status: Phase 6 of 12 (guarded fault injection, chaos scenarios, labelled datasets) submitted for review.**
+> **Status: Phase 9 (recovery evaluation, trimmed plan) submitted for review. Phase 7 (ML) was dropped by the owner.**
 > What exists today is the build system, the telemetry value model with validation, a
 > synthetic-data CLI, a bounded concurrent ingest pipeline, a Docker Compose PostgreSQL lab
 > (primary + 2 streaming replicas), a read-only PostgreSQL and host collector
@@ -14,7 +14,8 @@ execute destructive or production recovery actions.
 > evaluation harness on synthetic scenarios (`faulttwin-detect`), the `faulttwind` daemon (monitor
 > loop, incidents stored in a separate PostgreSQL meta-db, a versioned HTTP API on Drogon,
 > Prometheus metrics, JSON logs), a guarded lab-only fault controller (`ft-faultctl`) with
-> Toxiproxy, a chaos runner (`faulttwin-chaos`) with 37 scenarios that produces labelled datasets, and tests, including integration tests against the lab. gRPC is
+> Toxiproxy, a chaos runner (`faulttwin-chaos`) with 37 scenarios that produces labelled datasets, a recovery
+> evaluator (`faulttwin-recovery`) that measures detection and recovery per fault type, and tests, including integration tests against the lab. gRPC is
 > designed for but not built (ADR-0022). Measurements so far come from one cloud container and are not
 > independently reproduced; detection quality has been measured on synthetic data and on one chaos campaign in the lab. Everything
 > else is design. See [`docs/PROGRESS.md`](docs/PROGRESS.md).
@@ -154,6 +155,22 @@ per-second labels, events, detections, the outcome and a SHA-256 manifest. One c
 lost, and the Phase 4 rules detected 28/82 fault steps. Details in the
 [Phase 6 report](docs/phase-reports/phase-06.md).
 
+## Recovery evaluation
+
+`faulttwin-recovery` turns the recorded chaos runs into incident timelines: time to detect, time
+to impact, user-impact seconds, the part of the impact with no alert yet, write downtime, time to
+recover, RTO / RPO compliance and unserved writes, per fault type (ADR-0025).
+
+```bash
+./build/debug/src/recovery_cli/faulttwin-recovery results/phase-06/datasets /tmp/recovery
+```
+
+On the 74 Phase 6 runs (one Linux container lab): 36 runs affected users; 445 of the 739
+user-impact seconds (60%) came before any alert, and all 184 s of client-path network impact went
+unalerted. PostgreSQL recovered within 1 s (median) of each fault being removed, every run met the
+60 s RTO, and no acknowledged write was lost. Details in the
+[Phase 9 report](docs/phase-reports/phase-09.md).
+
 ## Try the synthetic CLI
 
 ```bash
@@ -230,7 +247,7 @@ Directories for later modules are created only when those modules are implemente
 - [Phase 1 report](docs/phase-reports/phase-01.md), [Phase 2 report](docs/phase-reports/phase-02.md),
   [Phase 3 report](docs/phase-reports/phase-03.md), [Phase 4 report](docs/phase-reports/phase-04.md),
   [Phase 5 report](docs/phase-reports/phase-05.md),
-  [Phase 6 report](docs/phase-reports/phase-06.md)
+  [Phase 6 report](docs/phase-reports/phase-06.md), [Phase 9 report](docs/phase-reports/phase-09.md)
 - [HTTP API (OpenAPI)](docs/api/openapi.yaml)
 
 ## Development process and AI assistance

@@ -138,6 +138,15 @@ Undefined ratios are reported as N/A.
 | REC-LOSS | Transaction-loss exposure | committed-on-primary transactions not present after recovery |
 | REC-UNSAFE | Unsafe recommendation rate | recommendations that violate a safety constraint / total |
 | REC-LAT | Strategy evaluation latency | time from request to ranked result |
+| REC-TTI | Time to impact | first failure-episode onset − first fault apply (onsets are one-second ticks, so this can be slightly negative) |
+| REC-IMPACT | User-impact seconds | total duration of the failure episodes (oracle + load generator, ADR-0024) |
+| REC-BLIND | Impact with no alert | per episode, seconds from onset to the first alert in `[onset − grace, end + grace]`, or the whole episode if none; summed |
+| REC-TTR | Time to recover after revert | first tick from which the scenario's recovery criteria hold for `hold` seconds − last fault revert |
+| REC-UNSERVED | Unserved writes | writes offered by the load generator from the first fault to the end of the run minus those acknowledged |
+
+How Phase 9 measures them (`faulttwin-recovery`, ADR-0025): from the committed Phase 6
+datasets, 74 runs, grace 30 s; detection = the live Phase 4 rule alerts; RTO = the scenario's
+recovery window (60 s); RPO = 0 acknowledged writes lost. Results: `results/phase-09/recovery/`.
 
 ## 7. Replay, safety and explanations (Modules I–J; Experiments 7–8)
 

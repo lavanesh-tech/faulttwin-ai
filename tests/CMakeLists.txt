@@ -37,7 +37,8 @@ add_executable(faulttwin_unit_tests
   unit/chaos/analysis_test.cpp
   unit/chaos/loadgen_test.cpp
   unit/chaos/experiment_test.cpp
-  unit/chaos/chaos_options_test.cpp)
+  unit/chaos/chaos_options_test.cpp
+  unit/eval/recovery_test.cpp)
 # faulttwin_cli_lib links faulttwin::telemetry PUBLICly, so the telemetry library
 # arrives transitively. Listing it again duplicates it on the link line, which
 # Apple's linker reports as "ignoring duplicate libraries".
@@ -51,11 +52,12 @@ add_executable(faulttwin_unit_tests
 # faulttwin::api brings faulttwin::storage, faulttwin::observability and faulttwin::core.
 # Phase 6: faulttwin::chaos brings faulttwin::faults; faulttwin_faultctl_lib and
 # faulttwin_chaos_cli_lib are the option parsers of ft-faultctl and faulttwin-chaos.
+# Phase 9: faulttwin::eval (recovery evaluation) brings faulttwin::chaos with it.
 target_link_libraries(faulttwin_unit_tests PRIVATE faulttwin_cli_lib faulttwin::ingest
                                                    faulttwin_detect_lib faulttwin::api
                                                    faulttwin::chaos faulttwin::faults_service
                                                    faulttwin_faultctl_lib faulttwin_chaos_cli_lib
-                                                   GTest::gtest_main)
+                                                   faulttwin::eval GTest::gtest_main)
 target_compile_definitions(faulttwin_unit_tests PRIVATE FAULTTWIN_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 if(FAULTTWIN_HAVE_LIBPQ)
   target_sources(faulttwin_unit_tests PRIVATE unit/monitor_cli_test.cpp
@@ -107,6 +109,18 @@ add_test(NAME cli.detect_deterministic
                  -DCLI=$<TARGET_FILE:faulttwin-detect>
                  -DOUT_DIR=${CMAKE_CURRENT_BINARY_DIR}
                  -P ${CMAKE_CURRENT_SOURCE_DIR}/cli/check_detect_deterministic.cmake)
+
+# ---- Phase 9: recovery evaluation ----------------------------------------------------
+# Recomputes the committed recovery results from the committed Phase 6 datasets and
+# requires byte-identical output (millisecond precision, platform independent).
+add_test(NAME cli.recovery_evaluation_reproduces
+         COMMAND ${CMAKE_COMMAND} -DTOOL=$<TARGET_FILE:faulttwin-recovery>
+                 -DDATASETS=${PROJECT_SOURCE_DIR}/results/phase-06/datasets
+                 -DEXPECTED=${PROJECT_SOURCE_DIR}/results/phase-09/recovery
+                 -DOUT=${CMAKE_CURRENT_BINARY_DIR}/recovery-check
+                 -P ${PROJECT_SOURCE_DIR}/tests/cli/recovery_reproduces.cmake)
+add_test(NAME cli.recovery_usage COMMAND faulttwin-recovery)
+set_tests_properties(cli.recovery_usage PROPERTIES WILL_FAIL TRUE)
 
 # ---- Integration tests (need libpq; cluster tests also need FT_INTEGRATION=1) ----------
 # Tests that need the Docker Compose lab skip unless FT_INTEGRATION=1, so plain `ctest` stays

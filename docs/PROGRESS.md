@@ -1,7 +1,7 @@
 # FaultTwin AI — Progress Tracker
 
-Phases follow the owner's master specification. Statuses: Not started · In progress ·
-In review (awaiting owner approval) · Complete. A phase is **Complete** only after its acceptance
+Phases follow the owner's master specification, trimmed on 2026-11-29. Statuses: Not started · In progress ·
+In review (awaiting owner approval) · Complete · Dropped. A phase is **Complete** only after its acceptance
 criteria (`docs/architecture/acceptance-criteria.md`) are verified with saved output **and** the owner
 approves it after technical review.
 
@@ -13,15 +13,30 @@ approves it after technical review.
 | 3 | PostgreSQL monitoring | Complete | Commits `09d2e74`, `6e23c81`. Approved by the owner. macOS (owner): debug 179/179, integration 7/7. CI green (run #6). Collection measured in a cloud container only |
 | 4 | Time-series features and anomaly detection | Complete | Commits `34879bf`, `6209dee`. Approved by the owner. Linux container: GCC + Clang, 4 presets pass (246/248 tests), 8/8 integration tests. Rules, naive baseline, k-NN and perceptron evaluated on synthetic scenarios only. macOS (owner): debug 246/246, integration 8/8. CI green (run #8) |
 | 5 | Persistence, APIs and observability | Complete | Commits `3548ec2`, `c96a6c4`, `b4536a4`. Approved by the owner. Linux container: 4 presets × GCC/Clang pass (342/344 tests), sanitizers clean, integration 25/25. macOS (owner): debug 342/342, integration 25/25. CI green (runs #10, #11). gRPC deferred (ADR-0022) |
-| 6 | Chaos engineering and dataset generation | In review | Linux container: 4 presets × GCC/Clang pass (466/468 tests), sanitizers clean, integration 26/26; campaign 37 scenarios × 2 runs, 72/74 matched predictions, all invariants held. Not yet run on macOS or in CI |
-| 7 | ML training and native C++ inference | Not started | |
+| 6 | Chaos engineering and dataset generation | Complete | Commit `da972e4`. Linux container: 4 presets × GCC/Clang pass (466/468 tests), sanitizers clean, integration 26/26; campaign 37 scenarios × 2 runs, 72/74 matched predictions, all invariants held. macOS (owner): debug 466/466, integration 26/26. CI green (run #13) |
+| 7 | ML training and native C++ inference | Dropped | Dropped by the owner on 2026-11-29 (software engineering focus, trimmed plan; ADR-0025) |
 | 8 | Custom digital twin | Not started | |
-| 9 | Recovery evaluation and ranking | Not started | |
+| 9 | Recovery evaluation and ranking | In review | Trimmed plan: detection and recovery per fault type from the Phase 6 runs (`faulttwin-recovery`). Linux container only so far |
 | 10 | AI explanations and dashboard | Not started | |
 | 11 | Performance optimization and hardening | Not started | |
 | 12 | Portfolio, documentation and interview preparation | Not started | |
 
 ## Phase log
+
+### 2026-11-29 — Plan trimmed; Phase 7 dropped; Phase 9 (recovery evaluation) submitted for review
+- The owner approved Phase 6 ("next") and trimmed the rest of the plan: Phase 7 (ML) is dropped
+  (software engineering focus); the recovery evaluation comes next; the simulator, a one-page
+  incident summary instead of the Phase 10 dashboard, one benchmark pass and the resume and
+  interview pack follow in trimmed form.
+- Implemented: `faulttwin::eval` (dataset loader, incident timelines) and `faulttwin-recovery`;
+  ADR-0025; five REC-* metric definitions. Removed the empty file `main` committed in `da972e4`.
+- Verified (assistant, Linux container): 4 presets × GCC/Clang pass (476/478), sanitizers clean; clang-tidy and clang-format clean on the new files.
+- Measured (74 recorded Phase 6 runs): 36 runs with user impact, 20 of them alerted; 445 of 739
+  user-impact seconds (60.2%) before any alert; client-path network faults 184 s, none alerted;
+  median time to detect 3.8 s; median time to recover after the revert 1.0 s (max 15.4 s);
+  RTO 74/74; RPO = 0 74/74; 9.6% of writes after the first fault not served.
+- Not run: macOS, CI. Experiments 4 and 8 (recovery policies, safety) not in the trimmed plan.
+- Report: `docs/phase-reports/phase-09.md`.
 
 ### 2026-11-28 — Phase 5 approved; Phase 6 submitted for review
 - The owner approved Phase 5 and authorised Phase 6 ("next"), after pushing `3548ec2`,
@@ -38,8 +53,9 @@ approves it after technical review.
   baseline alerts; recovery 74/74; no acknowledged write lost in any run.
 - Findings: client-path, partitioned-replica and resource faults are not detected by the
   Phase 4 rules; one prediction was wrong in both runs. Report §12.
-- Not run: macOS, CI, sanitizers on the integration test and campaign.
-- Waiting on: owner review and approval (6.15). Phase 7 not started.
+- Mac (owner, 2026-11-29): replicas on pre-Phase-6 volumes failed to start (entrypoint port rewrite bug); fixed, then debug 466/466, integration 26/26, quick chaos run matched. Owner pushed `da972e4`.
+- Not run: sanitizers on the integration test and campaign. CI run #13 on `da972e4` green (13m 8s), seen in the owner's GitHub Actions screenshot.
+- Approved by the owner on 2026-11-29 ("next").
 - Report: `docs/phase-reports/phase-06.md`.
 
 ### 2026-11-28 — Phase 4 approved; Phase 5 submitted for review
