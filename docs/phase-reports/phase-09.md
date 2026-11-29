@@ -13,7 +13,8 @@ pack) follow in trimmed form.
 
 Everything in this phase was built and tested **by the AI assistant in one Linux cloud
 container**. The measurements come from the 74 Phase 6 runs that are already committed, so no
-lab run was needed. Nothing has run on the owner's Mac or in CI yet, and nothing is
+lab run was needed. The owner then built and tested it on their Mac (debug 476/476, results
+byte-identical) and pushed it as `7bfbe3a`. CI has not been checked yet, and nothing is
 independently verified.
 
 Base: the owner's `main` at `da972e4` (Phase 6). The change set also contains the Phase 6
@@ -161,6 +162,11 @@ Phase 6 had 466/468; the 10 new tests are 8 `RecoveryEvalTest.*` unit tests and 
 (`cli.recovery_evaluation_reproduces`, `cli.recovery_usage`). clang-tidy 18 (CI flags) and
 clang-format 18 are clean on the new files. Integration tests were not re-run: no lab code changed.
 
+owner's Mac (Apple Silicon, AppleClang, debug preset, 2026-11-29): 476/476 passed, including
+`cli.recovery_evaluation_reproduces`, so the recovery results are byte-identical on macOS and
+Linux. The lab integration tests were skipped (FT_INTEGRATION not set). Log:
+`results/phase-09/macos/appleclang-debug.ctest.log`.
+
 ## 15. Sanitizer results
 ASan + UBSan and TSan presets pass with GCC and Clang (table above). No new suppressions.
 
@@ -180,8 +186,8 @@ Rows REC-BLIND, MON-DETLAT, REC-TTR, REC-RTO/RPO and REC-UNSERVED were added to
 `docs/resume/evidence-ledger.md`, all MEASURED (container lab), none independently verified.
 
 ## 20. Git status and commit SHA
-Base `da972e4`. All changes are uncommitted in the owner's working tree, and the owner commits
-them.
+Base `da972e4`. The owner committed and pushed the change set as `7bfbe3a`. This Mac-run
+record is a follow-up commit.
 
 ## 21. Known bugs and limitations
 - One lab, one host, one campaign, 2 runs per scenario: the numbers describe this lab only.

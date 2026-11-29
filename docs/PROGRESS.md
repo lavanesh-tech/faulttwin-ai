@@ -16,7 +16,7 @@ approves it after technical review.
 | 6 | Chaos engineering and dataset generation | Complete | Commit `da972e4`. Linux container: 4 presets × GCC/Clang pass (466/468 tests), sanitizers clean, integration 26/26; campaign 37 scenarios × 2 runs, 72/74 matched predictions, all invariants held. macOS (owner): debug 466/466, integration 26/26. CI green (run #13) |
 | 7 | ML training and native C++ inference | Dropped | Dropped by the owner on 2026-11-29 (software engineering focus, trimmed plan; ADR-0025) |
 | 8 | Custom digital twin | Not started | |
-| 9 | Recovery evaluation and ranking | In review | Trimmed plan: detection and recovery per fault type from the Phase 6 runs (`faulttwin-recovery`). Linux container only so far |
+| 9 | Recovery evaluation and ranking | In review | Trimmed plan: detection and recovery per fault type from the Phase 6 runs (`faulttwin-recovery`). Commit `7bfbe3a`. Linux container: 4 presets × GCC/Clang pass (476/478). macOS (owner): debug 476/476. CI pending |
 | 10 | AI explanations and dashboard | Not started | |
 | 11 | Performance optimization and hardening | Not started | |
 | 12 | Portfolio, documentation and interview preparation | Not started | |
@@ -35,7 +35,8 @@ approves it after technical review.
   user-impact seconds (60.2%) before any alert; client-path network faults 184 s, none alerted;
   median time to detect 3.8 s; median time to recover after the revert 1.0 s (max 15.4 s);
   RTO 74/74; RPO = 0 74/74; 9.6% of writes after the first fault not served.
-- Not run: macOS, CI. Experiments 4 and 8 (recovery policies, safety) not in the trimmed plan.
+- Mac (owner, 2026-11-29): debug 476/476 (AppleClang), including `cli.recovery_evaluation_reproduces`, so the results are byte-identical on macOS and Linux; lab integration tests skipped (no lab code changed). Owner pushed `7bfbe3a`.
+- Not run yet: CI on `7bfbe3a`. Experiments 4 and 8 (recovery policies, safety) not in the trimmed plan.
 - Report: `docs/phase-reports/phase-09.md`.
 
 ### 2026-11-28 — Phase 5 approved; Phase 6 submitted for review

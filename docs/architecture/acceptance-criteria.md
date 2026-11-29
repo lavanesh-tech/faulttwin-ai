@@ -159,7 +159,7 @@ the recorded Phase 6 runs.
 | 9.4 | Business-impact summary: user-impact seconds, the part with no alert, unserved writes, RTO / RPO compliance | ✅ measured | `results/phase-09/recovery/summary.md`, report §12 |
 | 9.5 | Byte-identical results on every build (recomputed from the committed datasets) | ✅ tested (Linux) | `cli.recovery_evaluation_reproduces` |
 | 9.6 | All presets pass with GCC and Clang on Linux; clang-tidy and clang-format clean | ✅ tested (Linux container): GCC and Clang, 4 presets each, 476/478 tests | `results/phase-09/{gcc,clang}/` |
-| 9.7 | Builds and tests on the owner's Mac; CI green | ⏳ pending (owner) | |
+| 9.7 | Builds and tests on the owner's Mac; CI green | ✅ Mac (owner, AppleClang): debug 476/476 incl. `cli.recovery_evaluation_reproduces` (results byte-identical on macOS); lab integration tests skipped (no lab code changed). Pushed as `7bfbe3a`. ⏳ CI pending | `results/phase-09/macos/appleclang-debug.ctest.log` |
 | 9.8 | No AI authorship; no assistant commits; owner approval after independent review | ⏳ pending (owner) | `docs/PROGRESS.md` |
 
 ## Phase 10 — AI explanations and dashboard
