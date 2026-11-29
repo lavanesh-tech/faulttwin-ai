@@ -1,0 +1,3 @@
+{"step":"bw","kind":"network_bandwidth","target":"pg-primary","fault_id":"261ff914-8","type":"fault_applied","at":"2026-11-28T22:28:03.743Z"}
+{"step":"bw","fault_id":"261ff914-8","type":"fault_reverted","at":"2026-11-28T22:28:33.510Z"}
+{"recovery_seconds":0.998173947,"type":"recovered","at":"2026-11-28T22:28:34.508Z"}

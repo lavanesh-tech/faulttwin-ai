@@ -1,0 +1,30 @@
+{
+  "schema": "faulttwin.lab-targets.v1",
+  "comment": "The only containers ft-faultctl may touch (Phase 6, ADR-0023). Each must also carry faulttwin.role=lab-target, belong to this Compose project, sit on this private network and run with faulttwin.lab=on. The meta-db and the observability stack are deliberately absent.",
+  "compose_project": "faulttwin-lab",
+  "network": "faulttwin-lab",
+  "toxiproxy_admin": "127.0.0.1:58474",
+  "toxiproxy_service": "toxiproxy",
+  "max_duration_s": 300,
+  "max_active_faults": 4,
+  "nodes": [
+    {
+      "node": "pg-primary",
+      "service": "pg-primary",
+      "role": "primary",
+      "proxies": {"client": "client-pg-primary", "monitor": "monitor-pg-primary"}
+    },
+    {
+      "node": "pg-replica-1",
+      "service": "pg-replica-1",
+      "role": "replica",
+      "proxies": {"replication": "repl-pg-replica-1", "monitor": "monitor-pg-replica-1"}
+    },
+    {
+      "node": "pg-replica-2",
+      "service": "pg-replica-2",
+      "role": "replica",
+      "proxies": {"replication": "repl-pg-replica-2", "monitor": "monitor-pg-replica-2"}
+    }
+  ]
+}

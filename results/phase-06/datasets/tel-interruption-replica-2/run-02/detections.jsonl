@@ -1,0 +1,2 @@
+{"type":"detection","kind":"fired","rule_set":"faulttwin.rules.v1","rule":"telemetry_stale","node":"pg-replica-2","severity":"critical","at":"2026-11-28T23:32:45.173Z","violation_since":"2026-11-28T23:32:43.172Z","evidence":{"availability.age_seconds":3.986313524}}
+{"type":"detection","kind":"resolved","rule_set":"faulttwin.rules.v1","rule":"telemetry_stale","node":"pg-replica-2","severity":"critical","at":"2026-11-28T23:33:08.183Z","violation_since":"2026-11-28T23:32:43.172Z","evidence":{"availability.age_seconds":0}}

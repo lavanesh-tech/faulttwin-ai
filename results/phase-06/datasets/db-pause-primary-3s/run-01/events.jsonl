@@ -1,0 +1,3 @@
+{"step":"pause","kind":"node_pause","target":"pg-primary","fault_id":"261ff914-4","type":"fault_applied","at":"2026-11-28T22:24:41.394Z"}
+{"step":"pause","fault_id":"261ff914-4","type":"fault_reverted","at":"2026-11-28T22:24:44.237Z"}
+{"recovery_seconds":0.936028675,"type":"recovered","at":"2026-11-28T22:24:45.173Z"}

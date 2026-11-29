@@ -1,0 +1,5 @@
+{"step":"cut","kind":"network_interruption","target":"pg-replica-2","fault_id":"261ff914-74","type":"fault_applied","at":"2026-11-28T23:32:41.442Z"}
+{"rule":"telemetry_stale","node":"pg-replica-2","type":"detection_fired","at":"2026-11-28T23:32:45.173Z"}
+{"step":"cut","fault_id":"261ff914-74","type":"fault_reverted","at":"2026-11-28T23:33:01.176Z"}
+{"recovery_seconds":0.996747388,"type":"recovered","at":"2026-11-28T23:33:02.172Z"}
+{"rule":"telemetry_stale","node":"pg-replica-2","type":"detection_resolved","at":"2026-11-28T23:33:08.183Z"}

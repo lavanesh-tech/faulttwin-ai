@@ -111,12 +111,26 @@ Status legend: ✅ met (evidence linked) · ⏳ not yet verified · ❌ not met 
 | 5.11 | All presets pass with GCC and Clang on Linux; clang-tidy and clang-format clean; Phase 4 evaluation output unchanged | ✅ tested (Linux container): 8/8 presets, sanitizers clean, Phase 4 output byte-identical | `results/phase-05/{gcc,clang}/`, phase report §14 |
 | 5.12 | Builds and tests on the owner's Mac | ✅ owner-run (Apple Silicon, AppleClang, Homebrew OpenSSL 4.1 present but unused): debug 342/342 including the `faulttwind` CLI and end-to-end tests, integration 25/25 with the lab and the meta-db, after the `TRANTOR_USE_TLS=none` build fix | `results/phase-05/integration/darwin-arm64.log` |
 | 5.13 | CI green with the Phase 5 workflow | ✅ CI run #10 on `3548ec2` green (8m 18s) and run #11 on `c96a6c4` green (8m 17s), seen in the owner's GitHub Actions screenshot | GitHub Actions runs #10, #11 |
-| 5.14 | No AI authorship; no assistant commits; owner approval after independent review | ⏳ approval | phase report §20 |
+| 5.14 | No AI authorship; no assistant commits; owner approval after independent review | ✅ approved by the owner on 2026-11-28 ("next") | `docs/PROGRESS.md` |
 
 ## Phase 6 — Chaos engineering and dataset generation
-- Scenario files with all ten fields from Module G; ≥ 30 distinct configurations *(T)*.
-- Environment guards tested negatively (each guard failing causes refusal).
-- Datasets with ground-truth labels and manifests; reproducible orchestration.
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 6.1 | Scenario files with all ten Module G fields (id, topology, workload, fault config, seed, ground-truth timestamps, failure definition, invariants, recovery criteria, actual outcome) | ✅ tested | `Scenario.*`, `faulttwin-chaos validate scenarios`, `outcome.json` per run |
+| 6.2 | ≥ 30 distinct configurations *(T)* | ✅ 37 files, 37 distinct configuration hashes | `results/phase-06/datasets/campaign.json` |
+| 6.3 | Module G fault types: latency, interruption, connection failures, crashes, stalled replication, CPU, memory, disk I/O, workload spikes, telemetry loss, overlapping faults | ✅ in the catalog and run | `scenarios/`, ADR-0023 |
+| 6.4 | Environment guards tested negatively: each failing guard causes a refusal | ✅ tested (32 unit cases; over HTTP in the e2e) | `Phase6/EachGuardRefuses.*`, `integration.chaos_e2e` |
+| 6.5 | Destructive faults never run against external or production systems | ✅ enforced by the 11 guards, every decision audited | ADR-0023, `faultctl-audit.jsonl` |
+| 6.6 | Every fault reverted (deadline reaper, reconciliation at start) | ✅ tested; 74/74 campaign runs end with no active fault | `FaultController.*`, `index.csv` |
+| 6.7 | Ground truth from an oracle path separate from the monitored path | ✅ tested | ADR-0024, `oracle.csv` / `observations.csv` |
+| 6.8 | Datasets with ground-truth labels and SHA-256 manifests | ✅ 74 runs | `results/phase-06/datasets/` |
+| 6.9 | Reproducible orchestration (seeds, schedules, configuration hashes; repeats consistent) | ✅ 37/37 scenarios consistent over 2 repeats (outcomes, not bit-identical data) | `campaign.json` |
+| 6.10 | Measures: unique scenarios, independent runs, reproduced incidents, detection coverage, recovery success rate, data integrity | ✅ measured (1 campaign, Linux container) | phase report §12 |
+| 6.11 | Invariants: no acknowledged write lost, replicas converge, single primary | ✅ 74/74 runs | `index.csv` |
+| 6.12 | All presets pass with GCC and Clang on Linux; tidy and format clean; Phase 4 output unchanged | ✅ tested (Linux container) | `results/phase-06/{gcc,clang}/` |
+| 6.13 | Builds and tests on the owner's Mac | ⏳ not run | |
+| 6.14 | CI green with the Phase 6 workflow | ⏳ not run | `ci.phase-06.yml` |
+| 6.15 | No AI authorship; no assistant commits; owner approval after independent review | ⏳ approval | phase report §20 |
 
 ## Phase 7 — ML training and native C++ inference
 - Leakage-safe splits per `docs/evaluation/experiment-protocols.md`; LR/RF/GB compared.

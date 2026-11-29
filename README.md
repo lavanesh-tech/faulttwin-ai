@@ -6,16 +6,17 @@ telemetry, detect anomalies, predict developing failures, simulate recovery stra
 discrete-event digital twin and recommend evidence-based actions. It is advisory: it does not
 execute destructive or production recovery actions.
 
-> **Status: Phase 5 of 12 (incident storage, HTTP API, self-observability) submitted for review.**
+> **Status: Phase 6 of 12 (guarded fault injection, chaos scenarios, labelled datasets) submitted for review.**
 > What exists today is the build system, the telemetry value model with validation, a
 > synthetic-data CLI, a bounded concurrent ingest pipeline, a Docker Compose PostgreSQL lab
 > (primary + 2 streaming replicas), a read-only PostgreSQL and host collector
 > (`faulttwin-monitor`), event-time rolling-window features, a rule-based anomaly detector with an
 > evaluation harness on synthetic scenarios (`faulttwin-detect`), the `faulttwind` daemon (monitor
 > loop, incidents stored in a separate PostgreSQL meta-db, a versioned HTTP API on Drogon,
-> Prometheus metrics, JSON logs), and tests, including integration tests against the lab. gRPC is
+> Prometheus metrics, JSON logs), a guarded lab-only fault controller (`ft-faultctl`) with
+> Toxiproxy, a chaos runner (`faulttwin-chaos`) with 37 scenarios that produces labelled datasets, and tests, including integration tests against the lab. gRPC is
 > designed for but not built (ADR-0022). Measurements so far come from one cloud container and are not
-> independently reproduced; detection quality has only been measured on synthetic data. Everything
+> independently reproduced; detection quality has been measured on synthetic data and on one chaos campaign in the lab. Everything
 > else is design. See [`docs/PROGRESS.md`](docs/PROGRESS.md).
 
 ## What works now
@@ -83,7 +84,7 @@ cmake --preset debug          # or: release, asan-ubsan, tsan
 cmake --build --preset debug
 ctest --preset debug
 
-# Everything, with full logs saved under results/phase-05/<compiler>/
+# Everything, with full logs saved under results/phase-06/<compiler>/
 scripts/verify-presets.sh gcc
 scripts/verify-presets.sh clang
 
@@ -133,7 +134,25 @@ a Phase 4 scenario, so every value it reports is generated, not measured.
 ```
 
 The scenarios are synthetic and illustrative; their results show how the rules behave, not how
-well they detect real PostgreSQL failures (that needs the Phase 6 lab datasets).
+well they detect real PostgreSQL failures. The Phase 6 campaign below measures that on the lab.
+
+## Chaos experiments and datasets
+
+Lab only: `ft-faultctl` refuses unless every one of its 11 guards passes (lab environment, private
+token, allow-listed and labelled target, lab GUC, loopback, duration limits), and audits every
+decision to `.lab/faultctl-audit.jsonl`.
+
+```bash
+./build/debug/src/chaos_cli/faulttwin-chaos validate scenarios
+scripts/run-chaos-campaign.sh build/debug --only db-pause-replica-1 --out /tmp/chaos-quick
+scripts/run-chaos-campaign.sh build/debug --repeat 2
+```
+
+Each run writes `results/phase-06/datasets/<scenario>/run-NN/`: oracle and monitored telemetry,
+per-second labels, events, detections, the outcome and a SHA-256 manifest. One campaign
+(37 scenarios × 2, one Linux container): 72/74 outcomes matched predictions, no acknowledged write
+lost, and the Phase 4 rules detected 28/82 fault steps. Details in the
+[Phase 6 report](docs/phase-reports/phase-06.md).
 
 ## Try the synthetic CLI
 
@@ -170,6 +189,9 @@ src/detect/                    faulttwin-detect CLI (tuning and evaluation on sy
 src/cli/                       faulttwin-synth (options + report are a small testable library)
 src/core/, src/observability/, src/storage/, src/api/  Phase 5 libraries
 src/server/                    faulttwind (options, monitor loop, Drogon adapter, main)
+src/faults/, src/faultctl/     Fault model, guards, controller, backends; ft-faultctl
+src/chaos/, src/chaos_cli/     Scenarios, load generator, labels, analysis; faulttwin-chaos
+scenarios/                     The 37 chaos scenarios
 tests/unit/                    GoogleTest suites
 tests/integration/             Tests against the Compose lab (skipped without FT_INTEGRATION=1)
 tests/cli/                     CLI determinism checks (CMake scripts)
@@ -186,7 +208,8 @@ scripts/run-integration-tests.sh, measure-collection.sh  Lab tests and collectio
 scripts/features-reference.py  Exact-arithmetic reference for the feature golden fixture
 scripts/run-detection-benchmarks.sh  Release build + Phase 4 benchmarks
 scripts/e2e-faulttwind.sh      Start faulttwind and check it over real HTTP
-results/phase-01/ … phase-05/  Raw logs and measurement output per phase
+scripts/e2e-chaos.sh, run-chaos-campaign.sh  Chaos end-to-end test and campaign
+results/phase-01/ … phase-06/  Raw logs and measurement output per phase
 docs/                          Architecture, ADRs, evaluation plan, evidence ledger, phase reports
 .github/workflows/ci.yml       Linux CI: gcc/clang × 4 presets, clang-format, clang-tidy, lab integration
 ```
@@ -206,7 +229,8 @@ Directories for later modules are created only when those modules are implemente
 - [Evidence ledger](docs/resume/evidence-ledger.md)
 - [Phase 1 report](docs/phase-reports/phase-01.md), [Phase 2 report](docs/phase-reports/phase-02.md),
   [Phase 3 report](docs/phase-reports/phase-03.md), [Phase 4 report](docs/phase-reports/phase-04.md),
-  [Phase 5 report](docs/phase-reports/phase-05.md)
+  [Phase 5 report](docs/phase-reports/phase-05.md),
+  [Phase 6 report](docs/phase-reports/phase-06.md)
 - [HTTP API (OpenAPI)](docs/api/openapi.yaml)
 
 ## Development process and AI assistance

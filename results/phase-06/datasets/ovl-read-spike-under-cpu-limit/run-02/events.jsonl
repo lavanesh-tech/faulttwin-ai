@@ -1,0 +1,5 @@
+{"step":"cpu","kind":"cpu_pressure","target":"pg-primary","fault_id":"261ff914-58","type":"fault_applied","at":"2026-11-28T23:16:20.139Z"}
+{"step":"spike","kind":"workload_spike","target":"pg-primary","fault_id":"runner","type":"fault_applied","at":"2026-11-28T23:16:24.760Z"}
+{"step":"spike","fault_id":"runner","type":"fault_reverted","at":"2026-11-28T23:16:46.391Z"}
+{"step":"cpu","fault_id":"261ff914-58","type":"fault_reverted","at":"2026-11-28T23:16:49.908Z"}
+{"recovery_seconds":0.851223539,"type":"recovered","at":"2026-11-28T23:16:50.759Z"}

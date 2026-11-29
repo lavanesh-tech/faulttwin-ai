@@ -1,0 +1,9 @@
+{"episode":0,"reasons":["write_availability","replica_unavailable"],"type":"failure_onset","at":"2026-11-28T22:36:21.278Z"}
+{"step":"lat","kind":"network_latency","target":"pg-primary","fault_id":"261ff914-16","type":"fault_applied","at":"2026-11-28T22:36:21.559Z"}
+{"step":"crash","kind":"node_crash","target":"pg-replica-2","fault_id":"261ff914-17","type":"fault_applied","at":"2026-11-28T22:36:31.683Z"}
+{"rule":"telemetry_stale","node":"pg-replica-2","type":"detection_fired","at":"2026-11-28T22:36:36.278Z"}
+{"step":"crash","fault_id":"261ff914-17","type":"fault_reverted","at":"2026-11-28T22:36:46.459Z"}
+{"episode":0,"type":"failure_end","at":"2026-11-28T22:36:51.278Z"}
+{"step":"lat","fault_id":"261ff914-16","type":"fault_reverted","at":"2026-11-28T22:36:51.280Z"}
+{"recovery_seconds":0.998527444,"type":"recovered","at":"2026-11-28T22:36:52.278Z"}
+{"rule":"telemetry_stale","node":"pg-replica-2","type":"detection_resolved","at":"2026-11-28T22:36:53.288Z"}

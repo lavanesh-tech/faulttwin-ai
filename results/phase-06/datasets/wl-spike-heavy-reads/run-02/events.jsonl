@@ -1,0 +1,3 @@
+{"step":"spike","kind":"workload_spike","target":"pg-primary","fault_id":"runner","type":"fault_applied","at":"2026-11-28T23:35:32.962Z"}
+{"step":"spike","fault_id":"runner","type":"fault_reverted","at":"2026-11-28T23:36:03.274Z"}
+{"recovery_seconds":0.686367316,"type":"recovered","at":"2026-11-28T23:36:03.960Z"}

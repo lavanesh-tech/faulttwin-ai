@@ -1,0 +1,8 @@
+[
+  {"name": "client-pg-primary", "listen": "0.0.0.0:6432", "upstream": "pg-primary:5432", "enabled": true},
+  {"name": "monitor-pg-primary", "listen": "0.0.0.0:7432", "upstream": "pg-primary:5432", "enabled": true},
+  {"name": "monitor-pg-replica-1", "listen": "0.0.0.0:7433", "upstream": "pg-replica-1:5432", "enabled": true},
+  {"name": "monitor-pg-replica-2", "listen": "0.0.0.0:7434", "upstream": "pg-replica-2:5432", "enabled": true},
+  {"name": "repl-pg-replica-1", "listen": "0.0.0.0:8433", "upstream": "pg-primary:5432", "enabled": true},
+  {"name": "repl-pg-replica-2", "listen": "0.0.0.0:8434", "upstream": "pg-primary:5432", "enabled": true}
+]

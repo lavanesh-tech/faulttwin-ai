@@ -1,0 +1,5 @@
+{"episode":0,"reasons":["write_availability"],"type":"failure_onset","at":"2026-11-28T22:29:10.762Z"}
+{"step":"cut","kind":"network_interruption","target":"pg-primary","fault_id":"261ff914-9","type":"fault_applied","at":"2026-11-28T22:29:11.000Z"}
+{"step":"cut","fault_id":"261ff914-9","type":"fault_reverted","at":"2026-11-28T22:29:25.764Z"}
+{"episode":0,"type":"failure_end","at":"2026-11-28T22:29:26.762Z"}
+{"recovery_seconds":0.998699065,"type":"recovered","at":"2026-11-28T22:29:26.762Z"}

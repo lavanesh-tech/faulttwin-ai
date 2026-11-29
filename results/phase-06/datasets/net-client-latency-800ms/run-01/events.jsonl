@@ -1,0 +1,5 @@
+{"episode":0,"reasons":["write_availability","write_latency"],"type":"failure_onset","at":"2026-11-28T22:32:17.388Z"}
+{"step":"lat","kind":"network_latency","target":"pg-primary","fault_id":"261ff914-12","type":"fault_applied","at":"2026-11-28T22:32:17.635Z"}
+{"episode":0,"type":"failure_end","at":"2026-11-28T22:32:47.388Z"}
+{"step":"lat","fault_id":"261ff914-12","type":"fault_reverted","at":"2026-11-28T22:32:47.391Z"}
+{"recovery_seconds":0.997134873,"type":"recovered","at":"2026-11-28T22:32:48.388Z"}

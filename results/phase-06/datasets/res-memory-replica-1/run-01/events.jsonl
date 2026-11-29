@@ -1,0 +1,3 @@
+{"step":"mem","kind":"memory_pressure","target":"pg-replica-1","fault_id":"261ff914-35","type":"fault_applied","at":"2026-11-28T22:53:34.327Z"}
+{"step":"mem","fault_id":"261ff914-35","type":"fault_reverted","at":"2026-11-28T22:54:04.138Z"}
+{"recovery_seconds":0.91068574,"type":"recovered","at":"2026-11-28T22:54:05.048Z"}

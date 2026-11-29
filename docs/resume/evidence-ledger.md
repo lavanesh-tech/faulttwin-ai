@@ -101,6 +101,19 @@ results and should not be phrased as such.
 | Phase 5 on macOS (debug 342/342, integration 25/25, AppleClang) | TESTED (owner-run) | `results/phase-05/integration/darwin-arm64.log` |
 | Phase 5 CI runs (#10 on `3548ec2`, #11 on `c96a6c4`) | TESTED (CI, green) | owner's GitHub Actions screenshot |
 
+## Phase 6 functional evidence (not resume metrics)
+
+| Item | Status | Evidence |
+|---|---|---|
+| 37 scenario files, 37 distinct configurations, all ten Module G fields | TESTED | `scenarios/`, `faulttwin-chaos validate` |
+| Each of the 11 guards refuses when it fails (32 cases) | TESTED | `Phase6/EachGuardRefuses.*` |
+| `ft-faultctl` refuses outside the lab and for non-lab targets over real HTTP; faults auto-revert | TESTED (Linux container) | `integration.chaos_e2e` |
+| Campaign: 74 runs, 72 matched predictions, 37/37 consistent repeats | MEASURED (1 campaign, container) | `results/phase-06/datasets/campaign.json` |
+| Phase 4 rules on real faults: steps 28/82, episodes 20/36, 0 baseline alerts | MEASURED (1 campaign, container) | same |
+| No acknowledged write lost in 74 runs (83,533 writes) | MEASURED (1 campaign, container) | `index.csv` |
+| Phase 6 on macOS | NOT RUN | |
+| Phase 6 CI | NOT RUN | |
+
 ## Phase 4 (detection on synthetic scenarios)
 
 Measured by the AI assistant in one 4-vCPU Linux cloud container, GCC 13.3 Release, base

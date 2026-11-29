@@ -27,7 +27,17 @@ add_executable(faulttwin_unit_tests
   unit/core/metrics_test.cpp
   unit/storage/memory_store_test.cpp
   unit/storage/recorder_test.cpp
-  unit/api/api_service_test.cpp)
+  unit/api/api_service_test.cpp
+  unit/core/sha256_test.cpp
+  unit/faults/guards_test.cpp
+  unit/faults/controller_test.cpp
+  unit/faults/backend_test.cpp
+  unit/faults/fault_model_test.cpp
+  unit/chaos/scenario_test.cpp
+  unit/chaos/analysis_test.cpp
+  unit/chaos/loadgen_test.cpp
+  unit/chaos/experiment_test.cpp
+  unit/chaos/chaos_options_test.cpp)
 # faulttwin_cli_lib links faulttwin::telemetry PUBLICly, so the telemetry library
 # arrives transitively. Listing it again duplicates it on the link line, which
 # Apple's linker reports as "ignoring duplicate libraries".
@@ -39,9 +49,14 @@ add_executable(faulttwin_unit_tests
 # faulttwin_detect_lib brings faulttwin::detection, faulttwin::features and
 # faulttwin::collectors with it (PUBLIC).
 # faulttwin::api brings faulttwin::storage, faulttwin::observability and faulttwin::core.
+# Phase 6: faulttwin::chaos brings faulttwin::faults; faulttwin_faultctl_lib and
+# faulttwin_chaos_cli_lib are the option parsers of ft-faultctl and faulttwin-chaos.
 target_link_libraries(faulttwin_unit_tests PRIVATE faulttwin_cli_lib faulttwin::ingest
                                                    faulttwin_detect_lib faulttwin::api
+                                                   faulttwin::chaos faulttwin::faults_service
+                                                   faulttwin_faultctl_lib faulttwin_chaos_cli_lib
                                                    GTest::gtest_main)
+target_compile_definitions(faulttwin_unit_tests PRIVATE FAULTTWIN_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 if(FAULTTWIN_HAVE_LIBPQ)
   target_sources(faulttwin_unit_tests PRIVATE unit/monitor_cli_test.cpp
                                              unit/server/daemon_options_test.cpp)
@@ -127,6 +142,30 @@ if(FAULTTWIN_HAVE_LIBPQ)
                      --store postgres)
     set_tests_properties(integration.faulttwind_metadb PROPERTIES
                          LABELS integration RESOURCE_LOCK faulttwin_lab TIMEOUT 60
+                         SKIP_RETURN_CODE 77)
+  endif()
+
+  # ---- Phase 6: ft-faultctl and faulttwin-chaos ----------------------------------------
+  add_test(NAME cli.chaos_validate_scenarios
+           COMMAND faulttwin-chaos validate "${PROJECT_SOURCE_DIR}/scenarios")
+  set_tests_properties(cli.chaos_validate_scenarios PROPERTIES PASS_REGULAR_EXPRESSION
+                       "fault kinds covered \\(13/13\\)")
+  add_test(NAME cli.chaos_run_needs_lab_settings COMMAND ${CMAKE_COMMAND} -E env
+           --unset=FT_CHAOS_MONITOR_NODES $<TARGET_FILE:faulttwin-chaos> run
+           "${PROJECT_SOURCE_DIR}/scenarios")
+  set_tests_properties(cli.chaos_run_needs_lab_settings PROPERTIES WILL_FAIL TRUE)
+  if(TARGET ft-faultctl)
+    add_test(NAME cli.faultctl_refuses_without_lab_env COMMAND ${CMAKE_COMMAND} -E env
+             --unset=FAULTTWIN_ENV $<TARGET_FILE:ft-faultctl>)
+    set_tests_properties(cli.faultctl_refuses_without_lab_env PROPERTIES WILL_FAIL TRUE)
+    add_test(NAME cli.faultctl_refuses_remote_listen COMMAND ${CMAKE_COMMAND} -E env
+             FAULTTWIN_ENV=lab $<TARGET_FILE:ft-faultctl> --listen 0.0.0.0:58475)
+    set_tests_properties(cli.faultctl_refuses_remote_listen PROPERTIES WILL_FAIL TRUE)
+    add_test(NAME integration.chaos_e2e
+             COMMAND "${PROJECT_SOURCE_DIR}/scripts/e2e-chaos.sh" $<TARGET_FILE:ft-faultctl>
+                     $<TARGET_FILE:faulttwin-chaos> 58476)
+    set_tests_properties(integration.chaos_e2e PROPERTIES
+                         LABELS integration RESOURCE_LOCK faulttwin_lab TIMEOUT 300
                          SKIP_RETURN_CODE 77)
   endif()
 

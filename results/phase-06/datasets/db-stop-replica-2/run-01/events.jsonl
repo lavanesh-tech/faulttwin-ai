@@ -1,0 +1,7 @@
+{"step":"stop","kind":"node_stop","target":"pg-replica-2","fault_id":"261ff914-7","type":"fault_applied","at":"2026-11-28T22:27:06.539Z"}
+{"episode":0,"reasons":["replica_unavailable"],"type":"failure_onset","at":"2026-11-28T22:27:07.087Z"}
+{"rule":"telemetry_stale","node":"pg-replica-2","type":"detection_fired","at":"2026-11-28T22:27:10.087Z"}
+{"step":"stop","fault_id":"261ff914-7","type":"fault_reverted","at":"2026-11-28T22:27:26.277Z"}
+{"episode":0,"type":"failure_end","at":"2026-11-28T22:27:27.087Z"}
+{"recovery_seconds":0.810460215,"type":"recovered","at":"2026-11-28T22:27:27.087Z"}
+{"rule":"telemetry_stale","node":"pg-replica-2","type":"detection_resolved","at":"2026-11-28T22:27:33.097Z"}

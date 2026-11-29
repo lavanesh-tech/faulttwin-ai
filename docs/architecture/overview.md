@@ -259,6 +259,23 @@ replication paths; `docker pause/stop` for unavailability; `docker update --cpus
 `stress-ng` sidecar for resource pressure; `ALTER SYSTEM SET recovery_min_apply_delay` for
 replication delay.
 
+**As built in Phase 6 (ADR-0023):** the guards are implemented as eleven separate checks
+(environment, token, allow-listed target, target label, Compose project, lab network, lab GUC,
+Toxiproxy proxy facts, duration, one fault per target, active-fault limit), and every request is
+audited with its guard results. The mechanisms differ from the plan above:
+- Toxiproxy has client, replication and **monitor** paths; the monitor path is how telemetry
+  loss is injected, so the detector loses data while the ground-truth oracle (direct
+  connections) does not.
+- Replication delay is `pg_wal_replay_pause()` / `pg_wal_replay_resume()` on the replica, not
+  `recovery_min_apply_delay` (which needs a configuration reload and applies to new WAL only).
+- CPU pressure is `docker update --cpus` plus a busy loop inside the target container; memory and
+  disk-I/O pressure are shell burners inside the container (`head -c N /dev/zero | tail` holds
+  N bytes; a `dd … conv=fdatasync` loop writes and syncs). Every burner ends on its own after the
+  fault duration plus 5 s. There is no
+  `stress-ng` sidecar (not in the PostgreSQL image) and no `docker update --memory` (lowering a
+  live memory limit can OOM-kill PostgreSQL, which is a crash, already covered).
+- Workload spikes are run by the experiment runner's load generator, not by the controller.
+
 ### 6.10 Safety and approval
 - `ActionRequest {strategy, target, parameters, evidence, requested_by}` → `pending` →
   `approved|rejected|expired` by a human via API/UI → executed only by `ft-faultctl` in the lab.
@@ -307,7 +324,7 @@ JSON logs with `trace_id` propagated from HTTP request to jobs.
 | Small, synthetic datasets overfit | Inflated metrics | Grouped split by scenario, held-out fault type, report CIs and FP/hour |
 | Twin may not match reality | Misleading rankings | Calibration error reported; outcomes labelled simulated; rank stability shown |
 
-## 10. Implemented so far (Phases 1–5)
+## 10. Implemented so far (Phases 1–6)
 
 | Component | Location | Status |
 |---|---|---|
@@ -328,6 +345,9 @@ JSON logs with `trace_id` propagated from HTTP request to jobs.
 | Incidents: model, `IncidentStore` (memory, PostgreSQL meta-db), `IncidentRecorder` | `include/faulttwin/storage/`, `src/storage/` | Phase 5: implemented; contract tested on both stores (ADR-0020) |
 | HTTP API (`ApiService`, `/api/v1`), `faulttwind` daemon on Drogon | `include/faulttwin/api/`, `src/api/`, `src/server/`, `docs/api/openapi.yaml` | Phase 5: implemented, unit and e2e tested (ADR-0021) |
 | Meta-db, Prometheus, Grafana | `compose.yaml`, `lab/metadb/`, `infra/` | Phase 5: tested in the Linux container |
+| Fault model, guards, audit log, `FaultController`, Docker/Toxiproxy backend, `ft-faultctl` | `include/faulttwin/faults/`, `src/faults/`, `src/faultctl/`, `lab/faultctl/` | Phase 6: implemented; unit tested; guards tested negatively against the live lab (ADR-0023) |
+| Toxiproxy in the lab (client, replication and monitor paths) | `compose.yaml`, `lab/toxiproxy/`, `lab/replica/replica-entrypoint.sh` | Phase 6: tested in the Linux container |
+| Scenarios, load generator, oracle labels, experiment runner, datasets, `faulttwin-chaos` | `scenarios/`, `include/faulttwin/chaos/`, `src/chaos/`, `src/chaos_cli/`, `scripts/run-chaos-campaign.sh` | Phase 6: implemented; unit tested; campaign run in the Linux container (ADR-0024) |
 
 Phase 2 differences from the target design in §4–§6: there is no `core` library yet (the only
 clock abstraction needed is the injectable `NowFn`), the event type is still the Phase 1
@@ -348,3 +368,11 @@ HTTP API in one process, as planned. The "incident log" is the PostgreSQL meta-d
 file (ADR-0020, ADR-0022). There is no gRPC (ADR-0022). The API layer is transport-free
 (`ApiService`), and Drogon is only an adapter (ADR-0021). Read endpoints are unauthenticated and
 loopback-only by default; TLS and read authentication are Phase 11.
+
+Phase 6 differences from §4–§6: fault injection is a separate process, `ft-faultctl`, with its
+own token and audit log, as planned, but it runs as the same OS user as the experiment runner and
+talks to Docker through the CLI; running it in its own container with only the Docker socket is
+Phase 11 hardening. The mechanisms differ from §6.9 as listed there. The ground-truth labels come
+from an oracle path (direct connections plus the load generator's acknowledgements), never from
+the monitored path the detector sees (ADR-0024). There is no `chaos` component inside
+`faulttwind`; experiments are run by the `faulttwin-chaos` CLI.

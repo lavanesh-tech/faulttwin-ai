@@ -120,3 +120,49 @@ Kept current with the implementation. Each phase adds its limitations here.
   docker0 address with `--allow-remote`. On Docker Desktop for macOS it is expected to work
   through `host.docker.internal`, but it was not verified.
 - Grafana is AGPL-3.0. It runs as a separate, unmodified container only.
+
+## Phase 6
+- **The campaign ran in one 4-vCPU Linux cloud container.** The lab, Toxiproxy, `ft-faultctl`,
+  the load generator and the runner share the same host, so latency and lag values include
+  contention. Nothing is independently reproduced.
+- **Expected outcomes are predictions.** Each scenario's `expected_outcome` was written before
+  the campaign. A mismatch is a finding about the scenario, the failure definition or the
+  lab, and is reported, never fixed by editing the expectation.
+- **Timing varies between runs.** Schedules, workloads and seeds are fixed and recorded, but a
+  real cluster does not replay identically. Orchestration is reproducible; data is not
+  bit-identical. Repeats are reported per scenario.
+- **The monitor reads PostgreSQL only.** Per-container CPU and memory are not in the
+  observations, so resource-pressure faults are visible to the detector only through their
+  effect on PostgreSQL (latency, lag), and the Phase 4 CPU rule cannot fire on the live lab.
+- **Client-path faults are invisible to a database-side monitor.** Latency, resets or a cut
+  between the application and the primary harm clients but leave every PostgreSQL statistic
+  normal. Such steps count as undetected; that is a property of server-side monitoring, not a
+  bug to tune away.
+- **Toxiproxy latency is applied downstream only** (server to client). Upstream latency, slicer
+  and limit_data toxics are not used.
+- **`ft-faultctl` runs as the same OS user as the runner** and calls the Docker CLI, so the
+  separation is of capability (token, guards, audit), not of OS identity. The Docker socket is
+  root-equivalent on the host. Running the controller in its own container with only the
+  socket, and a separate user, is Phase 11 hardening.
+- **A controller crash in the middle of applying a node fault** (pause, stop, CPU limit) leaves
+  it in place until a person reverts it. Toxics and disabled proxies are reconciled at the next
+  start, and pressure burners end on their own after the fault duration plus 5 s.
+- **Docker cannot clear a CPU limit.** After a CPU fault, a container that had no limit gets a
+  limit equal to the host's CPU count, which does not throttle it but is not the original
+  setting.
+- **The load generator runs inside the runner process** on the same host. It records offered,
+  attempted, acknowledged, failed and in-doubt writes per second; a slow runner thread shows up
+  as offered-but-not-attempted slots rather than as database failures.
+- **Integrity checks cover the run's own rows only** (`lab_app.chaos_writes` for the run id).
+  They do not check other tables, indexes or WAL consistency beyond replica row counts.
+- **In this container the Toxiproxy image was built locally** from the 2.12.0 release binaries
+  (the registry blob host was blocked) and used through `FT_TOXIPROXY_IMAGE`. The Mac and CI use
+  the official image, pinned by digest.
+- The fault mechanisms differ from overview §6.9 (no `stress-ng`, no `recovery_min_apply_delay`,
+  no `docker update --memory`); ADR-0023 records why.
+- **Campaign findings (one campaign, 74 runs).** The Phase 4 rules detected 0/16 client-path
+  steps, 0/10 resource steps, and no lag episode when the standby link was gone (partition or
+  reset), because the primary then reports no lag row for that replica. One prediction
+  (`ovl-read-spike-under-cpu-limit`) was wrong in both runs: no failure occurred. These are
+  reported as measured and the rules were not tuned on them.
+- The integration test and the campaign ran under GCC debug only, not under a sanitizer.

@@ -1,0 +1,5 @@
+{"step":"rst","kind":"connection_reset","target":"pg-replica-2","fault_id":"261ff914-30","type":"fault_applied","at":"2026-11-28T22:48:02.355Z"}
+{"episode":0,"reasons":["replica_lag"],"type":"failure_onset","at":"2026-11-28T22:48:13.104Z"}
+{"step":"rst","fault_id":"261ff914-30","type":"fault_reverted","at":"2026-11-28T22:48:27.107Z"}
+{"episode":0,"type":"failure_end","at":"2026-11-28T22:48:28.104Z"}
+{"recovery_seconds":0.997993672,"type":"recovered","at":"2026-11-28T22:48:28.104Z"}

@@ -2,7 +2,7 @@
 
 Status: **Phase 0 design document.** The owner's master specification is the source of truth; this
 file condenses it into stable requirement IDs, MVP boundaries and the assumptions behind them.
-Implemented so far: FR-TEL-1/2 (Phase 1), FR-TEL-3/4/5 (Phase 2), FR-MON-1/2/3 (Phase 3) and FR-FEAT-1, FR-DET-1 (Phase 4, detection measured on synthetic scenarios only).
+Implemented so far: FR-TEL-1/2 (Phase 1), FR-TEL-3/4/5 (Phase 2), FR-MON-1/2/3 (Phase 3), FR-FEAT-1, FR-DET-1 (Phase 4, detection measured on synthetic scenarios only), FR-API-1 and the incident part of FR-INC-1 (Phase 5), and FR-CHAOS-1/2 (Phase 6, lab only).
 
 ## 1. Problem statement
 
@@ -34,8 +34,8 @@ results are not presented as commercial or production outcomes.
 | FR-ML-2 | Native ONNX Runtime inference in C++; Python↔C++ parity tests; deterministic fallback; explicit abstention | E | 7 |
 | FR-TWIN-1 | Custom discrete-event simulator: logical clock, priority-queue scheduling, deterministic same-timestamp ordering, seeded randomness | F | 8 |
 | FR-TWIN-2 | Model primary/replicas, health states, connectivity, replication, WAL propagation, backlog, workload, recovery delays, availability | F | 8 |
-| FR-CHAOS-1 | Reproducible lab-only experiments: latency, interruption, connection failures, crashes, stalled replication, CPU/memory/disk-I/O pressure, workload spikes, telemetry loss, overlapping faults | G | 6 |
-| FR-CHAOS-2 | Each scenario: id, topology, workload, fault config, seed, ground-truth timestamps, failure definition, invariants, recovery criteria, outcome | G | 6 |
+| FR-CHAOS-1 | Reproducible lab-only experiments: latency, interruption, connection failures, crashes, stalled replication, CPU/memory/disk-I/O pressure, workload spikes, telemetry loss, overlapping faults | G | 6 (implemented: 13 fault kinds behind 11 environment guards, ADR-0023; campaign run in the Linux container) |
+| FR-CHAOS-2 | Each scenario: id, topology, workload, fault config, seed, ground-truth timestamps, failure definition, invariants, recovery criteria, outcome | G | 6 (implemented: 37 scenario files, labelled datasets with manifests, ADR-0024) |
 | FR-REC-1 | Strategies: continue monitoring, reduce workload, wait for replica catch-up, restore connectivity, restart failed database, prepare controlled failover, promote eligible replica after safety checks | H | 9 |
 | FR-REC-2 | Reject unsafe strategies before ranking; explicit ABSTAIN; never prefer an unsafe promotion for lower downtime | H | 9 |
 | FR-REC-3 | Advisory mode; any later lab execution requires human approval, authorization, topology revalidation, fencing checks, audit | H | 9 |

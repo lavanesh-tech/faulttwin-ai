@@ -71,3 +71,20 @@ functional results and one build-cost measurement. No API performance is claimed
 | Prometheus scrape and Grafana provisioning | Prometheus 3.5.0, Grafana 12.1.0, faulttwind on docker0 | `up` = 1; datasource health OK; dashboard provisioned | `results/phase-05/observability/linux-x86_64-container.txt` | TESTED (container) |
 | Drogon build cost | release, fresh build dir, -j4, GCC 13.3 | 50.4 s (rest of the project 66.2 s, configure 8.0 s) | `results/phase-05/build-cost/linux-x86_64-container.txt` | MEASURED (1 run, container) |
 | Meta-db memory | `docker stats` after the integration run | 39.8 MiB | phase report / ADR-0020 | MEASURED (1 sample) |
+
+## Phase 6 (chaos engineering and datasets)
+
+Run by the AI assistant in one 4-vCPU Linux cloud container, base `b4536a4` plus uncommitted
+Phase 6 changes. **Not independently verified. Not run on macOS or in CI.** One campaign; the
+values describe this lab on this host, not PostgreSQL in general.
+
+| Item | Configuration | Value | Artifact | Status |
+|---|---|---|---|---|
+| Presets | GCC + Clang × debug, release, asan-ubsan, tsan | all 8 pass (466 tests; 468 in release); sanitizers clean | `results/phase-06/{gcc,clang}/` | TESTED (container) |
+| Integration suite | GCC debug, `FT_INTEGRATION=1`, lab with Toxiproxy | 26/26 passed | `results/phase-06/integration/linux-x86_64-container.log` | TESTED (container) |
+| Negative guard tests | unit | 32/32 refusals, nothing applied, audited | `Phase6/EachGuardRefuses.*` | TESTED |
+| Scenario catalog | `faulttwin-chaos validate scenarios` | 37 files, 37 distinct configurations | `scenarios/` | TESTED |
+| Campaign | 37 scenarios × 2 runs, 75 min 43 s | 74/74 valid; 72/74 matched predictions; 37/37 consistent repeats; 36 runs with a failure | `results/phase-06/datasets/campaign.json` | MEASURED (1 campaign, container) |
+| Detection coverage, Phase 4 rules on the monitored path | same | steps 28/82 (34.1 %); episodes 20/36 (55.6 %); 0 baseline alerts | same, `index.csv` | MEASURED (1 campaign, container) |
+| Recovery | same | 74/74 within criteria; median 1.0 s, max 15.4 s after the last revert | same | MEASURED (1 campaign, container) |
+| Data integrity | same | 83,533 acknowledged writes, 0 lost; replicas converged and one primary in 74/74 | same | MEASURED (1 campaign, container) |

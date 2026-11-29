@@ -12,8 +12,8 @@ approves it after technical review.
 | 2 | Concurrent telemetry ingestion | Complete | Commits `3539c5c`, `f0624a4`. Approved by the owner; criterion 2.11 (full Experiment 2) deferred to Phase 11. Linux: GCC + Clang, 4 presets pass, TSan clean. macOS debug + release pass (AppleClang 21). CI green (run #3). Benchmarks measured in a cloud container only |
 | 3 | PostgreSQL monitoring | Complete | Commits `09d2e74`, `6e23c81`. Approved by the owner. macOS (owner): debug 179/179, integration 7/7. CI green (run #6). Collection measured in a cloud container only |
 | 4 | Time-series features and anomaly detection | Complete | Commits `34879bf`, `6209dee`. Approved by the owner. Linux container: GCC + Clang, 4 presets pass (246/248 tests), 8/8 integration tests. Rules, naive baseline, k-NN and perceptron evaluated on synthetic scenarios only. macOS (owner): debug 246/246, integration 8/8. CI green (run #8) |
-| 5 | Persistence, APIs and observability | In review | Linux container: GCC + Clang, 4 presets pass (342/344 tests), sanitizers clean; integration 25/25 against the lab and the meta-db; Prometheus scrape verified. gRPC deferred (ADR-0022). Not yet run on macOS or in CI |
-| 6 | Chaos engineering and dataset generation | Not started | |
+| 5 | Persistence, APIs and observability | Complete | Commits `3548ec2`, `c96a6c4`, `b4536a4`. Approved by the owner. Linux container: 4 presets × GCC/Clang pass (342/344 tests), sanitizers clean, integration 25/25. macOS (owner): debug 342/342, integration 25/25. CI green (runs #10, #11). gRPC deferred (ADR-0022) |
+| 6 | Chaos engineering and dataset generation | In review | Linux container: 4 presets × GCC/Clang pass (466/468 tests), sanitizers clean, integration 26/26; campaign 37 scenarios × 2 runs, 72/74 matched predictions, all invariants held. Not yet run on macOS or in CI |
 | 7 | ML training and native C++ inference | Not started | |
 | 8 | Custom digital twin | Not started | |
 | 9 | Recovery evaluation and ranking | Not started | |
@@ -22,6 +22,25 @@ approves it after technical review.
 | 12 | Portfolio, documentation and interview preparation | Not started | |
 
 ## Phase log
+
+### 2026-11-28 — Phase 5 approved; Phase 6 submitted for review
+- The owner approved Phase 5 and authorised Phase 6 ("next"), after pushing `3548ec2`,
+  `c96a6c4` and `b4536a4`.
+- Implemented: `faulttwin_faults` and `ft-faultctl` (13 fault kinds, 11 guards, audit log,
+  reaper, reconciliation; Docker and Toxiproxy backends), Toxiproxy 2.12.0 in the lab with the
+  replicas streaming through it, `faulttwin_chaos` and `faulttwin-chaos` (scenarios, seeded load
+  generator, oracle and monitored telemetry, labels, recovery, integrity, manifests), 37
+  scenarios, the campaign script. ADR-0023 and ADR-0024 added.
+- Verified (assistant, Linux container): 4 presets × GCC/Clang pass (466/468), sanitizers
+  clean; integration 26/26; clang-format and clang-tidy clean; Phase 4 output byte-identical.
+- Measured (1 campaign, container, 74 runs): 72/74 outcomes matched predictions; 37/37
+  scenarios consistent across repeats; step detection 28/82, episode detection 20/36, no
+  baseline alerts; recovery 74/74; no acknowledged write lost in any run.
+- Findings: client-path, partitioned-replica and resource faults are not detected by the
+  Phase 4 rules; one prediction was wrong in both runs. Report §12.
+- Not run: macOS, CI, sanitizers on the integration test and campaign.
+- Waiting on: owner review and approval (6.15). Phase 7 not started.
+- Report: `docs/phase-reports/phase-06.md`.
 
 ### 2026-11-28 — Phase 4 approved; Phase 5 submitted for review
 - The owner approved Phase 4 and authorised Phase 5 ("next").
@@ -46,7 +65,7 @@ approves it after technical review.
 - Owner-run on the Mac (after building Trantor without TLS, because it fails against OpenSSL 4.x): debug 342/342, integration 25/25.
 - Owner pushed `3548ec2` and `c96a6c4` (Trantor TSan suppression). CI run #10 on `3548ec2` green (8m 18s) and run #11 on `c96a6c4` green (8m 17s), seen in the owner's GitHub Actions screenshot.
 - Not run: API load and latency.
-- Waiting on: owner review and approval (5.14). Phase 6 not started.
+- Approved by the owner on 2026-11-28 ("next").
 - Report: `docs/phase-reports/phase-05.md`.
 
 ### 2026-11-26 — Phase 3 approved; Phase 4 submitted for review

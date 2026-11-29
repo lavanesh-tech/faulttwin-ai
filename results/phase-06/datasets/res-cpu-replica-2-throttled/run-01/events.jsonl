@@ -1,0 +1,3 @@
+{"step":"cpu","kind":"cpu_pressure","target":"pg-replica-2","fault_id":"261ff914-33","type":"fault_applied","at":"2026-11-28T22:51:20.017Z"}
+{"step":"cpu","fault_id":"261ff914-33","type":"fault_reverted","at":"2026-11-28T22:51:49.366Z"}
+{"recovery_seconds":0.713421335,"type":"recovered","at":"2026-11-28T22:51:50.079Z"}

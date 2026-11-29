@@ -1,0 +1,5 @@
+{"step":"loss","kind":"telemetry_loss","target":"pg-primary","fault_id":"261ff914-38","type":"fault_applied","at":"2026-11-28T22:56:36.146Z"}
+{"rule":"telemetry_stale","node":"pg-primary","type":"detection_fired","at":"2026-11-28T22:56:39.822Z"}
+{"step":"loss","fault_id":"261ff914-38","type":"fault_reverted","at":"2026-11-28T22:56:55.823Z"}
+{"recovery_seconds":0.999223163,"type":"recovered","at":"2026-11-28T22:56:56.822Z"}
+{"rule":"telemetry_stale","node":"pg-primary","type":"detection_resolved","at":"2026-11-28T22:57:01.832Z"}

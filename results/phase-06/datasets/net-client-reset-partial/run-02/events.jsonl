@@ -1,0 +1,3 @@
+{"step":"rst","kind":"connection_reset","target":"pg-primary","fault_id":"261ff914-53","type":"fault_applied","at":"2026-11-28T23:13:08.302Z"}
+{"step":"rst","fault_id":"261ff914-53","type":"fault_reverted","at":"2026-11-28T23:13:28.042Z"}
+{"recovery_seconds":0.995291578,"type":"recovered","at":"2026-11-28T23:13:29.037Z"}

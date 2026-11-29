@@ -6,10 +6,14 @@
 # another, and each node needs its own cluster_name (replicas report it to the primary as
 # application_name, which is how the collector matches replication edges to nodes).
 #
+# Phase 6: every network path that a fault may disturb goes through Toxiproxy (client
+# writes, replication, monitoring), so a network fault never needs privileges inside a
+# database container. Only ft-faultctl drives Toxiproxy and Docker (ADR-0023).
+#
 # Lab only. Secrets come from .env (create it with scripts/lab-init-env.sh; never commit it).
 # Ports are published on 127.0.0.1 only. Every container carries the label
 # faulttwin.role=lab-target, and every server runs with faulttwin.lab=on, which the fault
-# injection guards (Phase 6, docs/architecture/overview.md §6.9) will require.
+# injection guards (Phase 6, docs/architecture/overview.md §6.9) require.
 name: faulttwin-lab
 
 x-postgres-image: &postgres-image
@@ -99,7 +103,9 @@ services:
       - faulttwin.lab=on
     environment: &replica-env
       FT_REPLICATION_PASSWORD: ${FT_REPLICATION_PASSWORD:?set FT_REPLICATION_PASSWORD in .env}
-      FT_PRIMARY_HOST: pg-primary
+      # Replication goes through Toxiproxy (Phase 6) so replication faults can be injected.
+      FT_PRIMARY_HOST: toxiproxy
+      FT_PRIMARY_PORT: "8433"
       FT_REPLICATION_SLOT: pg_replica_1
     volumes:
       - pg-replica-1-data:/var/lib/postgresql/data
@@ -111,7 +117,7 @@ services:
       faulttwin.role: lab-target
       faulttwin.node: pg-replica-1
     depends_on:
-      pg-primary:
+      toxiproxy:
         condition: service_healthy
     healthcheck: &replica-health
       test: ["CMD-SHELL", "pg_isready -U postgres -h 127.0.0.1 -p 5432"]
@@ -150,6 +156,7 @@ services:
       - faulttwin.lab=on
     environment:
       <<: *replica-env
+      FT_PRIMARY_PORT: "8434"
       FT_REPLICATION_SLOT: pg_replica_2
     volumes:
       - pg-replica-2-data:/var/lib/postgresql/data
@@ -161,9 +168,39 @@ services:
       faulttwin.role: lab-target
       faulttwin.node: pg-replica-2
     depends_on:
-      pg-primary:
+      toxiproxy:
         condition: service_healthy
     healthcheck: *replica-health
+
+  # Toxiproxy 2.12.0 (Phase 6): proxies defined in lab/toxiproxy/toxiproxy.json. The admin API
+  # and the proxies are published on 127.0.0.1 only; replication proxies are not published.
+  # FT_TOXIPROXY_IMAGE may name a locally built image of the same release (see
+  # docs/phase-reports/phase-06.md); the default is the official multi-arch image, pinned.
+  toxiproxy:
+    image: ${FT_TOXIPROXY_IMAGE:-ghcr.io/shopify/toxiproxy:2.12.0@sha256:9378ed52a28bc50edc1350f936f518f31fa95f0d15917d6eb40b8e376d1a214e}
+    hostname: toxiproxy
+    command: ["-host=0.0.0.0", "-config=/config/toxiproxy.json"]
+    volumes:
+      - ./lab/toxiproxy/toxiproxy.json:/config/toxiproxy.json:ro
+    ports:
+      - "127.0.0.1:${FT_TOXIPROXY_ADMIN_PORT:-58474}:8474"
+      - "127.0.0.1:${FT_CHAOS_CLIENT_PORT:-56432}:6432"
+      - "127.0.0.1:${FT_CHAOS_MONITOR_PRIMARY_PORT:-57432}:7432"
+      - "127.0.0.1:${FT_CHAOS_MONITOR_REPLICA1_PORT:-57433}:7433"
+      - "127.0.0.1:${FT_CHAOS_MONITOR_REPLICA2_PORT:-57434}:7434"
+    networks: [lab]
+    labels:
+      faulttwin.role: lab-target
+      faulttwin.node: toxiproxy
+    depends_on:
+      pg-primary:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/toxiproxy-cli", "list"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+      start_period: 2s
 
   # FaultTwin's own database (Phase 5): incidents and, later, approvals and audit records.
   # Deliberately NOT on the lab network and NOT labelled lab-target, so fault injection can

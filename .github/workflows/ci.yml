@@ -54,13 +54,13 @@ jobs:
         run: scripts/verify-presets.sh ${{ matrix.compiler }} ${{ matrix.preset }}
       - name: Show log on failure
         if: failure()
-        run: cat results/phase-05/${{ matrix.compiler }}/${{ matrix.preset }}.log
+        run: cat results/phase-06/${{ matrix.compiler }}/${{ matrix.preset }}.log
       - name: Upload logs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: logs-${{ matrix.compiler }}-${{ matrix.preset }}
-          path: results/phase-05/${{ matrix.compiler }}/
+          path: results/phase-06/${{ matrix.compiler }}/
           retention-days: 14
 
   clang-tidy:
@@ -86,10 +86,14 @@ jobs:
   # checks that the synthetic detection evaluation reproduces the committed results exactly.
   # Phase 5 adds the meta-db: the incident-store contract and migration tests run against it,
   # and faulttwind runs end to end over HTTP with --store postgres.
+  # Phase 6 adds Toxiproxy to the lab (the replicas now stream through it) and the chaos
+  # end-to-end test: ft-faultctl must refuse outside the lab, with a bad token file, with a
+  # missing or wrong token, for the meta-db and for impostor containers; it applies and
+  # auto-reverts real faults, and faulttwin-chaos produces a complete labelled dataset.
   integration:
     name: integration (PostgreSQL lab)
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Install toolchain
@@ -123,7 +127,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: logs-integration
-          path: results/phase-05/integration/
+          path: results/phase-06/integration/
           retention-days: 14
       - name: Stop the lab cluster
         if: always()

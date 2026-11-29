@@ -1,0 +1,5 @@
+{"episode":0,"reasons":["write_availability"],"type":"failure_onset","at":"2026-11-28T22:34:31.861Z"}
+{"step":"rst","kind":"connection_reset","target":"pg-primary","fault_id":"261ff914-14","type":"fault_applied","at":"2026-11-28T22:34:32.129Z"}
+{"step":"rst","fault_id":"261ff914-14","type":"fault_reverted","at":"2026-11-28T22:34:46.864Z"}
+{"episode":0,"type":"failure_end","at":"2026-11-28T22:34:47.861Z"}
+{"recovery_seconds":0.997650687,"type":"recovered","at":"2026-11-28T22:34:47.861Z"}

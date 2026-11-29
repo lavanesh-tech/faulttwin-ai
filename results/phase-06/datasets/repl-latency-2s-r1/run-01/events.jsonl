@@ -1,0 +1,3 @@
+{"step":"lat","kind":"network_latency","target":"pg-replica-1","fault_id":"261ff914-25","type":"fault_applied","at":"2026-11-28T22:43:09.974Z"}
+{"step":"lat","fault_id":"261ff914-25","type":"fault_reverted","at":"2026-11-28T22:43:39.710Z"}
+{"recovery_seconds":0.995801672,"type":"recovered","at":"2026-11-28T22:43:40.705Z"}

@@ -13,6 +13,7 @@ CMakeUserPresets.json
 
 # Secrets: never commit
 .env
+.lab/
 .env.*
 !.env.example
 *.pem

@@ -1,0 +1,508 @@
+date_utc: 2026-11-28T22:20:43Z
+uname: Linux 6.18.44-fc-v880 x86_64
+docker: 29.9.3
+compose: 5.7.1
+postgres: postgres (PostgreSQL) 17.12 (Debian 17.12-1.pgdg12+1)
+git_commit: b4536a408a71ae88c54cf32d3606c2ec1707deea
+
+Internal ctest changing into directory: /home/user/work/faulttwin-ai/build/debug
+UpdateCTestConfiguration  from :/home/user/work/faulttwin-ai/build/debug/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/user/work/faulttwin-ai/build/debug/DartConfiguration.tcl
+Test project /home/user/work/faulttwin-ai/build/debug
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 421
+      Start 421: integration.LibpqSessionTest.RefusedConnectionIsAClassifiedError
+
+421: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=LibpqSessionTest.RefusedConnectionIsAClassifiedError" "--gtest_also_run_disabled_tests"
+421: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+421: Test timeout computed to be: 180
+421: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+421: Note: Google Test filter = LibpqSessionTest.RefusedConnectionIsAClassifiedError
+421: [==========] Running 1 test from 1 test suite.
+421: [----------] Global test environment set-up.
+421: [----------] 1 test from LibpqSessionTest
+421: [ RUN      ] LibpqSessionTest.RefusedConnectionIsAClassifiedError
+421: [       OK ] LibpqSessionTest.RefusedConnectionIsAClassifiedError (0 ms)
+421: [----------] 1 test from LibpqSessionTest (0 ms total)
+421: 
+421: [----------] Global test environment tear-down
+421: [==========] 1 test from 1 test suite ran. (0 ms total)
+421: [  PASSED  ] 1 test.
+ 1/26 Test #421: integration.LibpqSessionTest.RefusedConnectionIsAClassifiedError ....................................................................................................................................   Passed    0.01 sec
+test 422
+      Start 422: integration.LibpqSessionTest.CollectorReportsAnUnreachableNodeAsDown
+
+422: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=LibpqSessionTest.CollectorReportsAnUnreachableNodeAsDown" "--gtest_also_run_disabled_tests"
+422: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+422: Test timeout computed to be: 180
+422: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+422: Note: Google Test filter = LibpqSessionTest.CollectorReportsAnUnreachableNodeAsDown
+422: [==========] Running 1 test from 1 test suite.
+422: [----------] Global test environment set-up.
+422: [----------] 1 test from LibpqSessionTest
+422: [ RUN      ] LibpqSessionTest.CollectorReportsAnUnreachableNodeAsDown
+422: [       OK ] LibpqSessionTest.CollectorReportsAnUnreachableNodeAsDown (0 ms)
+422: [----------] 1 test from LibpqSessionTest (0 ms total)
+422: 
+422: [----------] Global test environment tear-down
+422: [==========] 1 test from 1 test suite ran. (0 ms total)
+422: [  PASSED  ] 1 test.
+ 2/26 Test #422: integration.LibpqSessionTest.CollectorReportsAnUnreachableNodeAsDown ................................................................................................................................   Passed    0.01 sec
+test 423
+      Start 423: integration.LabClusterTest.TopologyIsOnePrimaryWithTwoStreamingReplicas
+
+423: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=LabClusterTest.TopologyIsOnePrimaryWithTwoStreamingReplicas" "--gtest_also_run_disabled_tests"
+423: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+423: Test timeout computed to be: 180
+423: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+423: Note: Google Test filter = LabClusterTest.TopologyIsOnePrimaryWithTwoStreamingReplicas
+423: [==========] Running 1 test from 1 test suite.
+423: [----------] Global test environment set-up.
+423: [----------] 1 test from LabClusterTest
+423: [ RUN      ] LabClusterTest.TopologyIsOnePrimaryWithTwoStreamingReplicas
+423: [       OK ] LabClusterTest.TopologyIsOnePrimaryWithTwoStreamingReplicas (55 ms)
+423: [----------] 1 test from LabClusterTest (57 ms total)
+423: 
+423: [----------] Global test environment tear-down
+423: [==========] 1 test from 1 test suite ran. (57 ms total)
+423: [  PASSED  ] 1 test.
+ 3/26 Test #423: integration.LabClusterTest.TopologyIsOnePrimaryWithTwoStreamingReplicas .............................................................................................................................   Passed    0.06 sec
+test 424
+      Start 424: integration.LabClusterTest.MonitoringRoleIsReadOnlyAndLeastPrivileged
+
+424: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=LabClusterTest.MonitoringRoleIsReadOnlyAndLeastPrivileged" "--gtest_also_run_disabled_tests"
+424: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+424: Test timeout computed to be: 180
+424: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+424: Note: Google Test filter = LabClusterTest.MonitoringRoleIsReadOnlyAndLeastPrivileged
+424: [==========] Running 1 test from 1 test suite.
+424: [----------] Global test environment set-up.
+424: [----------] 1 test from LabClusterTest
+424: [ RUN      ] LabClusterTest.MonitoringRoleIsReadOnlyAndLeastPrivileged
+424: [       OK ] LabClusterTest.MonitoringRoleIsReadOnlyAndLeastPrivileged (13 ms)
+424: [----------] 1 test from LabClusterTest (13 ms total)
+424: 
+424: [----------] Global test environment tear-down
+424: [==========] 1 test from 1 test suite ran. (13 ms total)
+424: [  PASSED  ] 1 test.
+ 4/26 Test #424: integration.LabClusterTest.MonitoringRoleIsReadOnlyAndLeastPrivileged ...............................................................................................................................   Passed    0.02 sec
+test 425
+      Start 425: integration.LabClusterTest.WorkloadShowsUpInRatesAndReplicasCatchUp
+
+425: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=LabClusterTest.WorkloadShowsUpInRatesAndReplicasCatchUp" "--gtest_also_run_disabled_tests"
+425: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+425: Test timeout computed to be: 180
+425: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+425: Note: Google Test filter = LabClusterTest.WorkloadShowsUpInRatesAndReplicasCatchUp
+425: [==========] Running 1 test from 1 test suite.
+425: [----------] Global test environment set-up.
+425: [----------] 1 test from LabClusterTest
+425: [ RUN      ] LabClusterTest.WorkloadShowsUpInRatesAndReplicasCatchUp
+425: [ measured ] replicas replayed 200 commits within 12 ms of the post-workload snapshot
+425: [       OK ] LabClusterTest.WorkloadShowsUpInRatesAndReplicasCatchUp (483 ms)
+425: [----------] 1 test from LabClusterTest (483 ms total)
+425: 
+425: [----------] Global test environment tear-down
+425: [==========] 1 test from 1 test suite ran. (483 ms total)
+425: [  PASSED  ] 1 test.
+ 5/26 Test #425: integration.LabClusterTest.WorkloadShowsUpInRatesAndReplicasCatchUp .................................................................................................................................   Passed    0.49 sec
+test 426
+      Start 426: integration.LabClusterTest.StoppedReplicaIsDetectedAsDownAndRecovers
+
+426: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=LabClusterTest.StoppedReplicaIsDetectedAsDownAndRecovers" "--gtest_also_run_disabled_tests"
+426: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+426: Test timeout computed to be: 180
+426: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+426: Note: Google Test filter = LabClusterTest.StoppedReplicaIsDetectedAsDownAndRecovers
+426: [==========] Running 1 test from 1 test suite.
+426: [----------] Global test environment set-up.
+426: [----------] 1 test from LabClusterTest
+426: [ RUN      ] LabClusterTest.StoppedReplicaIsDetectedAsDownAndRecovers
+426: [ measured ] docker compose stop took 718 ms; outage detected 9 ms after stop returned; healthy again 553 ms after start was issued
+426: [       OK ] LabClusterTest.StoppedReplicaIsDetectedAsDownAndRecovers (1508 ms)
+426: [----------] 1 test from LabClusterTest (1508 ms total)
+426: 
+426: [----------] Global test environment tear-down
+426: [==========] 1 test from 1 test suite ran. (1508 ms total)
+426: [  PASSED  ] 1 test.
+ 6/26 Test #426: integration.LabClusterTest.StoppedReplicaIsDetectedAsDownAndRecovers ................................................................................................................................   Passed    1.52 sec
+test 427
+      Start 427: integration.LabClusterTest.PausedReplicaTimesOutInsteadOfHanging
+
+427: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=LabClusterTest.PausedReplicaTimesOutInsteadOfHanging" "--gtest_also_run_disabled_tests"
+427: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+427: Test timeout computed to be: 180
+427: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+427: Note: Google Test filter = LabClusterTest.PausedReplicaTimesOutInsteadOfHanging
+427: [==========] Running 1 test from 1 test suite.
+427: [----------] Global test environment set-up.
+427: [----------] 1 test from LabClusterTest
+427: [ RUN      ] LabClusterTest.PausedReplicaTimesOutInsteadOfHanging
+427: [ measured ] paused replica: cycle with open connection 1011 ms (client deadline 1000 ms), reconnect cycle 2011 ms (connect_timeout 2 s), healthy again 24 ms after unpause
+427: [       OK ] LabClusterTest.PausedReplicaTimesOutInsteadOfHanging (3454 ms)
+427: [----------] 1 test from LabClusterTest (3454 ms total)
+427: 
+427: [----------] Global test environment tear-down
+427: [==========] 1 test from 1 test suite ran. (3454 ms total)
+427: [  PASSED  ] 1 test.
+ 7/26 Test #427: integration.LabClusterTest.PausedReplicaTimesOutInsteadOfHanging ....................................................................................................................................   Passed    3.46 sec
+test 428
+      Start 428: integration.LabDetectionTest.StoppedReplicaRaisesStaleTelemetryAndResolves
+
+428: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=LabDetectionTest.StoppedReplicaRaisesStaleTelemetryAndResolves" "--gtest_also_run_disabled_tests"
+428: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+428: Test timeout computed to be: 180
+428: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+428: Note: Google Test filter = LabDetectionTest.StoppedReplicaRaisesStaleTelemetryAndResolves
+428: [==========] Running 1 test from 1 test suite.
+428: [----------] Global test environment set-up.
+428: [----------] 1 test from LabDetectionTest
+428: [ RUN      ] LabDetectionTest.StoppedReplicaRaisesStaleTelemetryAndResolves
+428: [ measured ] telemetry_stale fired 3037 ms after docker compose stop returned; resolved 6114 ms after start was issued (1 s cycles)
+428: [       OK ] LabDetectionTest.StoppedReplicaRaisesStaleTelemetryAndResolves (15094 ms)
+428: [----------] 1 test from LabDetectionTest (15094 ms total)
+428: 
+428: [----------] Global test environment tear-down
+428: [==========] 1 test from 1 test suite ran. (15095 ms total)
+428: [  PASSED  ] 1 test.
+ 8/26 Test #428: integration.LabDetectionTest.StoppedReplicaRaisesStaleTelemetryAndResolves ..........................................................................................................................   Passed   15.10 sec
+test 429
+      Start 429: integration.MetaDb.MigrateIsIdempotent
+
+429: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=MetaDb.MigrateIsIdempotent" "--gtest_also_run_disabled_tests"
+429: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+429: Test timeout computed to be: 180
+429: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+429: Note: Google Test filter = MetaDb.MigrateIsIdempotent
+429: [==========] Running 1 test from 1 test suite.
+429: [----------] Global test environment set-up.
+429: [----------] 1 test from MetaDb
+429: [ RUN      ] MetaDb.MigrateIsIdempotent
+429: [       OK ] MetaDb.MigrateIsIdempotent (20 ms)
+429: [----------] 1 test from MetaDb (20 ms total)
+429: 
+429: [----------] Global test environment tear-down
+429: [==========] 1 test from 1 test suite ran. (20 ms total)
+429: [  PASSED  ] 1 test.
+ 9/26 Test #429: integration.MetaDb.MigrateIsIdempotent ..............................................................................................................................................................   Passed    0.03 sec
+test 430
+      Start 430: integration.MetaDb.RefusesASchemaNewerThanThisBuild
+
+430: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=MetaDb.RefusesASchemaNewerThanThisBuild" "--gtest_also_run_disabled_tests"
+430: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+430: Test timeout computed to be: 180
+430: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+430: Note: Google Test filter = MetaDb.RefusesASchemaNewerThanThisBuild
+430: [==========] Running 1 test from 1 test suite.
+430: [----------] Global test environment set-up.
+430: [----------] 1 test from MetaDb
+430: [ RUN      ] MetaDb.RefusesASchemaNewerThanThisBuild
+430: [       OK ] MetaDb.RefusesASchemaNewerThanThisBuild (30 ms)
+430: [----------] 1 test from MetaDb (30 ms total)
+430: 
+430: [----------] Global test environment tear-down
+430: [==========] 1 test from 1 test suite ran. (30 ms total)
+430: [  PASSED  ] 1 test.
+10/26 Test #430: integration.MetaDb.RefusesASchemaNewerThanThisBuild .................................................................................................................................................   Passed    0.04 sec
+test 431
+      Start 431: integration.MetaDb.OneOpenIncidentPerRuleAndNodeIsEnforcedByTheDatabase
+
+431: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=MetaDb.OneOpenIncidentPerRuleAndNodeIsEnforcedByTheDatabase" "--gtest_also_run_disabled_tests"
+431: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+431: Test timeout computed to be: 180
+431: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+431: Note: Google Test filter = MetaDb.OneOpenIncidentPerRuleAndNodeIsEnforcedByTheDatabase
+431: [==========] Running 1 test from 1 test suite.
+431: [----------] Global test environment set-up.
+431: [----------] 1 test from MetaDb
+431: [ RUN      ] MetaDb.OneOpenIncidentPerRuleAndNodeIsEnforcedByTheDatabase
+431: [       OK ] MetaDb.OneOpenIncidentPerRuleAndNodeIsEnforcedByTheDatabase (26 ms)
+431: [----------] 1 test from MetaDb (26 ms total)
+431: 
+431: [----------] Global test environment tear-down
+431: [==========] 1 test from 1 test suite ran. (26 ms total)
+431: [  PASSED  ] 1 test.
+11/26 Test #431: integration.MetaDb.OneOpenIncidentPerRuleAndNodeIsEnforcedByTheDatabase .............................................................................................................................   Passed    0.03 sec
+test 432
+      Start 432: integration.MetaDb.AppRoleHasNoPrivilegesOutsideItsDatabase
+
+432: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=MetaDb.AppRoleHasNoPrivilegesOutsideItsDatabase" "--gtest_also_run_disabled_tests"
+432: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+432: Test timeout computed to be: 180
+432: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+432: Note: Google Test filter = MetaDb.AppRoleHasNoPrivilegesOutsideItsDatabase
+432: [==========] Running 1 test from 1 test suite.
+432: [----------] Global test environment set-up.
+432: [----------] 1 test from MetaDb
+432: [ RUN      ] MetaDb.AppRoleHasNoPrivilegesOutsideItsDatabase
+432: [       OK ] MetaDb.AppRoleHasNoPrivilegesOutsideItsDatabase (36 ms)
+432: [----------] 1 test from MetaDb (36 ms total)
+432: 
+432: [----------] Global test environment tear-down
+432: [==========] 1 test from 1 test suite ran. (36 ms total)
+432: [  PASSED  ] 1 test.
+12/26 Test #432: integration.MetaDb.AppRoleHasNoPrivilegesOutsideItsDatabase .........................................................................................................................................   Passed    0.04 sec
+test 433
+      Start 433: integration.MetaDb.ConcurrentWritersSerialiseOnOneStore
+
+433: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=MetaDb.ConcurrentWritersSerialiseOnOneStore" "--gtest_also_run_disabled_tests"
+433: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+433: Test timeout computed to be: 180
+433: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+433: Note: Google Test filter = MetaDb.ConcurrentWritersSerialiseOnOneStore
+433: [==========] Running 1 test from 1 test suite.
+433: [----------] Global test environment set-up.
+433: [----------] 1 test from MetaDb
+433: [ RUN      ] MetaDb.ConcurrentWritersSerialiseOnOneStore
+433: [       OK ] MetaDb.ConcurrentWritersSerialiseOnOneStore (65 ms)
+433: [----------] 1 test from MetaDb (65 ms total)
+433: 
+433: [----------] Global test environment tear-down
+433: [==========] 1 test from 1 test suite ran. (65 ms total)
+433: [  PASSED  ] 1 test.
+13/26 Test #433: integration.MetaDb.ConcurrentWritersSerialiseOnOneStore .............................................................................................................................................   Passed    0.07 sec
+test 434
+      Start 434: integration.Postgres/IncidentStoreContract.OpenThenGetRoundTripsEveryField/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00>
+
+434: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=Postgres/IncidentStoreContract.OpenThenGetRoundTripsEveryField/0" "--gtest_also_run_disabled_tests"
+434: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+434: Test timeout computed to be: 180
+434: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+434: Note: Google Test filter = Postgres/IncidentStoreContract.OpenThenGetRoundTripsEveryField/0
+434: [==========] Running 1 test from 1 test suite.
+434: [----------] Global test environment set-up.
+434: [----------] 1 test from Postgres/IncidentStoreContract
+434: [ RUN      ] Postgres/IncidentStoreContract.OpenThenGetRoundTripsEveryField/0
+434: [       OK ] Postgres/IncidentStoreContract.OpenThenGetRoundTripsEveryField/0 (27 ms)
+434: [----------] 1 test from Postgres/IncidentStoreContract (27 ms total)
+434: 
+434: [----------] Global test environment tear-down
+434: [==========] 1 test from 1 test suite ran. (27 ms total)
+434: [  PASSED  ] 1 test.
+14/26 Test #434: integration.Postgres/IncidentStoreContract.OpenThenGetRoundTripsEveryField/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00> .........   Passed    0.03 sec
+test 435
+      Start 435: integration.Postgres/IncidentStoreContract.OneOpenIncidentPerRuleAndNode/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00>
+
+435: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=Postgres/IncidentStoreContract.OneOpenIncidentPerRuleAndNode/0" "--gtest_also_run_disabled_tests"
+435: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+435: Test timeout computed to be: 180
+435: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+435: Note: Google Test filter = Postgres/IncidentStoreContract.OneOpenIncidentPerRuleAndNode/0
+435: [==========] Running 1 test from 1 test suite.
+435: [----------] Global test environment set-up.
+435: [----------] 1 test from Postgres/IncidentStoreContract
+435: [ RUN      ] Postgres/IncidentStoreContract.OneOpenIncidentPerRuleAndNode/0
+435: [       OK ] Postgres/IncidentStoreContract.OneOpenIncidentPerRuleAndNode/0 (28 ms)
+435: [----------] 1 test from Postgres/IncidentStoreContract (28 ms total)
+435: 
+435: [----------] Global test environment tear-down
+435: [==========] 1 test from 1 test suite ran. (28 ms total)
+435: [  PASSED  ] 1 test.
+15/26 Test #435: integration.Postgres/IncidentStoreContract.OneOpenIncidentPerRuleAndNode/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00> ...........   Passed    0.03 sec
+test 436
+      Start 436: integration.Postgres/IncidentStoreContract.EscalateRaisesSeverityAndAppendsEvent/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00>
+
+436: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=Postgres/IncidentStoreContract.EscalateRaisesSeverityAndAppendsEvent/0" "--gtest_also_run_disabled_tests"
+436: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+436: Test timeout computed to be: 180
+436: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+436: Note: Google Test filter = Postgres/IncidentStoreContract.EscalateRaisesSeverityAndAppendsEvent/0
+436: [==========] Running 1 test from 1 test suite.
+436: [----------] Global test environment set-up.
+436: [----------] 1 test from Postgres/IncidentStoreContract
+436: [ RUN      ] Postgres/IncidentStoreContract.EscalateRaisesSeverityAndAppendsEvent/0
+436: [       OK ] Postgres/IncidentStoreContract.EscalateRaisesSeverityAndAppendsEvent/0 (27 ms)
+436: [----------] 1 test from Postgres/IncidentStoreContract (27 ms total)
+436: 
+436: [----------] Global test environment tear-down
+436: [==========] 1 test from 1 test suite ran. (27 ms total)
+436: [  PASSED  ] 1 test.
+16/26 Test #436: integration.Postgres/IncidentStoreContract.EscalateRaisesSeverityAndAppendsEvent/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00> ...   Passed    0.03 sec
+test 437
+      Start 437: integration.Postgres/IncidentStoreContract.ResolveClosesAndAllowsANewIncident/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00>
+
+437: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=Postgres/IncidentStoreContract.ResolveClosesAndAllowsANewIncident/0" "--gtest_also_run_disabled_tests"
+437: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+437: Test timeout computed to be: 180
+437: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+437: Note: Google Test filter = Postgres/IncidentStoreContract.ResolveClosesAndAllowsANewIncident/0
+437: [==========] Running 1 test from 1 test suite.
+437: [----------] Global test environment set-up.
+437: [----------] 1 test from Postgres/IncidentStoreContract
+437: [ RUN      ] Postgres/IncidentStoreContract.ResolveClosesAndAllowsANewIncident/0
+437: [       OK ] Postgres/IncidentStoreContract.ResolveClosesAndAllowsANewIncident/0 (32 ms)
+437: [----------] 1 test from Postgres/IncidentStoreContract (32 ms total)
+437: 
+437: [----------] Global test environment tear-down
+437: [==========] 1 test from 1 test suite ran. (32 ms total)
+437: [  PASSED  ] 1 test.
+17/26 Test #437: integration.Postgres/IncidentStoreContract.ResolveClosesAndAllowsANewIncident/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00> ......   Passed    0.04 sec
+test 438
+      Start 438: integration.Postgres/IncidentStoreContract.MissingIdsAreNotFound/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00>
+
+438: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=Postgres/IncidentStoreContract.MissingIdsAreNotFound/0" "--gtest_also_run_disabled_tests"
+438: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+438: Test timeout computed to be: 180
+438: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+438: Note: Google Test filter = Postgres/IncidentStoreContract.MissingIdsAreNotFound/0
+438: [==========] Running 1 test from 1 test suite.
+438: [----------] Global test environment set-up.
+438: [----------] 1 test from Postgres/IncidentStoreContract
+438: [ RUN      ] Postgres/IncidentStoreContract.MissingIdsAreNotFound/0
+438: [       OK ] Postgres/IncidentStoreContract.MissingIdsAreNotFound/0 (26 ms)
+438: [----------] 1 test from Postgres/IncidentStoreContract (26 ms total)
+438: 
+438: [----------] Global test environment tear-down
+438: [==========] 1 test from 1 test suite ran. (26 ms total)
+438: [  PASSED  ] 1 test.
+18/26 Test #438: integration.Postgres/IncidentStoreContract.MissingIdsAreNotFound/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00> ...................   Passed    0.03 sec
+test 439
+      Start 439: integration.Postgres/IncidentStoreContract.AcknowledgeOnceAndNeverOverwrite/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00>
+
+439: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=Postgres/IncidentStoreContract.AcknowledgeOnceAndNeverOverwrite/0" "--gtest_also_run_disabled_tests"
+439: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+439: Test timeout computed to be: 180
+439: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+439: Note: Google Test filter = Postgres/IncidentStoreContract.AcknowledgeOnceAndNeverOverwrite/0
+439: [==========] Running 1 test from 1 test suite.
+439: [----------] Global test environment set-up.
+439: [----------] 1 test from Postgres/IncidentStoreContract
+439: [ RUN      ] Postgres/IncidentStoreContract.AcknowledgeOnceAndNeverOverwrite/0
+439: [       OK ] Postgres/IncidentStoreContract.AcknowledgeOnceAndNeverOverwrite/0 (29 ms)
+439: [----------] 1 test from Postgres/IncidentStoreContract (29 ms total)
+439: 
+439: [----------] Global test environment tear-down
+439: [==========] 1 test from 1 test suite ran. (29 ms total)
+439: [  PASSED  ] 1 test.
+19/26 Test #439: integration.Postgres/IncidentStoreContract.AcknowledgeOnceAndNeverOverwrite/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00> ........   Passed    0.04 sec
+test 440
+      Start 440: integration.Postgres/IncidentStoreContract.RejectsInvalidInput/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00>
+
+440: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=Postgres/IncidentStoreContract.RejectsInvalidInput/0" "--gtest_also_run_disabled_tests"
+440: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+440: Test timeout computed to be: 180
+440: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+440: Note: Google Test filter = Postgres/IncidentStoreContract.RejectsInvalidInput/0
+440: [==========] Running 1 test from 1 test suite.
+440: [----------] Global test environment set-up.
+440: [----------] 1 test from Postgres/IncidentStoreContract
+440: [ RUN      ] Postgres/IncidentStoreContract.RejectsInvalidInput/0
+440: [       OK ] Postgres/IncidentStoreContract.RejectsInvalidInput/0 (25 ms)
+440: [----------] 1 test from Postgres/IncidentStoreContract (25 ms total)
+440: 
+440: [----------] Global test environment tear-down
+440: [==========] 1 test from 1 test suite ran. (25 ms total)
+440: [  PASSED  ] 1 test.
+20/26 Test #440: integration.Postgres/IncidentStoreContract.RejectsInvalidInput/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00> .....................   Passed    0.03 sec
+test 441
+      Start 441: integration.Postgres/IncidentStoreContract.CloseOrphansResolvesEveryOpenIncident/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00>
+
+441: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=Postgres/IncidentStoreContract.CloseOrphansResolvesEveryOpenIncident/0" "--gtest_also_run_disabled_tests"
+441: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+441: Test timeout computed to be: 180
+441: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+441: Note: Google Test filter = Postgres/IncidentStoreContract.CloseOrphansResolvesEveryOpenIncident/0
+441: [==========] Running 1 test from 1 test suite.
+441: [----------] Global test environment set-up.
+441: [----------] 1 test from Postgres/IncidentStoreContract
+441: [ RUN      ] Postgres/IncidentStoreContract.CloseOrphansResolvesEveryOpenIncident/0
+441: [       OK ] Postgres/IncidentStoreContract.CloseOrphansResolvesEveryOpenIncident/0 (28 ms)
+441: [----------] 1 test from Postgres/IncidentStoreContract (28 ms total)
+441: 
+441: [----------] Global test environment tear-down
+441: [==========] 1 test from 1 test suite ran. (28 ms total)
+441: [  PASSED  ] 1 test.
+21/26 Test #441: integration.Postgres/IncidentStoreContract.CloseOrphansResolvesEveryOpenIncident/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00> ...   Passed    0.03 sec
+test 442
+      Start 442: integration.Postgres/IncidentStoreContract.ListFiltersAndPagesNewestFirst/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00>
+
+442: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=Postgres/IncidentStoreContract.ListFiltersAndPagesNewestFirst/0" "--gtest_also_run_disabled_tests"
+442: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+442: Test timeout computed to be: 180
+442: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+442: Note: Google Test filter = Postgres/IncidentStoreContract.ListFiltersAndPagesNewestFirst/0
+442: [==========] Running 1 test from 1 test suite.
+442: [----------] Global test environment set-up.
+442: [----------] 1 test from Postgres/IncidentStoreContract
+442: [ RUN      ] Postgres/IncidentStoreContract.ListFiltersAndPagesNewestFirst/0
+442: [       OK ] Postgres/IncidentStoreContract.ListFiltersAndPagesNewestFirst/0 (34 ms)
+442: [----------] 1 test from Postgres/IncidentStoreContract (34 ms total)
+442: 
+442: [----------] Global test environment tear-down
+442: [==========] 1 test from 1 test suite ran. (34 ms total)
+442: [  PASSED  ] 1 test.
+22/26 Test #442: integration.Postgres/IncidentStoreContract.ListFiltersAndPagesNewestFirst/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00> ..........   Passed    0.04 sec
+test 443
+      Start 443: integration.Postgres/IncidentStoreContract.StatsCountOpenAndResolved/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00>
+
+443: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=Postgres/IncidentStoreContract.StatsCountOpenAndResolved/0" "--gtest_also_run_disabled_tests"
+443: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+443: Test timeout computed to be: 180
+443: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+443: Note: Google Test filter = Postgres/IncidentStoreContract.StatsCountOpenAndResolved/0
+443: [==========] Running 1 test from 1 test suite.
+443: [----------] Global test environment set-up.
+443: [----------] 1 test from Postgres/IncidentStoreContract
+443: [ RUN      ] Postgres/IncidentStoreContract.StatsCountOpenAndResolved/0
+443: [       OK ] Postgres/IncidentStoreContract.StatsCountOpenAndResolved/0 (26 ms)
+443: [----------] 1 test from Postgres/IncidentStoreContract (26 ms total)
+443: 
+443: [----------] Global test environment tear-down
+443: [==========] 1 test from 1 test suite ran. (26 ms total)
+443: [  PASSED  ] 1 test.
+23/26 Test #443: integration.Postgres/IncidentStoreContract.StatsCountOpenAndResolved/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00> ...............   Passed    0.03 sec
+test 444
+      Start 444: integration.Postgres/IncidentStoreContract.StoresUntrustedTextVerbatim/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00>
+
+444: Test command: /home/user/work/faulttwin-ai/build/debug/tests/faulttwin_integration_tests "--gtest_filter=Postgres/IncidentStoreContract.StoresUntrustedTextVerbatim/0" "--gtest_also_run_disabled_tests"
+444: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+444: Test timeout computed to be: 180
+444: Running main() from /home/user/work/faulttwin-ai/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+444: Note: Google Test filter = Postgres/IncidentStoreContract.StoresUntrustedTextVerbatim/0
+444: [==========] Running 1 test from 1 test suite.
+444: [----------] Global test environment set-up.
+444: [----------] 1 test from Postgres/IncidentStoreContract
+444: [ RUN      ] Postgres/IncidentStoreContract.StoresUntrustedTextVerbatim/0
+444: [       OK ] Postgres/IncidentStoreContract.StoresUntrustedTextVerbatim/0 (25 ms)
+444: [----------] 1 test from Postgres/IncidentStoreContract (25 ms total)
+444: 
+444: [----------] Global test environment tear-down
+444: [==========] 1 test from 1 test suite ran. (25 ms total)
+444: [  PASSED  ] 1 test.
+24/26 Test #444: integration.Postgres/IncidentStoreContract.StoresUntrustedTextVerbatim/32-byte object <59-0E B3-01 B4-55 00-00 00-00 00-00 00-00 00-00 CC-7A B4-01 B4-55 00-00 71-7A B4-01 B4-55 00-00> .............   Passed    0.03 sec
+test 459
+      Start 459: integration.faulttwind_metadb
+
+459: Test command: /home/user/work/faulttwin-ai/scripts/e2e-faulttwind.sh "/home/user/work/faulttwin-ai/build/debug/src/server/faulttwind" "18181" "--store" "postgres"
+459: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+459: Test timeout computed to be: 60
+459: PASS: faulttwind e2e on port 18181 (--store postgres)
+25/26 Test #459: integration.faulttwind_metadb .......................................................................................................................................................................   Passed    0.27 sec
+test 464
+      Start 464: integration.chaos_e2e
+
+464: Test command: /home/user/work/faulttwin-ai/scripts/e2e-chaos.sh "/home/user/work/faulttwin-ai/build/debug/src/faultctl/ft-faultctl" "/home/user/work/faulttwin-ai/build/debug/src/chaos_cli/faulttwin-chaos" "58476"
+464: Working Directory: /home/user/work/faulttwin-ai/build/debug/tests
+464: Test timeout computed to be: 300
+464: ok: refuses to start outside the lab
+464: ok: token file readable by others is refused
+464: ok: missing/wrong token and the meta-db are refused
+464: ok: impostor without faulttwin.lab=on, or on a second network, is refused
+464: ok: latency toxic applied and removed at its deadline
+464: ok: replay pause applied and reverted; audit log complete
+464: e2e-replay-pause run 1: matches expected, failure=no, steps detected 0/1
+464: ok: faulttwin-chaos wrote a complete, valid dataset
+464: e2e-chaos: all checks passed
+26/26 Test #464: integration.chaos_e2e ...............................................................................................................................................................................   Passed   26.88 sec
+
+100% tests passed, 0 tests failed out of 26
+
+Label Time Summary:
+integration    =  48.42 sec*proc (26 tests)
+
+Total Test time (real) =  48.55 sec

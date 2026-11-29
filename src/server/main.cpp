@@ -11,6 +11,7 @@
 #include <csignal>
 #include <cstdlib>
 #include <exception>
+#include <filesystem>
 #include <iostream>
 #include <memory>
 #include <set>
@@ -154,6 +155,10 @@ int run(const srv::DaemonOptions& options) {
     app.setLogLevel(trantor::Logger::kWarn)
         .setThreadNum(options.http_threads)
         .setClientMaxBodySize(64UL * 1024UL)
+        // Drogon creates its upload directory tree at startup, relative to the working
+        // directory by default; nothing is uploaded here, so keep it out of the repository.
+        .setUploadPath(
+            (std::filesystem::temp_directory_path() / "faulttwin-drogon-uploads").string())
         .setIdleConnectionTimeout(60)
         .enableServerHeader(false)
         .addListener(options.listen_host, options.listen_port)
