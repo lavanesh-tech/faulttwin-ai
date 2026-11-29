@@ -1,0 +1,84 @@
+-------------------------------------------------------------------------------------------
+Benchmark                                 Time             CPU   Iterations UserCounters...
+-------------------------------------------------------------------------------------------
+BM_RollingWindowPush/60                25.2 ns         25.2 ns     27814201 items_per_second=39.7556M/s
+BM_RollingWindowPush/60                25.2 ns         25.2 ns     27814201 items_per_second=39.7411M/s
+BM_RollingWindowPush/60                25.2 ns         25.1 ns     27814201 items_per_second=39.779M/s
+BM_RollingWindowPush/60                25.2 ns         25.2 ns     27814201 items_per_second=39.7145M/s
+BM_RollingWindowPush/60                25.1 ns         25.1 ns     27814201 items_per_second=39.8997M/s
+BM_RollingWindowPush/60_mean           25.2 ns         25.1 ns            5 items_per_second=39.778M/s
+BM_RollingWindowPush/60_median         25.2 ns         25.2 ns            5 items_per_second=39.7556M/s
+BM_RollingWindowPush/60_stddev        0.033 ns        0.045 ns            5 items_per_second=71.9416k/s
+BM_RollingWindowPush/60_cv             0.13 %          0.18 %             5 items_per_second=0.18%
+BM_RollingWindowPush/256               26.1 ns         26.1 ns     26785543 items_per_second=38.3528M/s
+BM_RollingWindowPush/256               26.1 ns         26.1 ns     26785543 items_per_second=38.3402M/s
+BM_RollingWindowPush/256               26.1 ns         26.1 ns     26785543 items_per_second=38.2959M/s
+BM_RollingWindowPush/256               26.1 ns         26.1 ns     26785543 items_per_second=38.3114M/s
+BM_RollingWindowPush/256               26.1 ns         26.1 ns     26785543 items_per_second=38.2711M/s
+BM_RollingWindowPush/256_mean          26.1 ns         26.1 ns            5 items_per_second=38.3143M/s
+BM_RollingWindowPush/256_median        26.1 ns         26.1 ns            5 items_per_second=38.3114M/s
+BM_RollingWindowPush/256_stddev       0.022 ns        0.023 ns            5 items_per_second=33.0296k/s
+BM_RollingWindowPush/256_cv            0.08 %          0.09 %             5 items_per_second=0.09%
+BM_RollingWindowStats/60                118 ns          118 ns      5899705 items_per_second=8.45855M/s
+BM_RollingWindowStats/60                118 ns          118 ns      5899705 items_per_second=8.45904M/s
+BM_RollingWindowStats/60                118 ns          118 ns      5899705 items_per_second=8.44452M/s
+BM_RollingWindowStats/60                119 ns          118 ns      5899705 items_per_second=8.44203M/s
+BM_RollingWindowStats/60                118 ns          118 ns      5899705 items_per_second=8.46191M/s
+BM_RollingWindowStats/60_mean           118 ns          118 ns            5 items_per_second=8.45321M/s
+BM_RollingWindowStats/60_median         118 ns          118 ns            5 items_per_second=8.45855M/s
+BM_RollingWindowStats/60_stddev       0.297 ns        0.129 ns            5 items_per_second=9.20222k/s
+BM_RollingWindowStats/60_cv            0.25 %          0.11 %             5 items_per_second=0.11%
+BM_RollingWindowStats/256               523 ns          523 ns      1338816 items_per_second=1.91365M/s
+BM_RollingWindowStats/256               523 ns          523 ns      1338816 items_per_second=1.91314M/s
+BM_RollingWindowStats/256               522 ns          522 ns      1338816 items_per_second=1.91538M/s
+BM_RollingWindowStats/256               523 ns          523 ns      1338816 items_per_second=1.91255M/s
+BM_RollingWindowStats/256               523 ns          523 ns      1338816 items_per_second=1.91128M/s
+BM_RollingWindowStats/256_mean          523 ns          523 ns            5 items_per_second=1.9132M/s
+BM_RollingWindowStats/256_median        523 ns          523 ns            5 items_per_second=1.91314M/s
+BM_RollingWindowStats/256_stddev      0.511 ns        0.412 ns            5 items_per_second=1.50763k/s
+BM_RollingWindowStats/256_cv           0.10 %          0.08 %             5 items_per_second=0.08%
+BM_FeatureExtract                      1479 ns         1479 ns       472414 items_per_second=676.219k/s
+BM_FeatureExtract                      1480 ns         1480 ns       472414 items_per_second=675.486k/s
+BM_FeatureExtract                      1483 ns         1482 ns       472414 items_per_second=674.585k/s
+BM_FeatureExtract                      1479 ns         1479 ns       472414 items_per_second=676.009k/s
+BM_FeatureExtract                      1481 ns         1481 ns       472414 items_per_second=675.217k/s
+BM_FeatureExtract_mean                 1481 ns         1480 ns            5 items_per_second=675.503k/s
+BM_FeatureExtract_median               1480 ns         1480 ns            5 items_per_second=675.486k/s
+BM_FeatureExtract_stddev               1.75 ns         1.43 ns            5 items_per_second=650.64/s
+BM_FeatureExtract_cv                   0.12 %          0.10 %             5 items_per_second=0.10%
+BM_RuleEngineEvaluate                   101 ns          101 ns      6607950 items_per_second=9.88186M/s
+BM_RuleEngineEvaluate                   101 ns          101 ns      6607950 items_per_second=9.89393M/s
+BM_RuleEngineEvaluate                   104 ns          103 ns      6607950 items_per_second=9.66255M/s
+BM_RuleEngineEvaluate                   103 ns          103 ns      6607950 items_per_second=9.68624M/s
+BM_RuleEngineEvaluate                   103 ns          103 ns      6607950 items_per_second=9.72481M/s
+BM_RuleEngineEvaluate_mean              102 ns          102 ns            5 items_per_second=9.76988M/s
+BM_RuleEngineEvaluate_median            103 ns          103 ns            5 items_per_second=9.72481M/s
+BM_RuleEngineEvaluate_stddev           1.21 ns         1.15 ns            5 items_per_second=110.085k/s
+BM_RuleEngineEvaluate_cv               1.18 %          1.12 %             5 items_per_second=1.13%
+BM_LearnedScore/0                      8770 ns         8767 ns        79684 items_per_second=114.063k/s knn
+BM_LearnedScore/0                      8736 ns         8736 ns        79684 items_per_second=114.466k/s knn
+BM_LearnedScore/0                      8750 ns         8748 ns        79684 items_per_second=114.315k/s knn
+BM_LearnedScore/0                      8779 ns         8770 ns        79684 items_per_second=114.021k/s knn
+BM_LearnedScore/0                      8733 ns         8733 ns        79684 items_per_second=114.503k/s knn
+BM_LearnedScore/0_mean                 8754 ns         8751 ns            5 items_per_second=114.273k/s knn
+BM_LearnedScore/0_median               8750 ns         8748 ns            5 items_per_second=114.315k/s knn
+BM_LearnedScore/0_stddev               20.2 ns         17.1 ns            5 items_per_second=223.294/s knn
+BM_LearnedScore/0_cv                   0.23 %          0.20 %             5 items_per_second=0.20% knn
+BM_LearnedScore/1                      4.34 ns         4.34 ns    160529840 items_per_second=230.336M/s perceptron
+BM_LearnedScore/1                      4.34 ns         4.34 ns    160529840 items_per_second=230.558M/s perceptron
+BM_LearnedScore/1                      4.34 ns         4.34 ns    160529840 items_per_second=230.402M/s perceptron
+BM_LearnedScore/1                      4.34 ns         4.34 ns    160529840 items_per_second=230.301M/s perceptron
+BM_LearnedScore/1                      4.34 ns         4.33 ns    160529840 items_per_second=230.864M/s perceptron
+BM_LearnedScore/1_mean                 4.34 ns         4.34 ns            5 items_per_second=230.492M/s perceptron
+BM_LearnedScore/1_median               4.34 ns         4.34 ns            5 items_per_second=230.402M/s perceptron
+BM_LearnedScore/1_stddev              0.003 ns        0.004 ns            5 items_per_second=230.222k/s perceptron
+BM_LearnedScore/1_cv                   0.08 %          0.10 %             5 items_per_second=0.10% perceptron
+BM_ScenarioEndToEnd                    4.07 ms         4.07 ms          171 items_per_second=662.851k/s observations=24.291k
+BM_ScenarioEndToEnd                    4.08 ms         4.08 ms          171 items_per_second=662.021k/s observations=24.291k
+BM_ScenarioEndToEnd                    4.06 ms         4.06 ms          171 items_per_second=665.151k/s observations=24.291k
+BM_ScenarioEndToEnd                    4.03 ms         4.03 ms          171 items_per_second=669.312k/s observations=24.291k
+BM_ScenarioEndToEnd                    4.02 ms         4.02 ms          171 items_per_second=671.276k/s observations=24.291k
+BM_ScenarioEndToEnd_mean               4.05 ms         4.05 ms            5 items_per_second=666.122k/s observations=24.291k
+BM_ScenarioEndToEnd_median             4.06 ms         4.06 ms            5 items_per_second=665.151k/s observations=24.291k
+BM_ScenarioEndToEnd_stddev            0.025 ms        0.025 ms            5 items_per_second=4.03726k/s observations=0
+BM_ScenarioEndToEnd_cv                 0.61 %          0.61 %             5 items_per_second=0.61% observations=0.00%

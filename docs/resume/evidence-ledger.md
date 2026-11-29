@@ -144,3 +144,24 @@ stay PLANNED until Phase 6 data and the Phase 7 model exist.
 | REC-TTR | Recovery time | Measured | — | median 1.0 s, max 15.4 s after the fault is removed | — | — | as above | 74 | as above | as above | as above | as above | MEASURED (container lab) | database self-recovery after a scheduled revert; no failover, no operator | must not be called MTTR |
 | REC-RTO / REC-RPO | Recovery objectives | Measured | — | RTO (60 s) met 74/74; RPO = 0 met 74/74 | — | — | as above | 74 | as above | as above | as above | as above | MEASURED (container lab) | lab faults only | "validated RTO/RPO compliance across 74 chaos runs" (after reproduction) |
 | REC-UNSERVED | Lost business transactions | Measured | — | 5,579 of 57,860 writes after the first fault not served (9.6%) | — | — | as above | 74 | as above | as above | as above | as above | MEASURED (container lab) | unserved = offered − acknowledged; none of the acknowledged writes was lost | template only |
+
+## Phase 11 — Final benchmark pass
+
+| Metric ID | Business problem | Improvement | Baseline | Improved | Abs. diff | Rel. | Workload | Runs | Env | Command | Commit | Artifact | Status | Limitations | Possible wording |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| API-HTTP-TPUT | On-call API must answer during incidents | Measured | — | 94.8k requests/s (`/healthz`), 68.7k (`/api/v1/nodes`) at 16 connections, 2 HTTP threads | — | — | closed loop, 5 s after 1 s warm-up | 3 per configuration | 4-vCPU Linux container, Clang 18 Release, client on the same host | `scripts/run-final-benchmarks.sh clang` | `5b55498` + uncommitted Phase 11 | `results/phase-11/benchmarks/linux-clang/` | MEASURED (container only) | loopback, no TLS, in-memory store, closed loop (coordinated omission) | "Benchmarked the C++ HTTP API at ~69k requests/s with sub-millisecond p99 on 4 vCPUs, with zero failed requests across 11.7M" (only after the owner reproduces it) |
+| API-HTTP-LAT | Slow answers during incidents | Measured | — | p99 0.51 ms (`/healthz`), 0.62 ms (`/api/v1/nodes`) at 16 connections; p50 41-51 µs at 1 connection | — | — | as above | 3 | as above | as above | as above | `http.jsonl` | MEASURED (container only) | as above | template only |
+| API-INPROC | API cost per request | Measured | — | 4.2 µs per incident read, 143 µs for the newest 50 of 10,000; 433k reads/s on 4 threads | — | — | 10,000-incident in-memory store | 5 | as above | as above | as above | `api.json` | MEASURED (container only) | excludes the network and framework | template only |
+| DET-COST | Monitoring cost per node | Measured | — | 3.3 µs per feature vector (90 features + 5 rules), about 300k vectors/s per core | — | — | 900 s synthetic scenario, 3 nodes | 5 | as above | as above | as above | `detection.json` | MEASURED (container only) | synthetic scenario | "Feature extraction and rule evaluation cost ~3.3 µs per node per tick, so one core keeps up with about 300k nodes sampled every second (detection only)" (after reproduction) |
+| API-LOG-COST | Observability overhead | Measured trade-off | 81.2k requests/s without access log | 68.7k requests/s with the access log | −12.5k requests/s | −15% | `/api/v1/nodes`, 16 connections | 3 each | as above | as above | as above | `http.jsonl` | MEASURED (container only) | the log is formatted but written to /dev/null | template only |
+| HARDEN-REGISTRY | Lock contention in metrics | `std::shared_mutex` for series lookup | 491k reads/s at 4 threads | 467k reads/s at 4 threads | −24k | within noise, no gain | API bench, 1-8 threads | 5 each | GCC 13 Release, container | see report §16.5 | as above | `results/phase-11/hardening/` | MEASURED, change reverted | shared host noise | "Rejected an optimization after before/after measurement showed no gain" (interview story) |
+
+Owner's Mac (Apple M5 Pro, AppleClang 21 Release, same script, `results/phase-11/benchmarks/macos-clang/`),
+MEASURED (owner-run, not independently verified):
+
+| Metric ID | Value on the owner's Mac | Possible wording |
+|---|---|---|
+| API-HTTP-TPUT / LAT | 109.0k requests/s on `/api/v1/nodes` and 160.8k on `/healthz` at 16 connections, p99 0.27 / 0.16 ms, 0 failed of 16.05M | "Load-tested the C++ HTTP API at 100k+ requests/s with sub-millisecond p99 and zero failed requests across 16M" |
+| DET-COST | 1.5 µs per feature vector (features + rules) | "Detection costs 1.5 µs per node per tick" |
+| ING-TPUT (final) | 5.04× (4×8) and 3.57× (2×4) over one thread for CPU-heavy events; 0.31× for near-zero work | "Built a bounded multi-producer pipeline with 5× the throughput of a single thread for CPU-heavy events (and measured where it is slower)" |
+| API-LOG-COST | access log costs 22% of `/api/v1/nodes` throughput (109.0k vs 139.1k) | template only |

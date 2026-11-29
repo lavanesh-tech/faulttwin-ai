@@ -1,0 +1,989 @@
+Test project /Users/lavaneshthirukondamahendran/Desktop/faulttwin-ai/build/debug
+        Start   1: NodeIdTest.AcceptsTypicalIdentifiers
+  1/477 Test   #1: NodeIdTest.AcceptsTypicalIdentifiers ................................................................................................................................................................   Passed    0.02 sec
+        Start   2: NodeIdTest.RejectsEmpty
+  2/477 Test   #2: NodeIdTest.RejectsEmpty .............................................................................................................................................................................   Passed    0.02 sec
+        Start   3: NodeIdTest.LengthBoundaryIsInclusive
+  3/477 Test   #3: NodeIdTest.LengthBoundaryIsInclusive ................................................................................................................................................................   Passed    0.02 sec
+        Start   4: NodeIdTest.TooLongIsReportedBeforeCharacterErrors
+  4/477 Test   #4: NodeIdTest.TooLongIsReportedBeforeCharacterErrors ...................................................................................................................................................   Passed    0.02 sec
+        Start   5: NodeIdTest.RejectsNonAlphanumericFirstCharacter
+  5/477 Test   #5: NodeIdTest.RejectsNonAlphanumericFirstCharacter .....................................................................................................................................................   Passed    0.02 sec
+        Start   6: NodeIdTest.RejectsDisallowedCharacters
+  6/477 Test   #6: NodeIdTest.RejectsDisallowedCharacters ..............................................................................................................................................................   Passed    0.02 sec
+        Start   7: NodeIdTest.RejectsEmbeddedNul
+  7/477 Test   #7: NodeIdTest.RejectsEmbeddedNul .......................................................................................................................................................................   Passed    0.02 sec
+        Start   8: NodeRoleTest.DeclaredEnumeratorsAreValid
+  8/477 Test   #8: NodeRoleTest.DeclaredEnumeratorsAreValid ............................................................................................................................................................   Passed    0.02 sec
+        Start   9: NodeRoleTest.OutOfRangeUnderlyingValuesAreInvalid
+  9/477 Test   #9: NodeRoleTest.OutOfRangeUnderlyingValuesAreInvalid ...................................................................................................................................................   Passed    0.02 sec
+        Start  10: NodeRoleTest.StringRoundTrip
+ 10/477 Test  #10: NodeRoleTest.StringRoundTrip ........................................................................................................................................................................   Passed    0.02 sec
+        Start  11: NodeRoleTest.ParseIsExactAndCaseSensitive
+ 11/477 Test  #11: NodeRoleTest.ParseIsExactAndCaseSensitive ...........................................................................................................................................................   Passed    0.02 sec
+        Start  12: ValidationTest.EachPercentageFieldIsReportedSeparately
+ 12/477 Test  #12: ValidationTest.EachPercentageFieldIsReportedSeparately ..............................................................................................................................................   Passed    0.02 sec
+        Start  13: ValidationTest.TimestampPolicy
+ 13/477 Test  #13: ValidationTest.TimestampPolicy ......................................................................................................................................................................   Passed    0.02 sec
+        Start  14: ValidationTest.FutureSkewIsConfigurable
+ 14/477 Test  #14: ValidationTest.FutureSkewIsConfigurable .............................................................................................................................................................   Passed    0.02 sec
+        Start  15: ValidationTest.MissingLagOnReplicaIsNotZeroLag
+ 15/477 Test  #15: ValidationTest.MissingLagOnReplicaIsNotZeroLag ......................................................................................................................................................   Passed    0.02 sec
+        Start  16: ValidationTest.ZeroLagOnReplicaIsAMeasurement
+ 16/477 Test  #16: ValidationTest.ZeroLagOnReplicaIsAMeasurement .......................................................................................................................................................   Passed    0.02 sec
+        Start  17: ValidationTest.ReplicationLagRules
+ 17/477 Test  #17: ValidationTest.ReplicationLagRules ..................................................................................................................................................................   Passed    0.02 sec
+        Start  18: ValidationTest.InvalidRoleStillChecksLagNumerically
+ 18/477 Test  #18: ValidationTest.InvalidRoleStillChecksLagNumerically .................................................................................................................................................   Passed    0.02 sec
+        Start  19: ValidationTest.PrimaryLagStateIsNotApplicable
+ 19/477 Test  #19: ValidationTest.PrimaryLagStateIsNotApplicable .......................................................................................................................................................   Passed    0.02 sec
+        Start  20: ValidationTest.ValidSamplePreservesEveryField
+ 20/477 Test  #20: ValidationTest.ValidSamplePreservesEveryField .......................................................................................................................................................   Passed    0.02 sec
+        Start  21: ValidationTest.ReportsAllIssuesInFieldOrder
+ 21/477 Test  #21: ValidationTest.ReportsAllIssuesInFieldOrder .........................................................................................................................................................   Passed    0.02 sec
+        Start  22: ValidationTest.ValidationIsDeterministic
+ 22/477 Test  #22: ValidationTest.ValidationIsDeterministic ............................................................................................................................................................   Passed    0.02 sec
+        Start  23: ValidationTest.StableStringForms
+ 23/477 Test  #23: ValidationTest.StableStringForms ....................................................................................................................................................................   Passed    0.02 sec
+        Start  24: FreshnessTest.StaleIsAPropertyOfValidData
+ 24/477 Test  #24: FreshnessTest.StaleIsAPropertyOfValidData ...........................................................................................................................................................   Passed    0.02 sec
+        Start  25: FreshnessTest.SlightlyFutureSampleIsFresh
+ 25/477 Test  #25: FreshnessTest.SlightlyFutureSampleIsFresh ...........................................................................................................................................................   Passed    0.02 sec
+        Start  26: SyntheticTest.ProducesNodeCountTimesSamples
+ 26/477 Test  #26: SyntheticTest.ProducesNodeCountTimesSamples .........................................................................................................................................................   Passed    0.02 sec
+        Start  27: SyntheticTest.SameSeedSameSequence
+ 27/477 Test  #27: SyntheticTest.SameSeedSameSequence ..................................................................................................................................................................   Passed    0.02 sec
+        Start  28: SyntheticTest.DifferentSeedDifferentSequence
+ 28/477 Test  #28: SyntheticTest.DifferentSeedDifferentSequence ........................................................................................................................................................   Passed    0.02 sec
+        Start  29: SyntheticTest.GoldenFirstSample
+ 29/477 Test  #29: SyntheticTest.GoldenFirstSample .....................................................................................................................................................................   Passed    0.02 sec
+        Start  30: SyntheticTest.CleanRunIsEntirelyValid
+ 30/477 Test  #30: SyntheticTest.CleanRunIsEntirelyValid ...............................................................................................................................................................   Passed    0.02 sec
+        Start  31: SyntheticTest.EveryDefectIsDetectedAsExactlyItsExpectedIssue
+ 31/477 Test  #31: SyntheticTest.EveryDefectIsDetectedAsExactlyItsExpectedIssue ........................................................................................................................................   Passed    0.03 sec
+        Start  32: SyntheticTest.ReplicasDistinguishMissingLagFromMeasuredLag
+ 32/477 Test  #32: SyntheticTest.ReplicasDistinguishMissingLagFromMeasuredLag ..........................................................................................................................................   Passed    0.02 sec
+        Start  33: SyntheticTest.ReferenceNowIsLastTick
+ 33/477 Test  #33: SyntheticTest.ReferenceNowIsLastTick ................................................................................................................................................................   Passed    0.02 sec
+        Start  34: CliOptionsTest.DefaultsWithNoArguments
+ 34/477 Test  #34: CliOptionsTest.DefaultsWithNoArguments ..............................................................................................................................................................   Passed    0.02 sec
+        Start  35: CliOptionsTest.ParsesEveryOption
+ 35/477 Test  #35: CliOptionsTest.ParsesEveryOption ....................................................................................................................................................................   Passed    0.02 sec
+        Start  36: CliOptionsTest.HelpWinsImmediately
+ 36/477 Test  #36: CliOptionsTest.HelpWinsImmediately ..................................................................................................................................................................   Passed    0.02 sec
+        Start  37: CliOptionsTest.RejectsMalformedAndOutOfRangeValues
+ 37/477 Test  #37: CliOptionsTest.RejectsMalformedAndOutOfRangeValues ..................................................................................................................................................   Passed    0.02 sec
+        Start  38: CliOptionsTest.UsageMentionsProgramName
+ 38/477 Test  #38: CliOptionsTest.UsageMentionsProgramName .............................................................................................................................................................   Passed    0.02 sec
+        Start  39: CliReportTest.FormatsTimestampAsUtcWithMilliseconds
+ 39/477 Test  #39: CliReportTest.FormatsTimestampAsUtcWithMilliseconds .................................................................................................................................................   Passed    0.02 sec
+        Start  40: CliReportTest.JsonQuoteEscapesUntrustedText
+ 40/477 Test  #40: CliReportTest.JsonQuoteEscapesUntrustedText .........................................................................................................................................................   Passed    0.02 sec
+        Start  41: CliReportTest.GroundTruthMatching
+ 41/477 Test  #41: CliReportTest.GroundTruthMatching ...................................................................................................................................................................   Passed    0.02 sec
+        Start  42: CliReportTest.SummaryCountsAndJsonLineShape
+ 42/477 Test  #42: CliReportTest.SummaryCountsAndJsonLineShape .........................................................................................................................................................   Passed    0.02 sec
+        Start  43: BoundedQueueTest.ZeroCapacityIsAConfigurationError
+ 43/477 Test  #43: BoundedQueueTest.ZeroCapacityIsAConfigurationError ..................................................................................................................................................   Passed    0.02 sec
+        Start  44: BoundedQueueTest.IsFifo
+ 44/477 Test  #44: BoundedQueueTest.IsFifo .............................................................................................................................................................................   Passed    0.02 sec
+        Start  45: BoundedQueueTest.WrapsAroundTheRingBuffer
+ 45/477 Test  #45: BoundedQueueTest.WrapsAroundTheRingBuffer ...........................................................................................................................................................   Passed    0.02 sec
+        Start  46: BoundedQueueTest.TryPushOnFullBlockingQueueRejectsAndReturnsTheItem
+ 46/477 Test  #46: BoundedQueueTest.TryPushOnFullBlockingQueueRejectsAndReturnsTheItem .................................................................................................................................   Passed    0.02 sec
+        Start  47: BoundedQueueTest.RejectNewestNeverWaitsAndReturnsTheNewItem
+ 47/477 Test  #47: BoundedQueueTest.RejectNewestNeverWaitsAndReturnsTheNewItem .........................................................................................................................................   Passed    0.02 sec
+        Start  48: BoundedQueueTest.DropOldestEvictsAndReturnsTheOldestItem
+ 48/477 Test  #48: BoundedQueueTest.DropOldestEvictsAndReturnsTheOldestItem ............................................................................................................................................   Passed    0.02 sec
+        Start  49: BoundedQueueTest.BlockingPushTimesOutAndReturnsTheItem
+ 49/477 Test  #49: BoundedQueueTest.BlockingPushTimesOutAndReturnsTheItem ..............................................................................................................................................   Passed    0.06 sec
+        Start  50: BoundedQueueTest.BlockingPushIsCancelledByStopToken
+ 50/477 Test  #50: BoundedQueueTest.BlockingPushIsCancelledByStopToken .................................................................................................................................................   Passed    0.02 sec
+        Start  51: BoundedQueueTest.BlockingPushProceedsWhenSpaceIsFreed
+ 51/477 Test  #51: BoundedQueueTest.BlockingPushProceedsWhenSpaceIsFreed ...............................................................................................................................................   Passed    0.02 sec
+        Start  52: BoundedQueueTest.CloseWakesBlockedProducerWithItsItem
+ 52/477 Test  #52: BoundedQueueTest.CloseWakesBlockedProducerWithItsItem ...............................................................................................................................................   Passed    0.02 sec
+        Start  53: BoundedQueueTest.ClosedQueueRefusesPushesButDrainsForConsumers
+ 53/477 Test  #53: BoundedQueueTest.ClosedQueueRefusesPushesButDrainsForConsumers ......................................................................................................................................   Passed    0.02 sec
+        Start  54: BoundedQueueTest.CloseWakesBlockedConsumer
+ 54/477 Test  #54: BoundedQueueTest.CloseWakesBlockedConsumer ..........................................................................................................................................................   Passed    0.02 sec
+        Start  55: BoundedQueueTest.PopTimesOutOnEmptyQueue
+ 55/477 Test  #55: BoundedQueueTest.PopTimesOutOnEmptyQueue ............................................................................................................................................................   Passed    0.06 sec
+        Start  56: BoundedQueueTest.PopIsCancelledByStopToken
+ 56/477 Test  #56: BoundedQueueTest.PopIsCancelledByStopToken ..........................................................................................................................................................   Passed    0.02 sec
+        Start  57: BoundedQueueTest.PopReturnsAvailableItemEvenIfStopWasRequested
+ 57/477 Test  #57: BoundedQueueTest.PopReturnsAvailableItemEvenIfStopWasRequested ......................................................................................................................................   Passed    0.02 sec
+        Start  58: BoundedQueueTest.TakeAllEmptiesTheQueueAndCountsRemoval
+ 58/477 Test  #58: BoundedQueueTest.TakeAllEmptiesTheQueueAndCountsRemoval .............................................................................................................................................   Passed    0.02 sec
+        Start  59: BoundedQueueTest.PopBatchTakesUpToMaxItemsInOrder
+ 59/477 Test  #59: BoundedQueueTest.PopBatchTakesUpToMaxItemsInOrder ...................................................................................................................................................   Passed    0.03 sec
+        Start  60: BoundedQueueTest.PopBatchWakesBlockedProducers
+ 60/477 Test  #60: BoundedQueueTest.PopBatchWakesBlockedProducers ......................................................................................................................................................   Passed    0.02 sec
+        Start  61: BoundedQueueTest.SupportsMoveOnlyTypes
+ 61/477 Test  #61: BoundedQueueTest.SupportsMoveOnlyTypes ..............................................................................................................................................................   Passed    0.02 sec
+        Start  62: BoundedQueueTest.PolicyNamesRoundTrip
+ 62/477 Test  #62: BoundedQueueTest.PolicyNamesRoundTrip ...............................................................................................................................................................   Passed    0.02 sec
+        Start  63: UnboundedQueueTest.AcceptsEverythingUntilClosed
+ 63/477 Test  #63: UnboundedQueueTest.AcceptsEverythingUntilClosed .....................................................................................................................................................   Passed    0.02 sec
+        Start  64: UnboundedQueueTest.PopTimesOutAndCancels
+ 64/477 Test  #64: UnboundedQueueTest.PopTimesOutAndCancels ............................................................................................................................................................   Passed    0.03 sec
+        Start  65: QueueStressTest.BlockPolicyDeliversEveryItemExactlyOnce
+ 65/477 Test  #65: QueueStressTest.BlockPolicyDeliversEveryItemExactlyOnce .............................................................................................................................................   Passed    0.08 sec
+        Start  66: QueueStressTest.RejectNewestAccountsForEveryItem
+ 66/477 Test  #66: QueueStressTest.RejectNewestAccountsForEveryItem ....................................................................................................................................................   Passed    0.06 sec
+        Start  67: QueueStressTest.DropOldestAccountsForEveryItem
+ 67/477 Test  #67: QueueStressTest.DropOldestAccountsForEveryItem ......................................................................................................................................................   Passed    0.07 sec
+        Start  68: QueueStressTest.UnboundedReferenceDeliversEveryItemExactlyOnce
+ 68/477 Test  #68: QueueStressTest.UnboundedReferenceDeliversEveryItemExactlyOnce ......................................................................................................................................   Passed    0.06 sec
+        Start  69: QueueStressTest.ConsumersSeeEachProducersItemsInOrder
+ 69/477 Test  #69: QueueStressTest.ConsumersSeeEachProducersItemsInOrder ...............................................................................................................................................   Passed    0.14 sec
+        Start  70: QueueStressTest.CancellingBlockedProducersLosesNothing
+ 70/477 Test  #70: QueueStressTest.CancellingBlockedProducersLosesNothing ..............................................................................................................................................   Passed    0.02 sec
+        Start  71: OrderTrackerTest.RejectsZeroConfiguration
+ 71/477 Test  #71: OrderTrackerTest.RejectsZeroConfiguration ...........................................................................................................................................................   Passed    0.02 sec
+        Start  72: OrderTrackerTest.ClassifiesInOrderDuplicateAndOutOfOrder
+ 72/477 Test  #72: OrderTrackerTest.ClassifiesInOrderDuplicateAndOutOfOrder ............................................................................................................................................   Passed    0.02 sec
+        Start  73: OrderTrackerTest.NodesAreIndependent
+ 73/477 Test  #73: OrderTrackerTest.NodesAreIndependent ................................................................................................................................................................   Passed    0.02 sec
+        Start  74: OrderTrackerTest.DuplicateOlderThanWindowIsReportedAsOutOfOrder
+ 74/477 Test  #74: OrderTrackerTest.DuplicateOlderThanWindowIsReportedAsOutOfOrder .....................................................................................................................................   Passed    0.02 sec
+        Start  75: OrderTrackerTest.NewestIsAlwaysADuplicateEvenAfterEviction
+ 75/477 Test  #75: OrderTrackerTest.NewestIsAlwaysADuplicateEvenAfterEviction ..........................................................................................................................................   Passed    0.02 sec
+        Start  76: OrderTrackerTest.EnforcesTheNodeLimit
+ 76/477 Test  #76: OrderTrackerTest.EnforcesTheNodeLimit ...............................................................................................................................................................   Passed    0.02 sec
+        Start  77: OrderTrackerTest.ConcurrentObserversNeverExceedTheNodeLimit
+ 77/477 Test  #77: OrderTrackerTest.ConcurrentObserversNeverExceedTheNodeLimit .........................................................................................................................................   Passed    0.02 sec
+        Start  78: OrderTrackerTest.ConcurrentObserversOnOneNodeSeeEachTimestampOnce
+ 78/477 Test  #78: OrderTrackerTest.ConcurrentObserversOnOneNodeSeeEachTimestampOnce ...................................................................................................................................   Passed    0.04 sec
+        Start  79: PipelineTest.RejectsInvalidConfiguration
+ 79/477 Test  #79: PipelineTest.RejectsInvalidConfiguration ............................................................................................................................................................   Passed    0.02 sec
+        Start  80: PipelineTest.DeliversEveryValidEventExactlyOnce
+ 80/477 Test  #80: PipelineTest.DeliversEveryValidEventExactlyOnce .....................................................................................................................................................   Passed    0.02 sec
+        Start  81: PipelineTest.InvalidEventsReachTheSinkWithTheirIssues
+ 81/477 Test  #81: PipelineTest.InvalidEventsReachTheSinkWithTheirIssues ...............................................................................................................................................   Passed    0.02 sec
+        Start  82: PipelineTest.NodeLimitIsEnforcedAndCounted
+ 82/477 Test  #82: PipelineTest.NodeLimitIsEnforcedAndCounted ..........................................................................................................................................................   Passed    0.02 sec
+        Start  83: PipelineTest.SinkExceptionsAreCountedAndDoNotStopConsumers
+ 83/477 Test  #83: PipelineTest.SinkExceptionsAreCountedAndDoNotStopConsumers ..........................................................................................................................................   Passed    0.02 sec
+        Start  84: PipelineTest.RejectNewestHandsTheSampleBackUnderOverload
+ 84/477 Test  #84: PipelineTest.RejectNewestHandsTheSampleBackUnderOverload ............................................................................................................................................   Passed    0.02 sec
+        Start  85: PipelineTest.DropOldestHandsTheEvictedSampleBack
+ 85/477 Test  #85: PipelineTest.DropOldestHandsTheEvictedSampleBack ....................................................................................................................................................   Passed    0.02 sec
+        Start  86: PipelineTest.BlockingSubmitTimesOut
+ 86/477 Test  #86: PipelineTest.BlockingSubmitTimesOut .................................................................................................................................................................   Passed    0.06 sec
+        Start  87: PipelineTest.BlockingSubmitIsCancelledByStopToken
+ 87/477 Test  #87: PipelineTest.BlockingSubmitIsCancelledByStopToken ...................................................................................................................................................   Passed    0.02 sec
+        Start  88: PipelineTest.ShutdownWakesBlockedProducers
+ 88/477 Test  #88: PipelineTest.ShutdownWakesBlockedProducers ..........................................................................................................................................................   Passed    0.02 sec
+        Start  89: PipelineTest.SubmitAfterShutdownIsRefusedWithTheSample
+ 89/477 Test  #89: PipelineTest.SubmitAfterShutdownIsRefusedWithTheSample ..............................................................................................................................................   Passed    0.02 sec
+        Start  90: PipelineTest.ShutdownDeadlineAbandonsAndReturnsUnprocessedEvents
+ 90/477 Test  #90: PipelineTest.ShutdownDeadlineAbandonsAndReturnsUnprocessedEvents ....................................................................................................................................   Passed    0.05 sec
+        Start  91: PipelineTest.CancelledConsumerHandsBackTheRestOfItsBatch
+ 91/477 Test  #91: PipelineTest.CancelledConsumerHandsBackTheRestOfItsBatch ............................................................................................................................................   Passed    0.03 sec
+        Start  92: PipelineTest.UnbatchedConsumersDeliverEverything
+ 92/477 Test  #92: PipelineTest.UnbatchedConsumersDeliverEverything ....................................................................................................................................................   Passed    0.02 sec
+        Start  93: PipelineTest.ShutdownIsIdempotent
+ 93/477 Test  #93: PipelineTest.ShutdownIsIdempotent ...................................................................................................................................................................   Passed    0.02 sec
+        Start  94: PipelineTest.DestructorDrainsWithoutExplicitShutdown
+ 94/477 Test  #94: PipelineTest.DestructorDrainsWithoutExplicitShutdown ................................................................................................................................................   Passed    0.02 sec
+        Start  95: PipelineTest.ManyProducersAndConsumersKeepTheInvariants
+ 95/477 Test  #95: PipelineTest.ManyProducersAndConsumersKeepTheInvariants .............................................................................................................................................   Passed    0.09 sec
+        Start  96: BaselineTest.MatchesThePipelineOnTheSameInput
+ 96/477 Test  #96: BaselineTest.MatchesThePipelineOnTheSameInput .......................................................................................................................................................   Passed    0.03 sec
+        Start  97: ReadingTest.DefaultIsMissingNotZero
+ 97/477 Test  #97: ReadingTest.DefaultIsMissingNotZero .................................................................................................................................................................   Passed    0.02 sec
+        Start  98: ReadingTest.ValueEngagedOnlyForOkAndStale
+ 98/477 Test  #98: ReadingTest.ValueEngagedOnlyForOkAndStale ...........................................................................................................................................................   Passed    0.02 sec
+        Start  99: ReadingTest.MarkStaleLeavesNonOkReadingsAlone
+ 99/477 Test  #99: ReadingTest.MarkStaleLeavesNonOkReadingsAlone .......................................................................................................................................................   Passed    0.02 sec
+        Start 100: ReadingTest.QualityStrings
+100/477 Test #100: ReadingTest.QualityStrings ..........................................................................................................................................................................   Passed    0.02 sec
+        Start 101: LsnTest.ParsesServerFormat
+101/477 Test #101: LsnTest.ParsesServerFormat ..........................................................................................................................................................................   Passed    0.02 sec
+        Start 102: LsnTest.RejectsMalformedText
+102/477 Test #102: LsnTest.RejectsMalformedText ........................................................................................................................................................................   Passed    0.02 sec
+        Start 103: LsnTest.FormatsLikeTheServerAndRoundTrips
+103/477 Test #103: LsnTest.FormatsLikeTheServerAndRoundTrips ...........................................................................................................................................................   Passed    0.02 sec
+        Start 104: LsnTest.BytesBetweenRefusesNegativeDistances
+104/477 Test #104: LsnTest.BytesBetweenRefusesNegativeDistances ........................................................................................................................................................   Passed    0.02 sec
+        Start 105: SqlTest.ClassifiesSqlstates
+105/477 Test #105: SqlTest.ClassifiesSqlstates .........................................................................................................................................................................   Passed    0.02 sec
+        Start 106: SqlTest.SanitizeCollapsesWhitespaceDropsControlsAndBounds
+106/477 Test #106: SqlTest.SanitizeCollapsesWhitespaceDropsControlsAndBounds ...........................................................................................................................................   Passed    0.02 sec
+        Start 107: EndpointTest.ParsesList
+107/477 Test #107: EndpointTest.ParsesList .............................................................................................................................................................................   Passed    0.02 sec
+        Start 108: EndpointTest.AcceptsIpv6HostByLastColon
+108/477 Test #108: EndpointTest.AcceptsIpv6HostByLastColon .............................................................................................................................................................   Passed    0.02 sec
+        Start 109: EndpointTest.RejectsBadEntries
+109/477 Test #109: EndpointTest.RejectsBadEntries ......................................................................................................................................................................   Passed    0.02 sec
+        Start 110: PgCollectorTest.HealthyPrimary
+110/477 Test #110: PgCollectorTest.HealthyPrimary ......................................................................................................................................................................   Passed    0.02 sec
+        Start 111: PgCollectorTest.RunsInOneReadOnlyTransactionAndCountsItsOwnCommit
+111/477 Test #111: PgCollectorTest.RunsInOneReadOnlyTransactionAndCountsItsOwnCommit ...................................................................................................................................   Passed    0.02 sec
+        Start 112: PgCollectorTest.CaughtUpReplica
+112/477 Test #112: PgCollectorTest.CaughtUpReplica .....................................................................................................................................................................   Passed    0.02 sec
+        Start 113: PgCollectorTest.ReplicaWithPendingWalHasBacklogButNoTimeLag
+113/477 Test #113: PgCollectorTest.ReplicaWithPendingWalHasBacklogButNoTimeLag .........................................................................................................................................   Passed    0.02 sec
+        Start 114: PgCollectorTest.ReceivePositionBehindReplayAfterReceiverRestartIsCaughtUp
+114/477 Test #114: PgCollectorTest.ReceivePositionBehindReplayAfterReceiverRestartIsCaughtUp ...........................................................................................................................   Passed    0.02 sec
+        Start 115: PgCollectorTest.ReplicaWithoutWalReceiver
+115/477 Test #115: PgCollectorTest.ReplicaWithoutWalReceiver ...........................................................................................................................................................   Passed    0.02 sec
+        Start 116: PgCollectorTest.SilentReceiverMakesReceiveDerivedReadingsStale
+116/477 Test #116: PgCollectorTest.SilentReceiverMakesReceiveDerivedReadingsStale ......................................................................................................................................   Passed    0.02 sec
+        Start 117: PgCollectorTest.MissingPgStatStatementsIsAQualityNotAnError
+117/477 Test #117: PgCollectorTest.MissingPgStatStatementsIsAQualityNotAnError .........................................................................................................................................   Passed    0.02 sec
+        Start 118: PgCollectorTest.PermissionDeniedDegradesAndRestartsTheTransaction
+118/477 Test #118: PgCollectorTest.PermissionDeniedDegradesAndRestartsTheTransaction ...................................................................................................................................   Passed    0.02 sec
+        Start 119: PgCollectorTest.GarbageValuesAreInvalidNotZero
+119/477 Test #119: PgCollectorTest.GarbageValuesAreInvalidNotZero ......................................................................................................................................................   Passed    0.02 sec
+        Start 120: PgCollectorTest.UnexpectedResultShapeIsReported
+120/477 Test #120: PgCollectorTest.UnexpectedResultShapeIsReported .....................................................................................................................................................   Passed    0.02 sec
+        Start 121: PgCollectorTest.UnreadableRoleLeavesRoleUnknown
+121/477 Test #121: PgCollectorTest.UnreadableRoleLeavesRoleUnknown .....................................................................................................................................................   Passed    0.02 sec
+        Start 122: PgCollectorTest.UnreachableSnapshotIsAllMissing
+122/477 Test #122: PgCollectorTest.UnreachableSnapshotIsAllMissing .....................................................................................................................................................   Passed    0.02 sec
+        Start 123: PgCollectorTest.StalenessIsSeparateFromMissing
+123/477 Test #123: PgCollectorTest.StalenessIsSeparateFromMissing ......................................................................................................................................................   Passed    0.02 sec
+        Start 124: PgCollectorTest.CoverageCountsOnlyApplicableReadings
+124/477 Test #124: PgCollectorTest.CoverageCountsOnlyApplicableReadings ................................................................................................................................................   Passed    0.02 sec
+        Start 125: RatesTest.ComputesPerSecondRatesAndSubtractsTheCollectorsOwnCommit
+125/477 Test #125: RatesTest.ComputesPerSecondRatesAndSubtractsTheCollectorsOwnCommit ..................................................................................................................................   Passed    0.02 sec
+        Start 126: RatesTest.CounterResetIsInvalidNotNegative
+126/477 Test #126: RatesTest.CounterResetIsInvalidNotNegative ..........................................................................................................................................................   Passed    0.02 sec
+        Start 127: RatesTest.NoStatementsInIntervalIsMissingNotZeroLatency
+127/477 Test #127: RatesTest.NoStatementsInIntervalIsMissingNotZeroLatency .............................................................................................................................................   Passed    0.02 sec
+        Start 128: RatesTest.WalMovingBackwardsIsInvalid
+128/477 Test #128: RatesTest.WalMovingBackwardsIsInvalid ...............................................................................................................................................................   Passed    0.02 sec
+        Start 129: RatesTest.DifferentNodesOrZeroIntervalAreInvalid
+129/477 Test #129: RatesTest.DifferentNodesOrZeroIntervalAreInvalid ....................................................................................................................................................   Passed    0.02 sec
+        Start 130: TopologyTest.HealthyClusterHasOnePrimaryAndTwoEdges
+130/477 Test #130: TopologyTest.HealthyClusterHasOnePrimaryAndTwoEdges .................................................................................................................................................   Passed    0.02 sec
+        Start 131: TopologyTest.DownReplicaIsReportedAndPrimaryStillDerived
+131/477 Test #131: TopologyTest.DownReplicaIsReportedAndPrimaryStillDerived ............................................................................................................................................   Passed    0.02 sec
+        Start 132: TopologyTest.NoReachablePrimary
+132/477 Test #132: TopologyTest.NoReachablePrimary .....................................................................................................................................................................   Passed    0.02 sec
+        Start 133: TopologyTest.TwoPrimariesAreASplitBrainRisk
+133/477 Test #133: TopologyTest.TwoPrimariesAreASplitBrainRisk .........................................................................................................................................................   Passed    0.02 sec
+        Start 134: TopologyTest.ReplicaMissingFromPrimaryViewAndInactiveSlot
+134/477 Test #134: TopologyTest.ReplicaMissingFromPrimaryViewAndInactiveSlot ...........................................................................................................................................   Passed    0.02 sec
+        Start 135: TopologyTest.UnknownStandbyAndNotStreamingReplica
+135/477 Test #135: TopologyTest.UnknownStandbyAndNotStreamingReplica ...................................................................................................................................................   Passed    0.02 sec
+        Start 136: TopologyTest.IssueCodeStrings
+136/477 Test #136: TopologyTest.IssueCodeStrings .......................................................................................................................................................................   Passed    0.02 sec
+        Start 137: LinuxResourcesTest.ParsesProcStatExcludingGuestTime
+137/477 Test #137: LinuxResourcesTest.ParsesProcStatExcludingGuestTime .................................................................................................................................................   Passed    0.02 sec
+        Start 138: LinuxResourcesTest.RejectsMalformedProcStat
+138/477 Test #138: LinuxResourcesTest.RejectsMalformedProcStat .........................................................................................................................................................   Passed    0.02 sec
+        Start 139: LinuxResourcesTest.CpuPercentNeedsTwoSamplesAndForwardCounters
+139/477 Test #139: LinuxResourcesTest.CpuPercentNeedsTwoSamplesAndForwardCounters ......................................................................................................................................   Passed    0.02 sec
+        Start 140: LinuxResourcesTest.MemoryUsesMemAvailable
+140/477 Test #140: LinuxResourcesTest.MemoryUsesMemAvailable ...........................................................................................................................................................   Passed    0.02 sec
+        Start 141: LinuxResourcesTest.LoadAverage
+141/477 Test #141: LinuxResourcesTest.LoadAverage ......................................................................................................................................................................   Passed    0.02 sec
+        Start 142: LinuxResourcesTest.DiskUsesTheDfRule
+142/477 Test #142: LinuxResourcesTest.DiskUsesTheDfRule ................................................................................................................................................................   Passed    0.02 sec
+        Start 143: FakeProcTest.CollectorReadsInjectedProcRoot
+143/477 Test #143: FakeProcTest.CollectorReadsInjectedProcRoot .........................................................................................................................................................   Passed    0.02 sec
+        Start 144: FakeProcTest.MissingProcfsIsMissingNotZero
+144/477 Test #144: FakeProcTest.MissingProcfsIsMissingNotZero ..........................................................................................................................................................   Passed    0.02 sec
+        Start 145: FakeProcTest.CorruptProcStatIsInvalid
+145/477 Test #145: FakeProcTest.CorruptProcStatIsInvalid ...............................................................................................................................................................   Passed    0.02 sec
+        Start 146: WelfordTest.AvoidsCatastrophicCancellationWithALargeOffset
+146/477 Test #146: WelfordTest.AvoidsCatastrophicCancellationWithALargeOffset ..........................................................................................................................................   Passed    0.02 sec
+        Start 147: WelfordTest.RemoveIsTheInverseOfAdd
+147/477 Test #147: WelfordTest.RemoveIsTheInverseOfAdd .................................................................................................................................................................   Passed    0.02 sec
+        Start 148: RollingWindowTest.WindowIsHalfOpenOnTheOldSide
+148/477 Test #148: RollingWindowTest.WindowIsHalfOpenOnTheOldSide ......................................................................................................................................................   Passed    0.02 sec
+        Start 149: RollingWindowTest.OutOfOrderDuplicateAndNonFiniteAreRefusedAndCounted
+149/477 Test #149: RollingWindowTest.OutOfOrderDuplicateAndNonFiniteAreRefusedAndCounted ...............................................................................................................................   Passed    0.02 sec
+        Start 150: RollingWindowTest.MissingEntriesCountButNeverBecomeNumbers
+150/477 Test #150: RollingWindowTest.MissingEntriesCountButNeverBecomeNumbers ..........................................................................................................................................   Passed    0.02 sec
+        Start 151: RollingWindowTest.OnlyMissingDataGivesNoStatistics
+151/477 Test #151: RollingWindowTest.OnlyMissingDataGivesNoStatistics ..................................................................................................................................................   Passed    0.02 sec
+        Start 152: RollingWindowTest.StatsBeforeTheNewestEntryAreRefused
+152/477 Test #152: RollingWindowTest.StatsBeforeTheNewestEntryAreRefused ...............................................................................................................................................   Passed    0.02 sec
+        Start 153: RollingWindowTest.CapacityBoundsMemoryAndCountsEvictions
+153/477 Test #153: RollingWindowTest.CapacityBoundsMemoryAndCountsEvictions ............................................................................................................................................   Passed    0.02 sec
+        Start 154: RollingWindowTest.SlopeOfALinearSeriesIsExactEvenWithIrregularSpacing
+154/477 Test #154: RollingWindowTest.SlopeOfALinearSeriesIsExactEvenWithIrregularSpacing ...............................................................................................................................   Passed    0.02 sec
+        Start 155: RollingWindowTest.LongSlidingRunStaysCloseToAnExactRecomputation
+155/477 Test #155: RollingWindowTest.LongSlidingRunStaysCloseToAnExactRecomputation ....................................................................................................................................   Passed    0.05 sec
+        Start 156: RollingWindowTest.InvalidConfigurationThrows
+156/477 Test #156: RollingWindowTest.InvalidConfigurationThrows ........................................................................................................................................................   Passed    0.02 sec
+        Start 157: RollingWindowTest.MatchesTheExactRationalReference
+157/477 Test #157: RollingWindowTest.MatchesTheExactRationalReference ..................................................................................................................................................   Passed    0.02 sec
+        Start 158: FeatureExtractorTest.MatchesTheExactRationalReferenceIncludingAge
+158/477 Test #158: FeatureExtractorTest.MatchesTheExactRationalReferenceIncludingAge ...................................................................................................................................   Passed    0.02 sec
+        Start 159: FeatureExtractorTest.NotApplicableIsIgnoredAndStaleCountsAsMissing
+159/477 Test #159: FeatureExtractorTest.NotApplicableIsIgnoredAndStaleCountsAsMissing ..................................................................................................................................   Passed    0.02 sec
+        Start 160: FeatureExtractorTest.AgeGrowsWithoutDataAndCountsFromFirstSightWithoutOkData
+160/477 Test #160: FeatureExtractorTest.AgeGrowsWithoutDataAndCountsFromFirstSightWithoutOkData ........................................................................................................................   Passed    0.02 sec
+        Start 161: FeatureExtractorTest.EventTimeNotArrivalOrderAcrossSeries
+161/477 Test #161: FeatureExtractorTest.EventTimeNotArrivalOrderAcrossSeries ...........................................................................................................................................   Passed    0.02 sec
+        Start 162: FeatureExtractorTest.RefusalsAreCounted
+162/477 Test #162: FeatureExtractorTest.RefusalsAreCounted .............................................................................................................................................................   Passed    0.02 sec
+        Start 163: FeatureExtractorTest.VectorsCarryTheSchemaIdentity
+163/477 Test #163: FeatureExtractorTest.VectorsCarryTheSchemaIdentity ..................................................................................................................................................   Passed    0.02 sec
+        Start 164: FeatureSchemaTest.DefaultSchemaIsVersionedAndPinned
+164/477 Test #164: FeatureSchemaTest.DefaultSchemaIsVersionedAndPinned .................................................................................................................................................   Passed    0.02 sec
+        Start 165: FeatureSchemaTest.NamesRoundTripAndBadNamesAreRejected
+165/477 Test #165: FeatureSchemaTest.NamesRoundTripAndBadNamesAreRejected ..............................................................................................................................................   Passed    0.02 sec
+        Start 166: FeatureSchemaTest.InvalidSchemasThrow
+166/477 Test #166: FeatureSchemaTest.InvalidSchemasThrow ...............................................................................................................................................................   Passed    0.02 sec
+        Start 167: FeatureSchemaTest.FingerprintDependsOnOrderAndWindow
+167/477 Test #167: FeatureSchemaTest.FingerprintDependsOnOrderAndWindow ................................................................................................................................................   Passed    0.02 sec
+        Start 168: AdaptersTest.CycleMapsAvailabilityLagAndRates
+168/477 Test #168: AdaptersTest.CycleMapsAvailabilityLagAndRates .......................................................................................................................................................   Passed    0.02 sec
+        Start 169: AdaptersTest.ReplicaLagIsMissingWithoutAPrimaryOrWithTwoPrimaries
+169/477 Test #169: AdaptersTest.ReplicaLagIsMissingWithoutAPrimaryOrWithTwoPrimaries ...................................................................................................................................   Passed    0.02 sec
+        Start 170: AdaptersTest.ValidatedSampleMapsToObservations
+170/477 Test #170: AdaptersTest.ValidatedSampleMapsToObservations ......................................................................................................................................................   Passed    0.02 sec
+        Start 171: RuleValidationTest.CatchesEveryClassOfMistake
+171/477 Test #171: RuleValidationTest.CatchesEveryClassOfMistake .......................................................................................................................................................   Passed    0.02 sec
+        Start 172: RuleValidationTest.DefaultRuleSetIsValidForTheDefaultSchema
+172/477 Test #172: RuleValidationTest.DefaultRuleSetIsValidForTheDefaultSchema .........................................................................................................................................   Passed    0.02 sec
+        Start 173: RuleEngineTest.FiresOnlyAfterTheSustainPeriod
+173/477 Test #173: RuleEngineTest.FiresOnlyAfterTheSustainPeriod .......................................................................................................................................................   Passed    0.02 sec
+        Start 174: RuleEngineTest.ShortSpikeShorterThanSustainNeverFires
+174/477 Test #174: RuleEngineTest.ShortSpikeShorterThanSustainNeverFires ...............................................................................................................................................   Passed    0.02 sec
+        Start 175: RuleEngineTest.HysteresisPreventsFlappingAroundTheTrigger
+175/477 Test #175: RuleEngineTest.HysteresisPreventsFlappingAroundTheTrigger ...........................................................................................................................................   Passed    0.02 sec
+        Start 176: RuleEngineTest.ClearForRequiresARecoveryPeriodAndReViolationContinues
+176/477 Test #176: RuleEngineTest.ClearForRequiresARecoveryPeriodAndReViolationContinues ...............................................................................................................................   Passed    0.02 sec
+        Start 177: RuleEngineTest.CooldownSuppressesARefireAndCountsIt
+177/477 Test #177: RuleEngineTest.CooldownSuppressesARefireAndCountsIt .................................................................................................................................................   Passed    0.02 sec
+        Start 178: RuleEngineTest.EscalatesOnceAndFiresCriticalWhenAlreadyBeyond
+178/477 Test #178: RuleEngineTest.EscalatesOnceAndFiresCriticalWhenAlreadyBeyond .......................................................................................................................................   Passed    0.02 sec
+        Start 179: RuleEngineTest.MissingDataResetsPendingAndHoldsFiring
+179/477 Test #179: RuleEngineTest.MissingDataResetsPendingAndHoldsFiring ...............................................................................................................................................   Passed    0.02 sec
+        Start 180: RuleEngineTest.MultiSignalAllAndAnyAreThreeValued
+180/477 Test #180: RuleEngineTest.MultiSignalAllAndAnyAreThreeValued ...................................................................................................................................................   Passed    0.02 sec
+        Start 181: RuleEngineTest.BelowComparisonAndNodesAreIndependent
+181/477 Test #181: RuleEngineTest.BelowComparisonAndNodesAreIndependent ................................................................................................................................................   Passed    0.02 sec
+        Start 182: RuleEngineTest.RejectsForeignSchemaTimeTravelAndTooManyNodes
+182/477 Test #182: RuleEngineTest.RejectsForeignSchemaTimeTravelAndTooManyNodes ........................................................................................................................................   Passed    0.02 sec
+        Start 183: RuleEngineTest.DeterministicForTheSameInput
+183/477 Test #183: RuleEngineTest.DeterministicForTheSameInput .........................................................................................................................................................   Passed    0.02 sec
+        Start 184: DetectionReportTest.JsonIsStableAndEscaped
+184/477 Test #184: DetectionReportTest.JsonIsStableAndEscaped ..........................................................................................................................................................   Passed    0.02 sec
+        Start 185: ScenarioTest.SameSeedSameScenarioDifferentSeedDifferentScenario
+185/477 Test #185: ScenarioTest.SameSeedSameScenarioDifferentSeedDifferentScenario .....................................................................................................................................   Passed    0.08 sec
+        Start 186: ScenarioTest.GoldenHashPinsCrossPlatformDeterminism
+186/477 Test #186: ScenarioTest.GoldenHashPinsCrossPlatformDeterminism .................................................................................................................................................   Passed    0.04 sec
+        Start 187: ScenarioTest.ObservationsAreOrderedAndGroundTruthIsInsideTheRun
+187/477 Test #187: ScenarioTest.ObservationsAreOrderedAndGroundTruthIsInsideTheRun .....................................................................................................................................   Passed    0.06 sec
+        Start 188: ScoringTest.MatchesByNodeAndWindowWithGrace
+188/477 Test #188: ScoringTest.MatchesByNodeAndWindowWithGrace .........................................................................................................................................................   Passed    0.02 sec
+        Start 189: ScoringTest.TargetFilterIgnoresOtherEpisodes
+189/477 Test #189: ScoringTest.TargetFilterIgnoresOtherEpisodes ........................................................................................................................................................   Passed    0.02 sec
+        Start 190: ScoringTest.UndefinedRatiosAreNotApplicable
+190/477 Test #190: ScoringTest.UndefinedRatiosAreNotApplicable .........................................................................................................................................................   Passed    0.02 sec
+        Start 191: ScoringTest.NearestRankPercentile
+191/477 Test #191: ScoringTest.NearestRankPercentile ...................................................................................................................................................................   Passed    0.02 sec
+        Start 192: EndToEndTest.ExtractionHasNoLookAhead
+192/477 Test #192: EndToEndTest.ExtractionHasNoLookAhead ...............................................................................................................................................................   Passed    0.06 sec
+        Start 193: EndToEndTest.TuningSeesOnlyTheScenariosItIsGiven
+193/477 Test #193: EndToEndTest.TuningSeesOnlyTheScenariosItIsGiven ....................................................................................................................................................   Passed    0.02 sec
+        Start 194: EndToEndTest.TunedRulesBeatTheNaiveBaselineOnFalseAlertsOnASmallValidationSet
+194/477 Test #194: EndToEndTest.TunedRulesBeatTheNaiveBaselineOnFalseAlertsOnASmallValidationSet .......................................................................................................................   Passed    1.79 sec
+        Start 195: DetectOptionsTest.EvaluateDefaultsAreDisjointSplits
+195/477 Test #195: DetectOptionsTest.EvaluateDefaultsAreDisjointSplits .................................................................................................................................................   Passed    0.02 sec
+        Start 196: DetectOptionsTest.ParsesRangesAndOptions
+196/477 Test #196: DetectOptionsTest.ParsesRangesAndOptions ............................................................................................................................................................   Passed    0.02 sec
+        Start 197: DetectOptionsTest.RefusesOverlappingSplitsAndBadInput
+197/477 Test #197: DetectOptionsTest.RefusesOverlappingSplitsAndBadInput ...............................................................................................................................................   Passed    0.02 sec
+        Start 198: OnlineDetectorTest.DownReplicaRaisesStaleTelemetryThenResolves
+198/477 Test #198: OnlineDetectorTest.DownReplicaRaisesStaleTelemetryThenResolves ......................................................................................................................................   Passed    0.03 sec
+        Start 199: OnlineDetectorTest.ASlowNodeDoesNotMakeTheOthersLookStale
+199/477 Test #199: OnlineDetectorTest.ASlowNodeDoesNotMakeTheOthersLookStale ...........................................................................................................................................   Passed    0.02 sec
+        Start 200: LearnedTest.ProjectionPicksTheLearnedFeatures
+200/477 Test #200: LearnedTest.ProjectionPicksTheLearnedFeatures .......................................................................................................................................................   Passed    0.02 sec
+        Start 201: LearnedTest.StandardizerUsesPresentValuesAndClips
+201/477 Test #201: LearnedTest.StandardizerUsesPresentValuesAndClips ...................................................................................................................................................   Passed    0.02 sec
+        Start 202: LearnedTest.KnnScoreIsMeanSquaredDistanceToKNearest
+202/477 Test #202: LearnedTest.KnnScoreIsMeanSquaredDistanceToKNearest .................................................................................................................................................   Passed    0.02 sec
+        Start 203: LearnedTest.KnnEarlyExitMatchesExhaustiveSearch
+203/477 Test #203: LearnedTest.KnnEarlyExitMatchesExhaustiveSearch .....................................................................................................................................................   Passed    0.02 sec
+        Start 204: LearnedTest.PerceptronSeparatesLinearlySeparableData
+204/477 Test #204: LearnedTest.PerceptronSeparatesLinearlySeparableData ................................................................................................................................................   Passed    0.02 sec
+        Start 205: LearnedTest.AlerterSustainsClearsAndCoolsDown
+205/477 Test #205: LearnedTest.AlerterSustainsClearsAndCoolsDown .......................................................................................................................................................   Passed    0.02 sec
+        Start 206: LearnedTest.LabelsLeaveTheRecoveryTailOut
+206/477 Test #206: LearnedTest.LabelsLeaveTheRecoveryTailOut ...........................................................................................................................................................   Passed    0.02 sec
+        Start 207: LearnedTest.TrainAndTuneIsDeterministicAndUsesOnlyItsInputs
+207/477 Test #207: LearnedTest.TrainAndTuneIsDeterministicAndUsesOnlyItsInputs .........................................................................................................................................   Passed    0.39 sec
+        Start 208: JsonParse.ParsesEveryValueType
+208/477 Test #208: JsonParse.ParsesEveryValueType ......................................................................................................................................................................   Passed    0.02 sec
+        Start 209: JsonParse.KeepsMemberOrder
+209/477 Test #209: JsonParse.KeepsMemberOrder ..........................................................................................................................................................................   Passed    0.02 sec
+        Start 210: JsonParse.DecodesEscapesAndSurrogatePairs
+210/477 Test #210: JsonParse.DecodesEscapesAndSurrogatePairs ...........................................................................................................................................................   Passed    0.02 sec
+        Start 211: JsonParse.RejectsMalformedDocuments
+211/477 Test #211: JsonParse.RejectsMalformedDocuments .................................................................................................................................................................   Passed    0.02 sec
+        Start 212: JsonParse.RejectsDuplicateKeys
+212/477 Test #212: JsonParse.RejectsDuplicateKeys ......................................................................................................................................................................   Passed    0.02 sec
+        Start 213: JsonParse.RejectsInvalidUtf8AndControlCharacters
+213/477 Test #213: JsonParse.RejectsInvalidUtf8AndControlCharacters ....................................................................................................................................................   Passed    0.02 sec
+        Start 214: JsonParse.EnforcesLimits
+214/477 Test #214: JsonParse.EnforcesLimits ............................................................................................................................................................................   Passed    0.02 sec
+        Start 215: JsonParse.DeepNestingDoesNotOverflowTheStack
+215/477 Test #215: JsonParse.DeepNestingDoesNotOverflowTheStack ........................................................................................................................................................   Passed    0.02 sec
+        Start 216: JsonWrite.QuotesAndEscapes
+216/477 Test #216: JsonWrite.QuotesAndEscapes ..........................................................................................................................................................................   Passed    0.02 sec
+        Start 217: JsonWrite.RoundTripsThroughTheParser
+217/477 Test #217: JsonWrite.RoundTripsThroughTheParser ................................................................................................................................................................   Passed    0.02 sec
+        Start 218: Time.FormatsUtcMilliseconds
+218/477 Test #218: Time.FormatsUtcMilliseconds .........................................................................................................................................................................   Passed    0.02 sec
+        Start 219: Time.ParsesWhatItFormats
+219/477 Test #219: Time.ParsesWhatItFormats ............................................................................................................................................................................   Passed    0.02 sec
+        Start 220: Time.RejectsAmbiguousOrImpossibleTimes
+220/477 Test #220: Time.RejectsAmbiguousOrImpossibleTimes ..............................................................................................................................................................   Passed    0.02 sec
+        Start 221: Time.MicrosecondsRoundTripAtPostgresPrecision
+221/477 Test #221: Time.MicrosecondsRoundTripAtPostgresPrecision .......................................................................................................................................................   Passed    0.02 sec
+        Start 222: Logger.WritesOneJsonObjectPerLine
+222/477 Test #222: Logger.WritesOneJsonObjectPerLine ...................................................................................................................................................................   Passed    0.02 sec
+        Start 223: Logger.DropsRecordsBelowTheThreshold
+223/477 Test #223: Logger.DropsRecordsBelowTheThreshold ................................................................................................................................................................   Passed    0.02 sec
+        Start 224: Logger.RedactsSecretFieldsAndSecretsInText
+224/477 Test #224: Logger.RedactsSecretFieldsAndSecretsInText ..........................................................................................................................................................   Passed    0.02 sec
+        Start 225: Logger.ReservedFieldNamesCannotOverwriteTheEnvelope
+225/477 Test #225: Logger.ReservedFieldNamesCannotOverwriteTheEnvelope .................................................................................................................................................   Passed    0.02 sec
+        Start 226: Logger.EscapesInjectedNewlines
+226/477 Test #226: Logger.EscapesInjectedNewlines ......................................................................................................................................................................   Passed    0.02 sec
+        Start 227: Logger.LinesFromManyThreadsNeverInterleave
+227/477 Test #227: Logger.LinesFromManyThreadsNeverInterleave ..........................................................................................................................................................   Passed    0.02 sec
+        Start 228: Metrics.RendersCountersAndGaugesInTextFormat
+228/477 Test #228: Metrics.RendersCountersAndGaugesInTextFormat ........................................................................................................................................................   Passed    0.02 sec
+        Start 229: Metrics.SameLabelsReturnTheSameSeries
+229/477 Test #229: Metrics.SameLabelsReturnTheSameSeries ...............................................................................................................................................................   Passed    0.02 sec
+        Start 230: Metrics.HistogramBucketsAreCumulativeWithInf
+230/477 Test #230: Metrics.HistogramBucketsAreCumulativeWithInf ........................................................................................................................................................   Passed    0.02 sec
+        Start 231: Metrics.EscapesLabelValuesAndHelp
+231/477 Test #231: Metrics.EscapesLabelValuesAndHelp ...................................................................................................................................................................   Passed    0.02 sec
+        Start 232: Metrics.RejectsBadNamesAndShapeChanges
+232/477 Test #232: Metrics.RejectsBadNamesAndShapeChanges ..............................................................................................................................................................   Passed    0.02 sec
+        Start 233: Metrics.CardinalityIsBoundedAndOverflowIsCounted
+233/477 Test #233: Metrics.CardinalityIsBoundedAndOverflowIsCounted ....................................................................................................................................................   Passed    0.02 sec
+        Start 234: Metrics.ConcurrentUpdatesAreNotLost
+234/477 Test #234: Metrics.ConcurrentUpdatesAreNotLost .................................................................................................................................................................   Passed    0.03 sec
+        Start 235: Metrics.ConcurrentLookupsCreateEachSeriesOnce
+235/477 Test #235: Metrics.ConcurrentLookupsCreateEachSeriesOnce .......................................................................................................................................................   Passed    0.16 sec
+        Start 236: MemoryIncidentStore.EvictsTheOldestResolvedIncidentWhenFull
+236/477 Test #236: MemoryIncidentStore.EvictsTheOldestResolvedIncidentWhenFull .........................................................................................................................................   Passed    0.02 sec
+        Start 237: MemoryIncidentStore.RefusesRatherThanDropsOpenIncidentsWhenFull
+237/477 Test #237: MemoryIncidentStore.RefusesRatherThanDropsOpenIncidentsWhenFull .....................................................................................................................................   Passed    0.02 sec
+        Start 238: MemoryIncidentStore.ConcurrentWritersAndReaders
+238/477 Test #238: MemoryIncidentStore.ConcurrentWritersAndReaders .....................................................................................................................................................   Passed    0.04 sec
+        Start 239: IncidentModel.EvidenceJsonRoundTrips
+239/477 Test #239: IncidentModel.EvidenceJsonRoundTrips ................................................................................................................................................................   Passed    0.02 sec
+        Start 240: RecorderTest.FollowsTheAlertLifecycle
+240/477 Test #240: RecorderTest.FollowsTheAlertLifecycle ...............................................................................................................................................................   Passed    0.02 sec
+        Start 241: RecorderTest.KeepsOrderAcrossAnOutageAndRetries
+241/477 Test #241: RecorderTest.KeepsOrderAcrossAnOutageAndRetries .....................................................................................................................................................   Passed    0.02 sec
+        Start 242: RecorderTest.BoundedQueueDropsAndCountsInsteadOfGrowing
+242/477 Test #242: RecorderTest.BoundedQueueDropsAndCountsInsteadOfGrowing .............................................................................................................................................   Passed    0.02 sec
+        Start 243: RecorderTest.ClosesOrphansAtStartEvenIfTheStoreWasDownFirst
+243/477 Test #243: RecorderTest.ClosesOrphansAtStartEvenIfTheStoreWasDownFirst .........................................................................................................................................   Passed    0.02 sec
+        Start 244: RecorderTest.PermanentErrorsAreSkippedAndLogged
+244/477 Test #244: RecorderTest.PermanentErrorsAreSkippedAndLogged .....................................................................................................................................................   Passed    0.02 sec
+        Start 245: ApiTest.HealthzIsAlwaysOk
+245/477 Test #245: ApiTest.HealthzIsAlwaysOk ...........................................................................................................................................................................   Passed    0.02 sec
+        Start 246: ApiTest.ReadyzNeedsAMonitorCycleAndAStore
+246/477 Test #246: ApiTest.ReadyzNeedsAMonitorCycleAndAStore ...........................................................................................................................................................   Passed    0.02 sec
+        Start 247: ApiTest.MetricsUseTheTextFormatAndRouteTemplates
+247/477 Test #247: ApiTest.MetricsUseTheTextFormatAndRouteTemplates ....................................................................................................................................................   Passed    0.02 sec
+        Start 248: ApiTest.VersionReportsTheContracts
+248/477 Test #248: ApiTest.VersionReportsTheContracts ..................................................................................................................................................................   Passed    0.02 sec
+        Start 249: ApiTest.NodesShowTheLatestPublishedStatus
+249/477 Test #249: ApiTest.NodesShowTheLatestPublishedStatus ...........................................................................................................................................................   Passed    0.02 sec
+        Start 250: ApiTest.GetsOneIncident
+250/477 Test #250: ApiTest.GetsOneIncident .............................................................................................................................................................................   Passed    0.02 sec
+        Start 251: ApiTest.IncidentIdsMustBeCanonicalPositiveIntegers
+251/477 Test #251: ApiTest.IncidentIdsMustBeCanonicalPositiveIntegers ..................................................................................................................................................   Passed    0.02 sec
+        Start 252: ApiTest.ListsWithFiltersAndCursor
+252/477 Test #252: ApiTest.ListsWithFiltersAndCursor ...................................................................................................................................................................   Passed    0.02 sec
+        Start 253: ApiTest.RejectsBadListParameters
+253/477 Test #253: ApiTest.RejectsBadListParameters ....................................................................................................................................................................   Passed    0.02 sec
+        Start 254: ApiTest.StoreOutageIs503WithRetryAfter
+254/477 Test #254: ApiTest.StoreOutageIs503WithRetryAfter ..............................................................................................................................................................   Passed    0.02 sec
+        Start 255: ApiTest.AcknowledgeHappyPath
+255/477 Test #255: ApiTest.AcknowledgeHappyPath ........................................................................................................................................................................   Passed    0.02 sec
+        Start 256: ApiTest.AcknowledgeRequiresTheBearerToken
+256/477 Test #256: ApiTest.AcknowledgeRequiresTheBearerToken ...........................................................................................................................................................   Passed    0.02 sec
+        Start 257: ApiTest.WritesAreDisabledWithoutAConfiguredKey
+257/477 Test #257: ApiTest.WritesAreDisabledWithoutAConfiguredKey ......................................................................................................................................................   Passed    0.02 sec
+        Start 258: ApiTest.AcknowledgeValidatesTheBody
+258/477 Test #258: ApiTest.AcknowledgeValidatesTheBody .................................................................................................................................................................   Passed    0.02 sec
+        Start 259: ApiTest.MethodsAndUnknownRoutes
+259/477 Test #259: ApiTest.MethodsAndUnknownRoutes .....................................................................................................................................................................   Passed    0.02 sec
+        Start 260: ApiTest.KeepsAValidClientRequestIdAndReplacesAnInvalidOne
+260/477 Test #260: ApiTest.KeepsAValidClientRequestIdAndReplacesAnInvalidOne ...........................................................................................................................................   Passed    0.02 sec
+        Start 261: ApiTest.AccessLogHasRequestIdRouteAndStatus
+261/477 Test #261: ApiTest.AccessLogHasRequestIdRouteAndStatus .........................................................................................................................................................   Passed    0.02 sec
+        Start 262: Http.ConstantTimeEquals
+262/477 Test #262: Http.ConstantTimeEquals .............................................................................................................................................................................   Passed    0.02 sec
+        Start 263: Http.ParsesQueryStrings
+263/477 Test #263: Http.ParsesQueryStrings .............................................................................................................................................................................   Passed    0.02 sec
+        Start 264: Sha256.KnownVectors
+264/477 Test #264: Sha256.KnownVectors .................................................................................................................................................................................   Passed    0.07 sec
+        Start 265: Sha256.IncrementalUpdatesMatchOneShot
+265/477 Test #265: Sha256.IncrementalUpdatesMatchOneShot ...............................................................................................................................................................   Passed    0.02 sec
+        Start 266: Sha256.FileHashAndMissingFile
+266/477 Test #266: Sha256.FileHashAndMissingFile .......................................................................................................................................................................   Passed    0.02 sec
+        Start 267: Guards.AllPassForAValidNetworkFault
+267/477 Test #267: Guards.AllPassForAValidNetworkFault .................................................................................................................................................................   Passed    0.02 sec
+        Start 268: Guards.AllPassForAValidNodeFaultWithoutAProxyGuard
+268/477 Test #268: Guards.AllPassForAValidNodeFaultWithoutAProxyGuard ..................................................................................................................................................   Passed    0.02 sec
+        Start 269: Guards.EveryGuardHasANegativeCase
+269/477 Test #269: Guards.EveryGuardHasANegativeCase ...................................................................................................................................................................   Passed    0.02 sec
+        Start 270: Guards.MonitorProxyMustForwardToTheTargetItself
+270/477 Test #270: Guards.MonitorProxyMustForwardToTheTargetItself .....................................................................................................................................................   Passed    0.02 sec
+        Start 271: Guards.PrivateAddressRanges
+271/477 Test #271: Guards.PrivateAddressRanges .........................................................................................................................................................................   Passed    0.02 sec
+        Start 272: Guards.EmptyResultIsNotAllPassed
+272/477 Test #272: Guards.EmptyResultIsNotAllPassed ....................................................................................................................................................................   Passed    0.02 sec
+        Start 273: FaultController.AppliesWhenEveryGuardPassesAndAuditsInOrder
+273/477 Test #273: FaultController.AppliesWhenEveryGuardPassesAndAuditsInOrder .........................................................................................................................................   Passed    0.02 sec
+        Start 274: FaultController.RevertPlanIsRegisteredBeforeTheFaultIsApplied
+274/477 Test #274: FaultController.RevertPlanIsRegisteredBeforeTheFaultIsApplied .......................................................................................................................................   Passed    0.02 sec
+        Start 275: FaultController.WrongTokenIsRefusedWithoutTouchingDocker
+275/477 Test #275: FaultController.WrongTokenIsRefusedWithoutTouchingDocker ............................................................................................................................................   Passed    0.02 sec
+        Start 276: FaultController.NonLabEnvironmentIsRefusedWithoutTouchingDocker
+276/477 Test #276: FaultController.NonLabEnvironmentIsRefusedWithoutTouchingDocker .....................................................................................................................................   Passed    0.02 sec
+        Start 277: FaultController.ServerWithoutTheLabGucIsRefused
+277/477 Test #277: FaultController.ServerWithoutTheLabGucIsRefused .....................................................................................................................................................   Passed    0.02 sec
+        Start 278: FaultController.OneFaultPerTargetAndActiveLimit
+278/477 Test #278: FaultController.OneFaultPerTargetAndActiveLimit .....................................................................................................................................................   Passed    0.02 sec
+        Start 279: FaultController.ApplyFailureRevertsAndForgetsTheFault
+279/477 Test #279: FaultController.ApplyFailureRevertsAndForgetsTheFault ...............................................................................................................................................   Passed    0.02 sec
+        Start 280: FaultController.DeadlineRevertsAutomatically
+280/477 Test #280: FaultController.DeadlineRevertsAutomatically ........................................................................................................................................................   Passed    0.02 sec
+        Start 281: FaultController.FailedRevertIsRetriedByReap
+281/477 Test #281: FaultController.FailedRevertIsRetriedByReap .........................................................................................................................................................   Passed    0.02 sec
+        Start 282: FaultController.RevertUnknownIdIsNotFound
+282/477 Test #282: FaultController.RevertUnknownIdIsNotFound ...........................................................................................................................................................   Passed    0.02 sec
+        Start 283: FaultController.RevertAllUndoesNewestFirst
+283/477 Test #283: FaultController.RevertAllUndoesNewestFirst ..........................................................................................................................................................   Passed    0.02 sec
+        Start 284: FaultController.AuditLinesAreJsonWithTheGuardResults
+284/477 Test #284: FaultController.AuditLinesAreJsonWithTheGuardResults ................................................................................................................................................   Passed    0.02 sec
+        Start 285: ControllerService.HealthNeedsNoToken
+285/477 Test #285: ControllerService.HealthNeedsNoToken ................................................................................................................................................................   Passed    0.02 sec
+        Start 286: ControllerService.ApplyListRevert
+286/477 Test #286: ControllerService.ApplyListRevert ...................................................................................................................................................................   Passed    0.02 sec
+        Start 287: ControllerService.MissingOrWrongTokenIs401
+287/477 Test #287: ControllerService.MissingOrWrongTokenIs401 ..........................................................................................................................................................   Passed    0.02 sec
+        Start 288: ControllerService.GuardRefusalIs403WithEveryGuard
+288/477 Test #288: ControllerService.GuardRefusalIs403WithEveryGuard ...................................................................................................................................................   Passed    0.02 sec
+        Start 289: ControllerService.BadBodiesAre400
+289/477 Test #289: ControllerService.BadBodiesAre400 ...................................................................................................................................................................   Passed    0.02 sec
+        Start 290: ControllerService.ApplyFailureIs502
+290/477 Test #290: ControllerService.ApplyFailureIs502 .................................................................................................................................................................   Passed    0.02 sec
+        Start 291: ControllerService.UnknownRoutesAndMethods
+291/477 Test #291: ControllerService.UnknownRoutesAndMethods ...........................................................................................................................................................   Passed    0.02 sec
+        Start 292: ControllerService.DeleteAllRevertsEverything
+292/477 Test #292: ControllerService.DeleteAllRevertsEverything ........................................................................................................................................................   Passed    0.02 sec
+        Start 293: DockerInspect.ReadsLabelsNetworksAndState
+293/477 Test #293: DockerInspect.ReadsLabelsNetworksAndState ...........................................................................................................................................................   Passed    0.02 sec
+        Start 294: DockerInspect.StoppedContainerReportsNoNetworks
+294/477 Test #294: DockerInspect.StoppedContainerReportsNoNetworks .....................................................................................................................................................   Passed    0.02 sec
+        Start 295: DockerInspect.RejectsGarbageAndMultipleContainers
+295/477 Test #295: DockerInspect.RejectsGarbageAndMultipleContainers ...................................................................................................................................................   Passed    0.02 sec
+        Start 296: Backend.GatherFindsTheContainerByComposeLabelsAndChecksTheGuc
+296/477 Test #296: Backend.GatherFindsTheContainerByComposeLabelsAndChecksTheGuc .......................................................................................................................................   Passed    0.02 sec
+        Start 297: Backend.GatherReportsAmbiguousOrMissingContainers
+297/477 Test #297: Backend.GatherReportsAmbiguousOrMissingContainers ...................................................................................................................................................   Passed    0.02 sec
+        Start 298: Backend.NetworkGatherReadsTheProxyUpstream
+298/477 Test #298: Backend.NetworkGatherReadsTheProxyUpstream ..........................................................................................................................................................   Passed    0.02 sec
+        Start 299: Backend.LatencyIsADownstreamToxicNamedAfterTheFault
+299/477 Test #299: Backend.LatencyIsADownstreamToxicNamedAfterTheFault .................................................................................................................................................   Passed    0.02 sec
+        Start 300: Backend.RevertOfAnAlreadyRemovedToxicSucceeds
+300/477 Test #300: Backend.RevertOfAnAlreadyRemovedToxicSucceeds .......................................................................................................................................................   Passed    0.02 sec
+        Start 301: Backend.InterruptionDisablesAndReenablesTheProxy
+301/477 Test #301: Backend.InterruptionDisablesAndReenablesTheProxy ....................................................................................................................................................   Passed    0.02 sec
+        Start 302: Backend.CrashKillsAndRevertStarts
+302/477 Test #302: Backend.CrashKillsAndRevertStarts ...................................................................................................................................................................   Passed    0.02 sec
+        Start 303: Backend.DockerFailureIsReported
+303/477 Test #303: Backend.DockerFailureIsReported .....................................................................................................................................................................   Passed    0.02 sec
+        Start 304: Backend.CpuQuotaIsRestoredAndUnlimitedBecomesAllHostCpus
+304/477 Test #304: Backend.CpuQuotaIsRestoredAndUnlimitedBecomesAllHostCpus ............................................................................................................................................   Passed    0.02 sec
+        Start 305: Backend.BurnerScriptsEndOnTheirOwn
+305/477 Test #305: Backend.BurnerScriptsEndOnTheirOwn ..................................................................................................................................................................   Passed    0.02 sec
+        Start 306: Backend.ReconcileRemovesLeftoverToxicsAndReenablesProxies
+306/477 Test #306: Backend.ReconcileRemovesLeftoverToxicsAndReenablesProxies ...........................................................................................................................................   Passed    0.02 sec
+        Start 307: FaultModel.KindNamesRoundTrip
+307/477 Test #307: FaultModel.KindNamesRoundTrip .......................................................................................................................................................................   Passed    0.02 sec
+        Start 308: FaultModel.ValidationRules
+308/477 Test #308: FaultModel.ValidationRules ..........................................................................................................................................................................   Passed    0.02 sec
+        Start 309: FaultModel.JsonRoundTripAndStrictParsing
+309/477 Test #309: FaultModel.JsonRoundTripAndStrictParsing ............................................................................................................................................................   Passed    0.02 sec
+        Start 310: LabConfig.RepositoryAllowListParsesAndExcludesTheObserver
+310/477 Test #310: LabConfig.RepositoryAllowListParsesAndExcludesTheObserver ...........................................................................................................................................   Passed    0.02 sec
+        Start 311: LabConfig.RejectsUnsafeConfigs
+311/477 Test #311: LabConfig.RejectsUnsafeConfigs ......................................................................................................................................................................   Passed    0.02 sec
+        Start 312: HttpClient.LoopbackOnly
+312/477 Test #312: HttpClient.LoopbackOnly .............................................................................................................................................................................   Passed    0.02 sec
+        Start 313: HttpClient.ParsesContentLengthChunkedAndCloseDelimited
+313/477 Test #313: HttpClient.ParsesContentLengthChunkedAndCloseDelimited ..............................................................................................................................................   Passed    0.02 sec
+        Start 314: HttpClient.ConnectionRefusedIsAnError
+314/477 Test #314: HttpClient.ConnectionRefusedIsAnError ...............................................................................................................................................................   Passed    0.02 sec
+        Start 315: ProcessRunner.RunsWithoutAShellAndCapturesOutput
+315/477 Test #315: ProcessRunner.RunsWithoutAShellAndCapturesOutput ....................................................................................................................................................   Passed    0.03 sec
+        Start 316: ProcessRunner.MissingProgramAndTimeout
+316/477 Test #316: ProcessRunner.MissingProgramAndTimeout ..............................................................................................................................................................   Passed    0.23 sec
+        Start 317: ProcessRunner.OutputIsCapped
+317/477 Test #317: ProcessRunner.OutputIsCapped ........................................................................................................................................................................   Passed    0.04 sec
+        Start 318: FaultctlOptions.RefusesToStartOutsideTheLab
+318/477 Test #318: FaultctlOptions.RefusesToStartOutsideTheLab .........................................................................................................................................................   Passed    0.02 sec
+        Start 319: FaultctlOptions.ListensOnLoopbackOnly
+319/477 Test #319: FaultctlOptions.ListensOnLoopbackOnly ...............................................................................................................................................................   Passed    0.02 sec
+        Start 320: Scenario.ParsesEveryPart
+320/477 Test #320: Scenario.ParsesEveryPart ............................................................................................................................................................................   Passed    0.02 sec
+        Start 321: Scenario.EveryTopLevelFieldIsRequired
+321/477 Test #321: Scenario.EveryTopLevelFieldIsRequired ...............................................................................................................................................................   Passed    0.02 sec
+        Start 322: Scenario.RejectsBadValues
+322/477 Test #322: Scenario.RejectsBadValues ...........................................................................................................................................................................   Passed    0.02 sec
+        Start 323: Scenario.RejectsOverlappingFaultsOnOneTarget
+323/477 Test #323: Scenario.RejectsOverlappingFaultsOnOneTarget ........................................................................................................................................................   Passed    0.02 sec
+        Start 324: Scenario.ConfigurationHashIgnoresIdSeedAndExpectations
+324/477 Test #324: Scenario.ConfigurationHashIgnoresIdSeedAndExpectations ..............................................................................................................................................   Passed    0.02 sec
+        Start 325: Scenario.CanonicalJsonRoundTrips
+325/477 Test #325: Scenario.CanonicalJsonRoundTrips ....................................................................................................................................................................   Passed    0.02 sec
+        Start 326: Scenario.RunSeedsDifferPerRunAndAreDeterministic
+326/477 Test #326: Scenario.RunSeedsDifferPerRunAndAreDeterministic ....................................................................................................................................................   Passed    0.02 sec
+        Start 327: Scenario.FaultPhaseLengthCoversOverlaps
+327/477 Test #327: Scenario.FaultPhaseLengthCoversOverlaps .............................................................................................................................................................   Passed    0.02 sec
+        Start 328: ScenarioCatalog.RepositoryScenariosAreValidDistinctAndCoverEveryFaultKind
+328/477 Test #328: ScenarioCatalog.RepositoryScenariosAreValidDistinctAndCoverEveryFaultKind ...........................................................................................................................   Passed    0.03 sec
+        Start 329: ScenarioCatalog.FileNameMustMatchIdAndIdsMustBeUnique
+329/477 Test #329: ScenarioCatalog.FileNameMustMatchIdAndIdsMustBeUnique ...............................................................................................................................................   Passed    0.02 sec
+        Start 330: Labels.SustainedAvailabilityDropIsOneEpisodeWithBackdatedOnset
+330/477 Test #330: Labels.SustainedAvailabilityDropIsOneEpisodeWithBackdatedOnset ......................................................................................................................................   Passed    0.02 sec
+        Start 331: Labels.DipShorterThanSustainIsNotAFailure
+331/477 Test #331: Labels.DipShorterThanSustainIsNotAFailure ...........................................................................................................................................................   Passed    0.02 sec
+        Start 332: Labels.ReplicaDownAndLagAndLatency
+332/477 Test #332: Labels.ReplicaDownAndLagAndLatency ..................................................................................................................................................................   Passed    0.02 sec
+        Start 333: Labels.PrimaryDownCountsAsPrimaryUnavailableNotTelemetry
+333/477 Test #333: Labels.PrimaryDownCountsAsPrimaryUnavailableNotTelemetry ............................................................................................................................................   Passed    0.02 sec
+        Start 334: Recovery.FirstWindowThatHoldsAfterTheLastRevert
+334/477 Test #334: Recovery.FirstWindowThatHoldsAfterTheLastRevert .....................................................................................................................................................   Passed    0.02 sec
+        Start 335: Recovery.NotRecoveredWithinTheLimit
+335/477 Test #335: Recovery.NotRecoveredWithinTheLimit .................................................................................................................................................................   Passed    0.02 sec
+        Start 336: Coverage.StepsEpisodesAndBaselineAlerts
+336/477 Test #336: Coverage.StepsEpisodesAndBaselineAlerts .............................................................................................................................................................   Passed    0.02 sec
+        Start 337: Integrity.LostAcknowledgedWriteIsReported
+337/477 Test #337: Integrity.LostAcknowledgedWriteIsReported ...........................................................................................................................................................   Passed    0.02 sec
+        Start 338: Latency.PercentilesFromTheLoadGenerator
+338/477 Test #338: Latency.PercentilesFromTheLoadGenerator .............................................................................................................................................................   Passed    0.02 sec
+        Start 339: Csv.QuotesOnlyWhenNeeded
+339/477 Test #339: Csv.QuotesOnlyWhenNeeded ............................................................................................................................................................................   Passed    0.02 sec
+        Start 340: LoadGenerator.OffersTheScheduledRateAndAcknowledgesEveryWrite
+340/477 Test #340: LoadGenerator.OffersTheScheduledRateAndAcknowledgesEveryWrite .......................................................................................................................................   Passed    2.33 sec
+        Start 341: LoadGenerator.ConnectionLossIsInDoubtAndServerErrorsAreFailures
+341/477 Test #341: LoadGenerator.ConnectionLossIsInDoubtAndServerErrorsAreFailures .....................................................................................................................................   Passed    2.99 sec
+        Start 342: LoadGenerator.SpikeClientsAreCountedSeparately
+342/477 Test #342: LoadGenerator.SpikeClientsAreCountedSeparately ......................................................................................................................................................   Passed    1.54 sec
+        Start 343: LoadGenerator.PercentileIsNearestRank
+343/477 Test #343: LoadGenerator.PercentileIsNearestRank ...............................................................................................................................................................   Passed    0.03 sec
+        Start 344: Experiment.ClientCutRunProducesALabelledDataset
+344/477 Test #344: Experiment.ClientCutRunProducesALabelledDataset .....................................................................................................................................................   Passed   21.09 sec
+        Start 345: Experiment.RefusesToStartWhileAFaultIsActive
+345/477 Test #345: Experiment.RefusesToStartWhileAFaultIsActive ........................................................................................................................................................   Passed    0.02 sec
+        Start 346: Experiment.ApplyRefusalMakesTheRunInvalid
+346/477 Test #346: Experiment.ApplyRefusalMakesTheRunInvalid ...........................................................................................................................................................   Passed   11.04 sec
+        Start 347: OracleTick.LagFromLsnsAndStandbyLinks
+347/477 Test #347: OracleTick.LagFromLsnsAndStandbyLinks ...............................................................................................................................................................   Passed    0.03 sec
+        Start 348: ChaosOptions.ValidateNeedsOnlyPaths
+348/477 Test #348: ChaosOptions.ValidateNeedsOnlyPaths .................................................................................................................................................................   Passed    0.02 sec
+        Start 349: ChaosOptions.RunReadsTheLabFromTheEnvironment
+349/477 Test #349: ChaosOptions.RunReadsTheLabFromTheEnvironment .......................................................................................................................................................   Passed    0.02 sec
+        Start 350: ChaosOptions.RunRefusesIncompleteOrUnsafeSettings
+350/477 Test #350: ChaosOptions.RunRefusesIncompleteOrUnsafeSettings ...................................................................................................................................................   Passed    0.02 sec
+        Start 351: RecoveryEvalTest.SplitsQuotedCsvFields
+351/477 Test #351: RecoveryEvalTest.SplitsQuotedCsvFields ..............................................................................................................................................................   Passed    0.02 sec
+        Start 352: RecoveryEvalTest.SummaryStatistics
+352/477 Test #352: RecoveryEvalTest.SummaryStatistics ..................................................................................................................................................................   Passed    0.02 sec
+        Start 353: RecoveryEvalTest.TimelineOfAHandBuiltRun
+353/477 Test #353: RecoveryEvalTest.TimelineOfAHandBuiltRun ............................................................................................................................................................   Passed    0.02 sec
+        Start 354: RecoveryEvalTest.AnAlertAfterTheGraceWindowIsNotADetection
+354/477 Test #354: RecoveryEvalTest.AnAlertAfterTheGraceWindowIsNotADetection ..........................................................................................................................................   Passed    0.02 sec
+        Start 355: RecoveryEvalTest.SlowRecoveryMissesTheRto
+355/477 Test #355: RecoveryEvalTest.SlowRecoveryMissesTheRto ...........................................................................................................................................................   Passed    0.02 sec
+        Start 356: RecoveryEvalTest.CrashOfThePrimaryIsDetectedAndRecovered
+356/477 Test #356: RecoveryEvalTest.CrashOfThePrimaryIsDetectedAndRecovered ............................................................................................................................................   Passed    0.02 sec
+        Start 357: RecoveryEvalTest.ClientPathLatencyHurtsUsersWithoutAnyAlert
+357/477 Test #357: RecoveryEvalTest.ClientPathLatencyHurtsUsersWithoutAnyAlert .........................................................................................................................................   Passed    0.02 sec
+        Start 358: RecoveryEvalTest.OverlappingFaultsFormTheirOwnGroup
+358/477 Test #358: RecoveryEvalTest.OverlappingFaultsFormTheirOwnGroup .................................................................................................................................................   Passed    0.02 sec
+        Start 359: MonitorOptionsTest.DefaultsAndEnvironment
+359/477 Test #359: MonitorOptionsTest.DefaultsAndEnvironment ...........................................................................................................................................................   Passed    0.02 sec
+        Start 360: MonitorOptionsTest.ParsesOptions
+360/477 Test #360: MonitorOptionsTest.ParsesOptions ....................................................................................................................................................................   Passed    0.02 sec
+        Start 361: MonitorOptionsTest.RejectsBadInput
+361/477 Test #361: MonitorOptionsTest.RejectsBadInput ..................................................................................................................................................................   Passed    0.02 sec
+        Start 362: MonitorOptionsTest.RequiresNodesAndPasswordFromEnvironment
+362/477 Test #362: MonitorOptionsTest.RequiresNodesAndPasswordFromEnvironment ..........................................................................................................................................   Passed    0.02 sec
+        Start 363: MonitorReportTest.JsonEscape
+363/477 Test #363: MonitorReportTest.JsonEscape ........................................................................................................................................................................   Passed    0.02 sec
+        Start 364: MonitorReportTest.NearestRankPercentile
+364/477 Test #364: MonitorReportTest.NearestRankPercentile .............................................................................................................................................................   Passed    0.02 sec
+        Start 365: MonitorReportTest.SummaryCountsSuccessAndCoverage
+365/477 Test #365: MonitorReportTest.SummaryCountsSuccessAndCoverage ...................................................................................................................................................   Passed    0.02 sec
+        Start 366: DaemonOptions.DefaultsAreLoopbackSyntheticAndMemory
+366/477 Test #366: DaemonOptions.DefaultsAreLoopbackSyntheticAndMemory .................................................................................................................................................   Passed    0.02 sec
+        Start 367: DaemonOptions.HelpIsRecognised
+367/477 Test #367: DaemonOptions.HelpIsRecognised ......................................................................................................................................................................   Passed    0.02 sec
+        Start 368: DaemonOptions.RejectsBadValues
+368/477 Test #368: DaemonOptions.RejectsBadValues ......................................................................................................................................................................   Passed    0.02 sec
+        Start 369: DaemonOptions.NonLoopbackListenNeedsAllowRemote
+369/477 Test #369: DaemonOptions.NonLoopbackListenNeedsAllowRemote .....................................................................................................................................................   Passed    0.02 sec
+        Start 370: DaemonOptions.ApiKeyComesFromTheEnvironmentAndMustBeLongEnough
+370/477 Test #370: DaemonOptions.ApiKeyComesFromTheEnvironmentAndMustBeLongEnough ......................................................................................................................................   Passed    0.02 sec
+        Start 371: DaemonOptions.PostgresSourceAndStoreNeedTheirSecrets
+371/477 Test #371: DaemonOptions.PostgresSourceAndStoreNeedTheirSecrets ................................................................................................................................................   Passed    0.02 sec
+        Start 372: DaemonOptions.UsageNamesEverySecretVariable
+372/477 Test #372: DaemonOptions.UsageNamesEverySecretVariable .........................................................................................................................................................   Passed    0.02 sec
+        Start 373: NodeStatus.DerivedFromOneCyclesObservations
+373/477 Test #373: NodeStatus.DerivedFromOneCyclesObservations .........................................................................................................................................................   Passed    0.02 sec
+        Start 374: Boundaries/PercentageCheckTest.ClassifiesValue/Zero
+374/477 Test #374: Boundaries/PercentageCheckTest.ClassifiesValue/Zero .................................................................................................................................................   Passed    0.02 sec
+        Start 375: Boundaries/PercentageCheckTest.ClassifiesValue/NegativeZero
+375/477 Test #375: Boundaries/PercentageCheckTest.ClassifiesValue/NegativeZero .........................................................................................................................................   Passed    0.02 sec
+        Start 376: Boundaries/PercentageCheckTest.ClassifiesValue/Hundred
+376/477 Test #376: Boundaries/PercentageCheckTest.ClassifiesValue/Hundred ..............................................................................................................................................   Passed    0.02 sec
+        Start 377: Boundaries/PercentageCheckTest.ClassifiesValue/Fifty
+377/477 Test #377: Boundaries/PercentageCheckTest.ClassifiesValue/Fifty ................................................................................................................................................   Passed    0.02 sec
+        Start 378: Boundaries/PercentageCheckTest.ClassifiesValue/JustBelowZero
+378/477 Test #378: Boundaries/PercentageCheckTest.ClassifiesValue/JustBelowZero ........................................................................................................................................   Passed    0.02 sec
+        Start 379: Boundaries/PercentageCheckTest.ClassifiesValue/JustAboveHundred
+379/477 Test #379: Boundaries/PercentageCheckTest.ClassifiesValue/JustAboveHundred .....................................................................................................................................   Passed    0.02 sec
+        Start 380: Boundaries/PercentageCheckTest.ClassifiesValue/MinusFive
+380/477 Test #380: Boundaries/PercentageCheckTest.ClassifiesValue/MinusFive ............................................................................................................................................   Passed    0.02 sec
+        Start 381: Boundaries/PercentageCheckTest.ClassifiesValue/NaN
+381/477 Test #381: Boundaries/PercentageCheckTest.ClassifiesValue/NaN ..................................................................................................................................................   Passed    0.02 sec
+        Start 382: Boundaries/PercentageCheckTest.ClassifiesValue/PlusInfinity
+382/477 Test #382: Boundaries/PercentageCheckTest.ClassifiesValue/PlusInfinity .........................................................................................................................................   Passed    0.02 sec
+        Start 383: Boundaries/PercentageCheckTest.ClassifiesValue/MinusInfinity
+383/477 Test #383: Boundaries/PercentageCheckTest.ClassifiesValue/MinusInfinity ........................................................................................................................................   Passed    0.02 sec
+        Start 384: Policies/PipelinePolicyTest.AppliesDuplicateAndOutOfOrderPolicies/RejectDuplicatesAcceptLate
+384/477 Test #384: Policies/PipelinePolicyTest.AppliesDuplicateAndOutOfOrderPolicies/RejectDuplicatesAcceptLate ........................................................................................................   Passed    0.02 sec
+        Start 385: Policies/PipelinePolicyTest.AppliesDuplicateAndOutOfOrderPolicies/AcceptDuplicatesAcceptLate
+385/477 Test #385: Policies/PipelinePolicyTest.AppliesDuplicateAndOutOfOrderPolicies/AcceptDuplicatesAcceptLate ........................................................................................................   Passed    0.02 sec
+        Start 386: Policies/PipelinePolicyTest.AppliesDuplicateAndOutOfOrderPolicies/RejectDuplicatesRejectLate
+386/477 Test #386: Policies/PipelinePolicyTest.AppliesDuplicateAndOutOfOrderPolicies/RejectDuplicatesRejectLate ........................................................................................................   Passed    0.02 sec
+        Start 387: Memory/IncidentStoreContract.OpenThenGetRoundTripsEveryField/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00>
+387/477 Test #387: Memory/IncidentStoreContract.OpenThenGetRoundTripsEveryField/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00> .......................   Passed    0.02 sec
+        Start 388: Memory/IncidentStoreContract.OneOpenIncidentPerRuleAndNode/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00>
+388/477 Test #388: Memory/IncidentStoreContract.OneOpenIncidentPerRuleAndNode/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00> .........................   Passed    0.02 sec
+        Start 389: Memory/IncidentStoreContract.EscalateRaisesSeverityAndAppendsEvent/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00>
+389/477 Test #389: Memory/IncidentStoreContract.EscalateRaisesSeverityAndAppendsEvent/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00> .................   Passed    0.02 sec
+        Start 390: Memory/IncidentStoreContract.ResolveClosesAndAllowsANewIncident/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00>
+390/477 Test #390: Memory/IncidentStoreContract.ResolveClosesAndAllowsANewIncident/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00> ....................   Passed    0.02 sec
+        Start 391: Memory/IncidentStoreContract.MissingIdsAreNotFound/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00>
+391/477 Test #391: Memory/IncidentStoreContract.MissingIdsAreNotFound/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00> .................................   Passed    0.02 sec
+        Start 392: Memory/IncidentStoreContract.AcknowledgeOnceAndNeverOverwrite/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00>
+392/477 Test #392: Memory/IncidentStoreContract.AcknowledgeOnceAndNeverOverwrite/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00> ......................   Passed    0.02 sec
+        Start 393: Memory/IncidentStoreContract.RejectsInvalidInput/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00>
+393/477 Test #393: Memory/IncidentStoreContract.RejectsInvalidInput/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00> ...................................   Passed    0.03 sec
+        Start 394: Memory/IncidentStoreContract.CloseOrphansResolvesEveryOpenIncident/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00>
+394/477 Test #394: Memory/IncidentStoreContract.CloseOrphansResolvesEveryOpenIncident/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00> .................   Passed    0.02 sec
+        Start 395: Memory/IncidentStoreContract.ListFiltersAndPagesNewestFirst/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00>
+395/477 Test #395: Memory/IncidentStoreContract.ListFiltersAndPagesNewestFirst/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00> ........................   Passed    0.02 sec
+        Start 396: Memory/IncidentStoreContract.StatsCountOpenAndResolved/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00>
+396/477 Test #396: Memory/IncidentStoreContract.StatsCountOpenAndResolved/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00> .............................   Passed    0.02 sec
+        Start 397: Memory/IncidentStoreContract.StoresUntrustedTextVerbatim/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00>
+397/477 Test #397: Memory/IncidentStoreContract.StoresUntrustedTextVerbatim/32-byte object <E8-54 FE-04 01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 C0-80 02-45 09-00 00-00> ...........................   Passed    0.02 sec
+        Start 398: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/env_unset
+398/477 Test #398: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/env_unset ......................................................................................................................................   Passed    0.02 sec
+        Start 399: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/env_production
+399/477 Test #399: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/env_production .................................................................................................................................   Passed    0.02 sec
+        Start 400: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/token_missing
+400/477 Test #400: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/token_missing ..................................................................................................................................   Passed    0.02 sec
+        Start 401: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/token_not_regular
+401/477 Test #401: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/token_not_regular ..............................................................................................................................   Passed    0.02 sec
+        Start 402: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/token_world_readable
+402/477 Test #402: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/token_world_readable ...........................................................................................................................   Passed    0.02 sec
+        Start 403: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/token_other_owner
+403/477 Test #403: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/token_other_owner ..............................................................................................................................   Passed    0.02 sec
+        Start 404: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/token_too_short
+404/477 Test #404: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/token_too_short ................................................................................................................................   Passed    0.02 sec
+        Start 405: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/token_not_presented
+405/477 Test #405: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/token_not_presented ............................................................................................................................   Passed    0.02 sec
+        Start 406: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/token_wrong
+406/477 Test #406: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/token_wrong ....................................................................................................................................   Passed    0.02 sec
+        Start 407: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/unknown_target_meta_db
+407/477 Test #407: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/unknown_target_meta_db .........................................................................................................................   Passed    0.02 sec
+        Start 408: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/path_without_proxy
+408/477 Test #408: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/path_without_proxy .............................................................................................................................   Passed    0.02 sec
+        Start 409: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/replay_stall_on_primary
+409/477 Test #409: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/replay_stall_on_primary ........................................................................................................................   Passed    0.02 sec
+        Start 410: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/runner_side_kind
+410/477 Test #410: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/runner_side_kind ...............................................................................................................................   Passed    0.02 sec
+        Start 411: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/no_lab_label
+411/477 Test #411: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/no_lab_label ...................................................................................................................................   Passed    0.02 sec
+        Start 412: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/observer_label
+412/477 Test #412: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/observer_label .................................................................................................................................   Passed    0.02 sec
+        Start 413: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/container_missing
+413/477 Test #413: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/container_missing ..............................................................................................................................   Passed    0.02 sec
+        Start 414: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/other_compose_project
+414/477 Test #414: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/other_compose_project ..........................................................................................................................   Passed    0.02 sec
+        Start 415: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/second_network
+415/477 Test #415: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/second_network .................................................................................................................................   Passed    0.02 sec
+        Start 416: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/public_address
+416/477 Test #416: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/public_address .................................................................................................................................   Passed    0.02 sec
+        Start 417: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/no_network
+417/477 Test #417: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/no_network .....................................................................................................................................   Passed    0.02 sec
+        Start 418: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/guc_unchecked
+418/477 Test #418: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/guc_unchecked ..................................................................................................................................   Passed    0.02 sec
+        Start 419: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/guc_off
+419/477 Test #419: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/guc_off ........................................................................................................................................   Passed    0.02 sec
+        Start 420: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/guc_absent
+420/477 Test #420: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/guc_absent .....................................................................................................................................   Passed    0.02 sec
+        Start 421: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/proxy_facts_missing
+421/477 Test #421: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/proxy_facts_missing ............................................................................................................................   Passed    0.02 sec
+        Start 422: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/proxy_not_found
+422/477 Test #422: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/proxy_not_found ................................................................................................................................   Passed    0.02 sec
+        Start 423: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/proxy_points_elsewhere
+423/477 Test #423: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/proxy_points_elsewhere .........................................................................................................................   Passed    0.02 sec
+        Start 424: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/proxy_container_unlabelled
+424/477 Test #424: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/proxy_container_unlabelled .....................................................................................................................   Passed    0.02 sec
+        Start 425: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/proxy_container_extra_network
+425/477 Test #425: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/proxy_container_extra_network ..................................................................................................................   Passed    0.02 sec
+        Start 426: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/duration_over_max
+426/477 Test #426: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/duration_over_max ..............................................................................................................................   Passed    0.02 sec
+        Start 427: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/duration_zero
+427/477 Test #427: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/duration_zero ..................................................................................................................................   Passed    0.02 sec
+        Start 428: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/target_busy
+428/477 Test #428: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/target_busy ....................................................................................................................................   Passed    0.02 sec
+        Start 429: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/too_many_active
+429/477 Test #429: Phase6/EachGuardRefuses.BreakingOneFactFailsItsGuard/too_many_active ................................................................................................................................   Passed    0.02 sec
+        Start 430: integration.LibpqSessionTest.RefusedConnectionIsAClassifiedError
+430/477 Test #430: integration.LibpqSessionTest.RefusedConnectionIsAClassifiedError ....................................................................................................................................   Passed    0.09 sec
+        Start 431: integration.LibpqSessionTest.CollectorReportsAnUnreachableNodeAsDown
+431/477 Test #431: integration.LibpqSessionTest.CollectorReportsAnUnreachableNodeAsDown ................................................................................................................................   Passed    0.02 sec
+        Start 432: integration.LabClusterTest.TopologyIsOnePrimaryWithTwoStreamingReplicas
+432/477 Test #432: integration.LabClusterTest.TopologyIsOnePrimaryWithTwoStreamingReplicas .............................................................................................................................***Skipped   0.01 sec
+        Start 433: integration.LabClusterTest.MonitoringRoleIsReadOnlyAndLeastPrivileged
+433/477 Test #433: integration.LabClusterTest.MonitoringRoleIsReadOnlyAndLeastPrivileged ...............................................................................................................................***Skipped   0.01 sec
+        Start 434: integration.LabClusterTest.WorkloadShowsUpInRatesAndReplicasCatchUp
+434/477 Test #434: integration.LabClusterTest.WorkloadShowsUpInRatesAndReplicasCatchUp .................................................................................................................................***Skipped   0.01 sec
+        Start 435: integration.LabClusterTest.StoppedReplicaIsDetectedAsDownAndRecovers
+435/477 Test #435: integration.LabClusterTest.StoppedReplicaIsDetectedAsDownAndRecovers ................................................................................................................................***Skipped   0.01 sec
+        Start 436: integration.LabClusterTest.PausedReplicaTimesOutInsteadOfHanging
+436/477 Test #436: integration.LabClusterTest.PausedReplicaTimesOutInsteadOfHanging ....................................................................................................................................***Skipped   0.01 sec
+        Start 437: integration.LabDetectionTest.StoppedReplicaRaisesStaleTelemetryAndResolves
+437/477 Test #437: integration.LabDetectionTest.StoppedReplicaRaisesStaleTelemetryAndResolves ..........................................................................................................................***Skipped   0.01 sec
+        Start 438: integration.MetaDb.MigrateIsIdempotent
+438/477 Test #438: integration.MetaDb.MigrateIsIdempotent ..............................................................................................................................................................***Skipped   0.01 sec
+        Start 439: integration.MetaDb.RefusesASchemaNewerThanThisBuild
+439/477 Test #439: integration.MetaDb.RefusesASchemaNewerThanThisBuild .................................................................................................................................................***Skipped   0.01 sec
+        Start 440: integration.MetaDb.OneOpenIncidentPerRuleAndNodeIsEnforcedByTheDatabase
+440/477 Test #440: integration.MetaDb.OneOpenIncidentPerRuleAndNodeIsEnforcedByTheDatabase .............................................................................................................................***Skipped   0.01 sec
+        Start 441: integration.MetaDb.AppRoleHasNoPrivilegesOutsideItsDatabase
+441/477 Test #441: integration.MetaDb.AppRoleHasNoPrivilegesOutsideItsDatabase .........................................................................................................................................***Skipped   0.01 sec
+        Start 442: integration.MetaDb.ConcurrentWritersSerialiseOnOneStore
+442/477 Test #442: integration.MetaDb.ConcurrentWritersSerialiseOnOneStore .............................................................................................................................................***Skipped   0.01 sec
+        Start 443: integration.Postgres/IncidentStoreContract.OpenThenGetRoundTripsEveryField/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00>
+443/477 Test #443: integration.Postgres/IncidentStoreContract.OpenThenGetRoundTripsEveryField/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> .........***Skipped   0.01 sec
+        Start 444: integration.Postgres/IncidentStoreContract.OneOpenIncidentPerRuleAndNode/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00>
+444/477 Test #444: integration.Postgres/IncidentStoreContract.OneOpenIncidentPerRuleAndNode/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> ...........***Skipped   0.01 sec
+        Start 445: integration.Postgres/IncidentStoreContract.EscalateRaisesSeverityAndAppendsEvent/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00>
+445/477 Test #445: integration.Postgres/IncidentStoreContract.EscalateRaisesSeverityAndAppendsEvent/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> ...***Skipped   0.01 sec
+        Start 446: integration.Postgres/IncidentStoreContract.ResolveClosesAndAllowsANewIncident/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00>
+446/477 Test #446: integration.Postgres/IncidentStoreContract.ResolveClosesAndAllowsANewIncident/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> ......***Skipped   0.01 sec
+        Start 447: integration.Postgres/IncidentStoreContract.MissingIdsAreNotFound/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00>
+447/477 Test #447: integration.Postgres/IncidentStoreContract.MissingIdsAreNotFound/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> ...................***Skipped   0.01 sec
+        Start 448: integration.Postgres/IncidentStoreContract.AcknowledgeOnceAndNeverOverwrite/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00>
+448/477 Test #448: integration.Postgres/IncidentStoreContract.AcknowledgeOnceAndNeverOverwrite/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> ........***Skipped   0.01 sec
+        Start 449: integration.Postgres/IncidentStoreContract.RejectsInvalidInput/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00>
+449/477 Test #449: integration.Postgres/IncidentStoreContract.RejectsInvalidInput/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> .....................***Skipped   0.01 sec
+        Start 450: integration.Postgres/IncidentStoreContract.CloseOrphansResolvesEveryOpenIncident/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00>
+450/477 Test #450: integration.Postgres/IncidentStoreContract.CloseOrphansResolvesEveryOpenIncident/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> ...***Skipped   0.01 sec
+        Start 451: integration.Postgres/IncidentStoreContract.ListFiltersAndPagesNewestFirst/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00>
+451/477 Test #451: integration.Postgres/IncidentStoreContract.ListFiltersAndPagesNewestFirst/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> ..........***Skipped   0.01 sec
+        Start 452: integration.Postgres/IncidentStoreContract.StatsCountOpenAndResolved/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00>
+452/477 Test #452: integration.Postgres/IncidentStoreContract.StatsCountOpenAndResolved/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> ...............***Skipped   0.01 sec
+        Start 453: integration.Postgres/IncidentStoreContract.StoresUntrustedTextVerbatim/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00>
+453/477 Test #453: integration.Postgres/IncidentStoreContract.StoresUntrustedTextVerbatim/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> .............***Skipped   0.01 sec
+        Start 454: cli.help
+454/477 Test #454: cli.help ............................................................................................................................................................................................   Passed    0.00 sec
+        Start 455: cli.rejects_unknown_option
+455/477 Test #455: cli.rejects_unknown_option ..........................................................................................................................................................................   Passed    0.00 sec
+        Start 456: cli.rejects_out_of_range_fraction
+456/477 Test #456: cli.rejects_out_of_range_fraction ...................................................................................................................................................................   Passed    0.00 sec
+        Start 457: cli.ground_truth_matches
+457/477 Test #457: cli.ground_truth_matches ............................................................................................................................................................................   Passed    0.00 sec
+        Start 458: cli.deterministic_output
+458/477 Test #458: cli.deterministic_output ............................................................................................................................................................................   Passed    0.03 sec
+        Start 459: cli.detect_help
+459/477 Test #459: cli.detect_help .....................................................................................................................................................................................   Passed    0.01 sec
+        Start 460: cli.detect_rejects_overlapping_splits
+460/477 Test #460: cli.detect_rejects_overlapping_splits ...............................................................................................................................................................   Passed    0.00 sec
+        Start 461: cli.detect_scenario
+461/477 Test #461: cli.detect_scenario .................................................................................................................................................................................   Passed    0.13 sec
+        Start 462: cli.detect_deterministic
+462/477 Test #462: cli.detect_deterministic ............................................................................................................................................................................   Passed    6.15 sec
+        Start 463: cli.recovery_evaluation_reproduces
+463/477 Test #463: cli.recovery_evaluation_reproduces ..................................................................................................................................................................   Passed    0.09 sec
+        Start 464: cli.recovery_usage
+464/477 Test #464: cli.recovery_usage ..................................................................................................................................................................................   Passed    0.00 sec
+        Start 465: cli.faulttwind_help
+465/477 Test #465: cli.faulttwind_help .................................................................................................................................................................................   Passed    0.45 sec
+        Start 466: cli.faulttwind_refuses_remote_listen
+466/477 Test #466: cli.faulttwind_refuses_remote_listen ................................................................................................................................................................   Passed    0.02 sec
+        Start 467: cli.faulttwind_rejects_short_api_key
+467/477 Test #467: cli.faulttwind_rejects_short_api_key ................................................................................................................................................................   Passed    0.02 sec
+        Start 468: cli.faulttwind_rejects_unknown_option
+468/477 Test #468: cli.faulttwind_rejects_unknown_option ...............................................................................................................................................................   Passed    0.02 sec
+        Start 469: e2e.faulttwind_synthetic
+469/477 Test #469: e2e.faulttwind_synthetic ............................................................................................................................................................................   Passed    5.45 sec
+        Start 470: integration.faulttwind_metadb
+470/477 Test #470: integration.faulttwind_metadb .......................................................................................................................................................................***Skipped   0.00 sec
+        Start 471: cli.chaos_validate_scenarios
+471/477 Test #471: cli.chaos_validate_scenarios ........................................................................................................................................................................   Passed    0.02 sec
+        Start 472: cli.chaos_run_needs_lab_settings
+472/477 Test #472: cli.chaos_run_needs_lab_settings ....................................................................................................................................................................   Passed    0.01 sec
+        Start 473: cli.faultctl_refuses_without_lab_env
+473/477 Test #473: cli.faultctl_refuses_without_lab_env ................................................................................................................................................................   Passed    0.38 sec
+        Start 474: cli.faultctl_refuses_remote_listen
+474/477 Test #474: cli.faultctl_refuses_remote_listen ..................................................................................................................................................................   Passed    0.02 sec
+        Start 475: integration.chaos_e2e
+475/477 Test #475: integration.chaos_e2e ...............................................................................................................................................................................***Skipped   0.00 sec
+        Start 476: cli.monitor_help
+476/477 Test #476: cli.monitor_help ....................................................................................................................................................................................   Passed    0.01 sec
+        Start 477: cli.monitor_requires_password
+477/477 Test #477: cli.monitor_requires_password .......................................................................................................................................................................   Passed    0.01 sec
+
+100% tests passed out of 477
+
+Label Time Summary:
+e2e            =   5.45 sec*proc (1 test)
+integration    =   0.39 sec*proc (26 tests)
+
+Total Test time (real) =  65.68 sec
+
+The following tests did not run:
+	432 - integration.LabClusterTest.TopologyIsOnePrimaryWithTwoStreamingReplicas (Skipped)
+	433 - integration.LabClusterTest.MonitoringRoleIsReadOnlyAndLeastPrivileged (Skipped)
+	434 - integration.LabClusterTest.WorkloadShowsUpInRatesAndReplicasCatchUp (Skipped)
+	435 - integration.LabClusterTest.StoppedReplicaIsDetectedAsDownAndRecovers (Skipped)
+	436 - integration.LabClusterTest.PausedReplicaTimesOutInsteadOfHanging (Skipped)
+	437 - integration.LabDetectionTest.StoppedReplicaRaisesStaleTelemetryAndResolves (Skipped)
+	438 - integration.MetaDb.MigrateIsIdempotent (Skipped)
+	439 - integration.MetaDb.RefusesASchemaNewerThanThisBuild (Skipped)
+	440 - integration.MetaDb.OneOpenIncidentPerRuleAndNodeIsEnforcedByTheDatabase (Skipped)
+	441 - integration.MetaDb.AppRoleHasNoPrivilegesOutsideItsDatabase (Skipped)
+	442 - integration.MetaDb.ConcurrentWritersSerialiseOnOneStore (Skipped)
+	443 - integration.Postgres/IncidentStoreContract.OpenThenGetRoundTripsEveryField/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> (Skipped)
+	444 - integration.Postgres/IncidentStoreContract.OneOpenIncidentPerRuleAndNode/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> (Skipped)
+	445 - integration.Postgres/IncidentStoreContract.EscalateRaisesSeverityAndAppendsEvent/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> (Skipped)
+	446 - integration.Postgres/IncidentStoreContract.ResolveClosesAndAllowsANewIncident/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> (Skipped)
+	447 - integration.Postgres/IncidentStoreContract.MissingIdsAreNotFound/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> (Skipped)
+	448 - integration.Postgres/IncidentStoreContract.AcknowledgeOnceAndNeverOverwrite/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> (Skipped)
+	449 - integration.Postgres/IncidentStoreContract.RejectsInvalidInput/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> (Skipped)
+	450 - integration.Postgres/IncidentStoreContract.CloseOrphansResolvesEveryOpenIncident/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> (Skipped)
+	451 - integration.Postgres/IncidentStoreContract.ListFiltersAndPagesNewestFirst/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> (Skipped)
+	452 - integration.Postgres/IncidentStoreContract.StatsCountOpenAndResolved/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> (Skipped)
+	453 - integration.Postgres/IncidentStoreContract.StoresUntrustedTextVerbatim/32-byte object <A0-11 F3-04 01-00 00-00 9C-3A E0-04 01-00 00-00 00-00 00-00 00-00 00-00 E0-2D 00-19 07-00 00-00> (Skipped)
+	470 - integration.faulttwind_metadb (Skipped)
+	475 - integration.chaos_e2e (Skipped)

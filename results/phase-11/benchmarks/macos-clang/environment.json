@@ -1,0 +1,22 @@
+{
+  "date_utc": "2026-11-29T21:09:53Z",
+  "git_commit": "5b554987b0e5a1e67e82824884ed0c186585312a",
+  "git_uncommitted_files": "7",
+  "os": "macos",
+  "uname": "Darwin 25.6.0 arm64",
+  "cpu_model": "Apple M5 Pro",
+  "logical_cpus": "15",
+  "mem_total_kib": "25165824",
+  "cgroup_cpu_max": "n/a",
+  "load_average_before": "10.45 3.91 2.66",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+  "cmake": "cmake version 4.5.1",
+  "build_type": "Release",
+  "cxx_flags_release": "-O3 -DNDEBUG",
+  "google_benchmark": "v1.9.4 (eddb0241389718a23a42db6af5f0164b6e0139af)",
+  "repetitions": 5,
+  "http_repetitions": 3,
+  "http_duration_ms": 5000,
+  "http_warmup_ms": 1000,
+  "quick_mode": false
+}

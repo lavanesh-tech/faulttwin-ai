@@ -2,6 +2,7 @@
 
 #include <gtest/gtest.h>
 
+#include <cstdint>
 #include <limits>
 #include <stdexcept>
 #include <string>
@@ -108,6 +109,55 @@ TEST(Metrics, ConcurrentUpdatesAreNotLost) {
     EXPECT_DOUBLE_EQ(g.value(), 40000.0);
     EXPECT_EQ(h.snapshot().count, 40000U);
     EXPECT_DOUBLE_EQ(h.snapshot().sum, 20000.0);
+}
+
+// Phase 11: many threads look up (and so race to create) the same and different series on every
+// request, like the API does. Every thread must get the same object for the same labels and no
+// count may be lost (exercised under TSan).
+TEST(Metrics, ConcurrentLookupsCreateEachSeriesOnce) {
+    Registry r;
+    constexpr int kThreads = 8;
+    constexpr int kRounds = 2000;
+    std::vector<Counter*> first(kThreads, nullptr);
+    {
+        std::vector<std::jthread> threads;
+        threads.reserve(kThreads);
+        for (int t = 0; t < kThreads; ++t) {
+            threads.emplace_back([&r, &first, t] {
+                for (int i = 0; i < kRounds; ++i) {
+                    auto& shared = r.counter("ft_lookup_total", "x", {"route"}, {"/same"});
+                    shared.inc();
+                    if (first[static_cast<std::size_t>(t)] == nullptr) {
+                        first[static_cast<std::size_t>(t)] = &shared;
+                    }
+                    r.counter("ft_lookup_total", "x", {"route"}, {"/r" + std::to_string(i % 16)})
+                        .inc();
+                    r.histogram("ft_lookup_seconds", "x", {0.1, 1.0}, {"route"}, {"/same"})
+                        .observe(0.5);
+                }
+            });
+        }
+        for (int i = 0; i < 20; ++i) {
+            (void)r.render();
+        }
+    }
+    for (const auto* c : first) {
+        EXPECT_EQ(c, first[0]);
+    }
+    EXPECT_EQ(r.counter("ft_lookup_total", "x", {"route"}, {"/same"}).value(),
+              static_cast<std::uint64_t>(kThreads * kRounds));
+    std::uint64_t spread = 0;
+    for (int k = 0; k < 16; ++k) {
+        spread += r.counter("ft_lookup_total", "x", {"route"}, {"/r" + std::to_string(k)}).value();
+    }
+    EXPECT_EQ(spread, static_cast<std::uint64_t>(kThreads * kRounds));
+    EXPECT_EQ(
+        r.histogram("ft_lookup_seconds", "x", {0.1, 1.0}, {"route"}, {"/same"}).snapshot().count,
+        static_cast<std::uint64_t>(kThreads * kRounds));
+    EXPECT_EQ(r.overflow_count(), 0U);
+    // A shape mismatch is still reported once the family exists (slow path).
+    EXPECT_THROW((void)r.gauge("ft_lookup_total", "x", {"route"}, {"/same"}),
+                 std::invalid_argument);
 }
 
 }  // namespace

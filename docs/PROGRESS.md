@@ -15,13 +15,32 @@ approves it after technical review.
 | 5 | Persistence, APIs and observability | Complete | Commits `3548ec2`, `c96a6c4`, `b4536a4`. Approved by the owner. Linux container: 4 presets × GCC/Clang pass (342/344 tests), sanitizers clean, integration 25/25. macOS (owner): debug 342/342, integration 25/25. CI green (runs #10, #11). gRPC deferred (ADR-0022) |
 | 6 | Chaos engineering and dataset generation | Complete | Commit `da972e4`. Linux container: 4 presets × GCC/Clang pass (466/468 tests), sanitizers clean, integration 26/26; campaign 37 scenarios × 2 runs, 72/74 matched predictions, all invariants held. macOS (owner): debug 466/466, integration 26/26. CI green (run #13) |
 | 7 | ML training and native C++ inference | Dropped | Dropped by the owner on 2026-11-29 (software engineering focus, trimmed plan; ADR-0025) |
-| 8 | Custom digital twin | Not started | |
-| 9 | Recovery evaluation and ranking | In review | Trimmed plan: detection and recovery per fault type from the Phase 6 runs (`faulttwin-recovery`). Commit `7bfbe3a`. Linux container: 4 presets × GCC/Clang pass (476/478). macOS (owner): debug 476/476. CI pending |
-| 10 | AI explanations and dashboard | Not started | |
-| 11 | Performance optimization and hardening | Not started | |
+| 8 | Custom digital twin | Dropped | Dropped by the owner on 2026-11-29 (trimmed plan, SWE focus; ADR-0026) |
+| 9 | Recovery evaluation and ranking | Complete | Trimmed plan: detection and recovery per fault type from the Phase 6 runs (`faulttwin-recovery`). Commits `7bfbe3a`, `5b55498`. Approved by the owner. Linux container: 4 presets × GCC/Clang pass (476/478). macOS (owner): debug 476/476. CI result not yet recorded |
+| 10 | AI explanations and dashboard | Dropped | Dropped by the owner on 2026-11-29, including the one-page incident summary (ADR-0026) |
+| 11 | Performance optimization and hardening | In review | Trimmed plan: one benchmark pass over ingest, detection, the API and faulttwind over HTTP (`scripts/run-final-benchmarks.sh`). Linux container and the owner's Mac (debug 477/477) measured. CI pending |
 | 12 | Portfolio, documentation and interview preparation | Not started | |
 
 ## Phase log
+
+### 2026-11-29 — Phase 9 approved; simulator and AI summary dropped; Phase 11 submitted for review
+- The owner approved Phase 9 ("next") and confirmed dropping Phase 8 (replay simulator) and the
+  one-page AI incident summary (Phase 10), so only this benchmark pass and Phase 12 remain
+  (ADR-0026).
+- Implemented: `faulttwin_api_bench` (API in process, 10,000 incidents, 1-8 threads),
+  `faulttwin_http_load` (loopback keep-alive load generator), `scripts/run-final-benchmarks.sh`
+  and its summarizer, one metrics concurrency test.
+- Measured (assistant, Linux container, Clang 18 Release): faulttwind 94.8k requests/s on
+  `/healthz` and 68.7k on `/api/v1/nodes` at 16 connections (p99 0.51 / 0.62 ms), 0 failed of
+  about 11.7M; incident read 4.2 µs in process; detection 3.3 µs per feature vector; pipeline
+  3.3× baseline at heavy work, slower at light work; access log costs about 15% of HTTP throughput.
+- Hardening: a shared lock in the metrics registry was tried, showed no gain with 5 repetitions,
+  and was reverted (report §16.5). No production code changed.
+- Mac (owner, 2026-11-29, Apple M5 Pro, AppleClang 21): debug 477/477; same benchmark pass,
+  for example 109.0k requests/s on `/api/v1/nodes` at 16 connections (p99 0.27 ms), 0 failed of
+  16.05M, and a 5.0× ingest speed-up at 4 × 8 for heavy work.
+- Not run yet: CI.
+- Report: `docs/phase-reports/phase-11.md`.
 
 ### 2026-11-29 — Plan trimmed; Phase 7 dropped; Phase 9 (recovery evaluation) submitted for review
 - The owner approved Phase 6 ("next") and trimmed the rest of the plan: Phase 7 (ML) is dropped

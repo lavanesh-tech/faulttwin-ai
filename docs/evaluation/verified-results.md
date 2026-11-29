@@ -105,3 +105,36 @@ recomputed and compared byte for byte by `cli.recovery_evaluation_reproduces`.
 | REC-RTO / REC-RPO | 74/74 within 60 s; 74/74 with no acknowledged write lost | 74 | as above | MEASURED (container lab) |
 | REC-UNSERVED | 5,579 of 57,860 writes (9.6%) | 74 | as above | MEASURED (container lab) |
 
+
+## Phase 11 (final benchmark pass)
+
+Measured by the AI assistant in one 4-vCPU Linux cloud container (Intel Xeon @ 2.10 GHz, shared
+host), Clang 18.1 Release, on `5b55498` plus the uncommitted Phase 11 files. Medians of 5
+repetitions (Google Benchmark) or 3 runs of 5 s (HTTP). Load generator and server on the same
+host. **Not independently verified.** The owner's macOS numbers are in the Phase 11 report §16.6.
+
+| Metric ID | Configuration | Value | Runs | Artifact | Status |
+|---|---|---|---|---|---|
+| API-HTTP-TPUT | faulttwind, 2 HTTP threads, 16 connections, `/healthz` / `/api/v1/nodes` | 94.8k / 68.7k requests/s | 3 each | `results/phase-11/benchmarks/linux-clang/http.jsonl` | MEASURED (container) |
+| API-HTTP-LAT | as above, p50 / p99 / p99.9 | `/healthz` 148 µs / 511 µs / 1.72 ms; `/api/v1/nodes` 220 µs / 616 µs / 1.28 ms | 3 each | as above | MEASURED (container) |
+| API-HTTP-LAT (1 connection) | `/healthz` / `/api/v1/nodes`, p50 | 41 µs / 51 µs | 3 each | as above | MEASURED (container) |
+| API-HTTP-ERR | all 33 HTTP runs | 0 failed of 11,695,287 requests | 33 | as above | MEASURED (container) |
+| API-INPROC | `ApiService::handle`, 10,000 incidents: get one / newest 50 | 4.2 µs / 143 µs | 5 | `api.json` | MEASURED (container) |
+| API-INPROC (threads) | get one incident, 1 / 4 threads | 203k / 433k requests/s | 5 | `api.json` | MEASURED (container) |
+| DET-COST | feature extraction + 5 rules, end to end | 3.3 µs per feature vector | 5 | `detection.json` | MEASURED (container) |
+| ING-TPUT (final) | pipeline 2×4, capacity 1024, work=4096 vs baseline | 547k vs 167k events/s (3.27×) | 5 | `ingest.json` | MEASURED (container) |
+| ING-TPUT (final, light) | as above, work=0 | 839k vs 4.94M events/s (0.17×) | 5 | `ingest.json` | MEASURED (container) |
+
+macOS, run by the owner (Apple M5 Pro, 15 logical CPUs, AppleClang 21.0 Release, `5b55498` plus the
+uncommitted Phase 11 files, same script and repetitions). Owner-run, **not independently
+verified**. Artifact: `results/phase-11/benchmarks/macos-clang/`.
+
+| Metric ID | Configuration | Value | Runs | Status |
+|---|---|---|---|---|
+| API-HTTP-TPUT | 2 HTTP threads, 16 connections, `/healthz` / `/api/v1/nodes` | 160.8k / 109.0k requests/s | 3 each | MEASURED (owner's Mac) |
+| API-HTTP-LAT | as above, p50 / p99 / p99.9 | `/healthz` 99 µs / 158 µs / 247 µs; `/api/v1/nodes` 125 µs / 273 µs / 406 µs | 3 each | MEASURED (owner's Mac) |
+| API-HTTP-ERR | all 33 HTTP runs | 0 failed of 16,050,143 requests | 33 | MEASURED (owner's Mac) |
+| API-INPROC | get one / newest 50; get one on 4 threads | 5.0 µs / 129 µs; 480k requests/s | 5 | MEASURED (owner's Mac) |
+| DET-COST | feature extraction + 5 rules | 1.5 µs per feature vector | 5 | MEASURED (owner's Mac) |
+| ING-TPUT (final) | pipeline 2×4 / 4×8 vs baseline, work=4096 | 1.55M / 2.19M vs 435k events/s (3.57× / 5.04×) | 5 | MEASURED (owner's Mac) |
+| ING-TPUT (final, light) | pipeline 2×4 vs baseline, work=0 | 3.24M vs 10.59M events/s (0.31×) | 5 | MEASURED (owner's Mac) |

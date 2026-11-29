@@ -51,7 +51,7 @@ Status legend: ✅ met (evidence linked) · ⏳ not yet verified · ❌ not met 
 | 2.8 | All presets pass with GCC and Clang on Linux | ✅ tested | `results/phase-02/{gcc,clang}/*.log` |
 | 2.9 | Single-threaded baseline implemented with identical work | ✅ tested | `baseline.hpp`, `BaselineTest.MatchesThePipelineOnTheSameInput` |
 | 2.10 | Release benchmarks recorded per Experiment 1 with machine-readable output and environment metadata *(T)* | ✅ measured (cloud container only; deviations recorded in `experiment-protocols.md`) | `results/phase-02/benchmarks/` |
-| 2.11 | Experiment 2 (overload) recorded *(T)* | ⏳ reduced version only | `overload-*.json`; full protocol NOT RUN |
+| 2.11 | Experiment 2 (overload) recorded *(T)* | ⏳ reduced version only; full protocol out of scope of the trimmed plan (ADR-0026) | `overload-*.json`; full protocol NOT RUN |
 | 2.12 | Builds and tests on the owner's macOS machine | ✅ debug 114/114, release 115/115, AppleClang 21 | `results/phase-02/macos/appleclang-{debug,release}.ctest.log` |
 | 2.13 | CI green on GitHub with the Phase 2 code | ✅ CI run #3 on `3539c5c` green (4m 59s, seen in the owner's GitHub Actions screenshot) | GitHub Actions run #3 |
 | 2.14 | No AI authorship; no assistant commits | ✅ | phase report §20 |
@@ -140,6 +140,8 @@ original criteria are kept below for the record.
 - Experiment 3 and 6 results recorded, including negative results *(T)*.
 
 ## Phase 8 — Custom digital twin
+**Dropped by the owner on 2026-11-29** (trimmed plan, ADR-0026). The original criteria are kept
+below for the record.
 - Priority-queue scheduler with total `(time, sequence)` ordering; logical clock; seeded RNG.
 - Determinism test: identical trace hash across repeated runs.
 - Calibration scenarios separate from evaluation scenarios; Experiment 5 recorded *(T)*.
@@ -159,16 +161,31 @@ the recorded Phase 6 runs.
 | 9.4 | Business-impact summary: user-impact seconds, the part with no alert, unserved writes, RTO / RPO compliance | ✅ measured | `results/phase-09/recovery/summary.md`, report §12 |
 | 9.5 | Byte-identical results on every build (recomputed from the committed datasets) | ✅ tested (Linux) | `cli.recovery_evaluation_reproduces` |
 | 9.6 | All presets pass with GCC and Clang on Linux; clang-tidy and clang-format clean | ✅ tested (Linux container): GCC and Clang, 4 presets each, 476/478 tests | `results/phase-09/{gcc,clang}/` |
-| 9.7 | Builds and tests on the owner's Mac; CI green | ✅ Mac (owner, AppleClang): debug 476/476 incl. `cli.recovery_evaluation_reproduces` (results byte-identical on macOS); lab integration tests skipped (no lab code changed). Pushed as `7bfbe3a`. ⏳ CI pending | `results/phase-09/macos/appleclang-debug.ctest.log` |
-| 9.8 | No AI authorship; no assistant commits; owner approval after independent review | ⏳ pending (owner) | `docs/PROGRESS.md` |
+| 9.7 | Builds and tests on the owner's Mac; CI green | ✅ Mac (owner, AppleClang): debug 476/476 incl. `cli.recovery_evaluation_reproduces` (results byte-identical on macOS); lab integration tests skipped (no lab code changed). Pushed as `7bfbe3a` and `5b55498`. ⏳ CI result not yet recorded | `results/phase-09/macos/appleclang-debug.ctest.log` |
+| 9.8 | No AI authorship; no assistant commits; owner approval after independent review | ✅ approved by the owner on 2026-11-29 ("next") | `docs/PROGRESS.md` |
 
 ## Phase 10 — AI explanations and dashboard
+**Dropped by the owner on 2026-11-29**, including the one-page incident summary that replaced the
+dashboard in the trimmed plan (ADR-0026). The original criteria are kept below for the record.
 - Structured evidence, citation validation, prompt-injection tests, cost limits, no-key fallback.
 - Dashboard distinguishes measured, predicted and illustrative values.
 
 ## Phase 11 — Performance optimization and hardening
-- Profiling-driven optimizations with before/after Release benchmarks; threat model; security and
-  sanitizer campaigns; final experiment reports.
+Original criteria (not in the trimmed plan): profiling-driven optimization rounds, threat model,
+security and sanitizer campaigns, final experiment reports.
+
+Trimmed plan (owner, 2026-11-29; ADR-0026): one benchmark pass over the final system, hardening
+only where a benchmark exposes something.
+
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 11.1 | One script measures ingest, detection, the API in process and faulttwind over HTTP, with an environment record, raw JSON and a summary | ✅ implemented and run | `scripts/run-final-benchmarks.sh`, `results/phase-11/benchmarks/` |
+| 11.2 | Throughput and latency (p50 / p99 / p99.9) for the HTTP API over loopback, with failed requests counted | ✅ measured (Linux container): 0 failed of about 11.7M | `http.jsonl`, report §16.1 |
+| 11.3 | Throughput and latency for ingest and detection on the final code | ✅ measured (Linux container) | `ingest.json`, `detection.json` |
+| 11.4 | Any hardening change justified by a benchmark and kept only with a before/after gain | ✅ one experiment (metrics registry lock), no gain, reverted and reported | `results/phase-11/hardening/`, report §16.5 |
+| 11.5 | All presets pass with GCC and Clang on Linux; clang-format and clang-tidy clean on new code | ✅ tested (Linux container): GCC and Clang, 4 presets each (debug 477, release 481); clang-format clean; clang-tidy clean except `BENCHMARK_MAIN()` internals | `results/phase-11/{gcc,clang}/` |
+| 11.6 | Same benchmark pass on the owner's Mac; tests pass there; CI green | ✅ Mac (owner, Apple M5 Pro, AppleClang 21): debug 477/477, benchmark pass complete, 0 failed of 16.05M HTTP requests. ⏳ CI pending | `results/phase-11/macos/appleclang-debug.ctest.log`, `results/phase-11/benchmarks/macos-clang/` |
+| 11.7 | No AI authorship; no assistant commits; owner approval after independent review | ⏳ pending (owner) | `docs/PROGRESS.md` |
 
 ## Phase 12 — Portfolio, documentation and interview preparation
 - Every README and resume claim traces to a `MEASURED` (or independently verified) ledger entry.

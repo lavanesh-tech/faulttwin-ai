@@ -6,7 +6,7 @@ telemetry, detect anomalies, predict developing failures, simulate recovery stra
 discrete-event digital twin and recommend evidence-based actions. It is advisory: it does not
 execute destructive or production recovery actions.
 
-> **Status: Phase 9 (recovery evaluation, trimmed plan) submitted for review. Phase 7 (ML) was dropped by the owner.**
+> **Status: Phase 11 (final benchmark pass, trimmed plan) submitted for review. Phases 7 (ML), 8 (simulator) and 10 (AI summary and dashboard) were dropped by the owner.**
 > What exists today is the build system, the telemetry value model with validation, a
 > synthetic-data CLI, a bounded concurrent ingest pipeline, a Docker Compose PostgreSQL lab
 > (primary + 2 streaming replicas), a read-only PostgreSQL and host collector
@@ -171,6 +171,25 @@ unalerted. PostgreSQL recovered within 1 s (median) of each fault being removed,
 60 s RTO, and no acknowledged write was lost. Details in the
 [Phase 9 report](docs/phase-reports/phase-09.md).
 
+## Performance
+
+One script measures the final system: ingest, detection, the HTTP API in process and
+`faulttwind` over loopback HTTP (ADR-0026).
+
+```bash
+scripts/run-final-benchmarks.sh clang
+```
+
+In one 4-vCPU Linux cloud container (Clang 18, Release, medians, not independently reproduced):
+faulttwind served 94.8k requests/s on `/healthz` and 68.7k requests/s on `/api/v1/nodes` with 16
+connections and 2 HTTP threads, p99 under 0.65 ms, with no failed request in about 11.7 million;
+an incident read takes 4.2 µs inside the API and feature extraction plus rules 3.3 µs per feature
+vector. The access log costs about 15% of HTTP throughput. On the owner's Mac (Apple M5 Pro,
+AppleClang 21) the same script measured 160.8k and 109.0k requests/s (p99 0.16 / 0.27 ms) with
+0 failed of about 16 million, 1.5 µs per feature vector, and a 5.0× ingest speed-up over one
+thread at 4 producers × 8 consumers for CPU-heavy events. Details in the
+[Phase 11 report](docs/phase-reports/phase-11.md).
+
 ## Try the synthetic CLI
 
 ```bash
@@ -224,9 +243,10 @@ scripts/lab-init-env.sh        Create .env with random passwords
 scripts/run-integration-tests.sh, measure-collection.sh  Lab tests and collection measurements
 scripts/features-reference.py  Exact-arithmetic reference for the feature golden fixture
 scripts/run-detection-benchmarks.sh  Release build + Phase 4 benchmarks
+scripts/run-final-benchmarks.sh  Phase 11: ingest, detection, API and HTTP benchmarks + summary
 scripts/e2e-faulttwind.sh      Start faulttwind and check it over real HTTP
 scripts/e2e-chaos.sh, run-chaos-campaign.sh  Chaos end-to-end test and campaign
-results/phase-01/ … phase-06/  Raw logs and measurement output per phase
+results/phase-01/ … phase-11/  Raw logs and measurement output per phase
 docs/                          Architecture, ADRs, evaluation plan, evidence ledger, phase reports
 .github/workflows/ci.yml       Linux CI: gcc/clang × 4 presets, clang-format, clang-tidy, lab integration
 ```
@@ -247,7 +267,8 @@ Directories for later modules are created only when those modules are implemente
 - [Phase 1 report](docs/phase-reports/phase-01.md), [Phase 2 report](docs/phase-reports/phase-02.md),
   [Phase 3 report](docs/phase-reports/phase-03.md), [Phase 4 report](docs/phase-reports/phase-04.md),
   [Phase 5 report](docs/phase-reports/phase-05.md),
-  [Phase 6 report](docs/phase-reports/phase-06.md), [Phase 9 report](docs/phase-reports/phase-09.md)
+  [Phase 6 report](docs/phase-reports/phase-06.md), [Phase 9 report](docs/phase-reports/phase-09.md),
+  [Phase 11 report](docs/phase-reports/phase-11.md)
 - [HTTP API (OpenAPI)](docs/api/openapi.yaml)
 
 ## Development process and AI assistance

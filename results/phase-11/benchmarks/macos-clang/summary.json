@@ -1,0 +1,859 @@
+{
+  "api": [
+    {
+      "name": "BM_ApiHealthz",
+      "real_ns": {
+        "max": 479.48382121839427,
+        "median": 476.36828938594795,
+        "min": 468.3573708994457,
+        "n": 5
+      },
+      "requests_per_s": {
+        "max": 2135098.9226287566,
+        "median": 2099170.266255966,
+        "min": 2085558.220512986,
+        "n": 5
+      },
+      "threads": 1
+    },
+    {
+      "name": "BM_ApiVersion",
+      "real_ns": {
+        "max": 2298.1387406481613,
+        "median": 2270.1958735605017,
+        "min": 2237.462085730477,
+        "n": 5
+      },
+      "requests_per_s": {
+        "max": 446930.65422193456,
+        "median": 440482.8035886064,
+        "min": 435128.7723875521,
+        "n": 5
+      },
+      "threads": 1
+    },
+    {
+      "name": "BM_ApiNodes",
+      "real_ns": {
+        "max": 4268.820706450477,
+        "median": 4264.455077960696,
+        "min": 4243.535776418169,
+        "n": 5
+      },
+      "requests_per_s": {
+        "max": 235648.4238576031,
+        "median": 234494.05454770225,
+        "min": 234252.52604928194,
+        "n": 5
+      },
+      "threads": 1
+    },
+    {
+      "name": "BM_ApiGetIncident",
+      "real_ns": {
+        "max": 5066.539983064829,
+        "median": 4946.5702114502,
+        "min": 4878.942047592721,
+        "n": 5
+      },
+      "requests_per_s": {
+        "max": 204957.94194842363,
+        "median": 202158.0499517368,
+        "min": 197372.12839842614,
+        "n": 5
+      },
+      "threads": 1
+    },
+    {
+      "name": "BM_ApiListIncidents/limit:10",
+      "real_ns": {
+        "max": 24610.03058245694,
+        "median": 24447.719405436463,
+        "min": 24297.704942496428,
+        "n": 5
+      },
+      "requests_per_s": {
+        "max": 41155.49728039098,
+        "median": 40902.56521071519,
+        "min": 40633.184367563044,
+        "n": 5
+      },
+      "threads": 1
+    },
+    {
+      "name": "BM_ApiListIncidents/limit:50",
+      "real_ns": {
+        "max": 133198.1401747785,
+        "median": 129010.19308559054,
+        "min": 127396.96682669879,
+        "n": 5
+      },
+      "requests_per_s": {
+        "max": 7849.401266994113,
+        "median": 7751.158609630312,
+        "min": 7507.5452987593135,
+        "n": 5
+      },
+      "threads": 1
+    },
+    {
+      "name": "BM_ApiListIncidents/limit:500",
+      "real_ns": {
+        "max": 1397881.4921126915,
+        "median": 1354565.4660377365,
+        "min": 1313466.8276716883,
+        "n": 5
+      },
+      "requests_per_s": {
+        "max": 761.3378948073398,
+        "median": 738.2306335482378,
+        "min": 715.3571532362087,
+        "n": 5
+      },
+      "threads": 1
+    },
+    {
+      "name": "BM_ApiListIncidentsNoMatch",
+      "real_ns": {
+        "max": 142420.63321170237,
+        "median": 141338.28343769617,
+        "min": 139184.26066625217,
+        "n": 5
+      },
+      "requests_per_s": {
+        "max": 7184.580504050305,
+        "median": 7075.153562300036,
+        "min": 7021.379557647518,
+        "n": 5
+      },
+      "threads": 1
+    },
+    {
+      "name": "BM_ApiListIncidentsOpenOneNode",
+      "real_ns": {
+        "max": 145066.76629594827,
+        "median": 144797.88501628462,
+        "min": 143983.15344790547,
+        "n": 5
+      },
+      "requests_per_s": {
+        "max": 6945.069509191763,
+        "median": 6906.10783791129,
+        "min": 6893.306655152952,
+        "n": 5
+      },
+      "threads": 1
+    },
+    {
+      "name": "BM_ApiMetrics",
+      "real_ns": {
+        "max": 27829.85252688277,
+        "median": 27708.699788106795,
+        "min": 27462.790856493855,
+        "n": 5
+      },
+      "requests_per_s": {
+        "max": 36412.47423602967,
+        "median": 36089.292504984034,
+        "min": 35932.10851902342,
+        "n": 5
+      },
+      "threads": 1
+    },
+    {
+      "name": "BM_ApiBadRequest",
+      "real_ns": {
+        "max": 2378.7837086525988,
+        "median": 2360.608656254941,
+        "min": 2329.7733372101716,
+        "n": 5
+      },
+      "requests_per_s": {
+        "max": 429219.1543664888,
+        "median": 423614.5851411013,
+        "min": 420374.99095402757,
+        "n": 5
+      },
+      "threads": 1
+    },
+    {
+      "name": "BM_ApiAcknowledge/iterations:5000",
+      "real_ns": {
+        "max": 7728.191651403904,
+        "median": 7392.950169742107,
+        "min": 7306.5584525465965,
+        "n": 5
+      },
+      "requests_per_s": {
+        "max": 136842.5866609733,
+        "median": 135248.14409791707,
+        "min": 129381.58835306941,
+        "n": 5
+      },
+      "threads": 1
+    },
+    {
+      "name": "BM_ApiGetIncidentThreads/real_time/threads:1",
+      "real_ns": {
+        "max": 5094.810438416445,
+        "median": 4963.987477165306,
+        "min": 4957.91324843056,
+        "n": 5
+      },
+      "requests_per_s": {
+        "max": 201694.57954367338,
+        "median": 201447.2370549357,
+        "min": 196275.63439374522,
+        "n": 5
+      },
+      "threads": 1
+    },
+    {
+      "name": "BM_ApiGetIncidentThreads/real_time/threads:2",
+      "real_ns": {
+        "max": 6534.125141739685,
+        "median": 6455.945121361576,
+        "min": 6429.881034855699,
+        "n": 5
+      },
+      "requests_per_s": {
+        "max": 309674.25572908414,
+        "median": 307919.6071390341,
+        "min": 302162.97037556896,
+        "n": 5
+      },
+      "threads": 2
+    },
+    {
+      "name": "BM_ApiGetIncidentThreads/real_time/threads:4",
+      "real_ns": {
+        "max": 8513.178074868103,
+        "median": 8036.385611484264,
+        "min": 7967.3588008298775,
+        "n": 5
+      },
+      "requests_per_s": {
+        "max": 485962.08383354987,
+        "median": 480447.20132403536,
+        "min": 455408.9701136321,
+        "n": 5
+      },
+      "threads": 4
+    },
+    {
+      "name": "BM_ApiGetIncidentThreads/real_time/threads:8",
+      "real_ns": {
+        "max": 15162.524305717181,
+        "median": 14839.372260715654,
+        "min": 14620.927809658697,
+        "n": 5
+      },
+      "requests_per_s": {
+        "max": 532996.6459324711,
+        "median": 526814.185368015,
+        "min": 515126.16288062336,
+        "n": 5
+      },
+      "threads": 8
+    },
+    {
+      "name": "BM_ApiListIncidentsThreads/real_time/threads:1",
+      "real_ns": {
+        "max": 137707.02945199786,
+        "median": 133541.42105109824,
+        "min": 128450.62586800643,
+        "n": 5
+      },
+      "requests_per_s": {
+        "max": 7785.008349668633,
+        "median": 7488.193742024282,
+        "min": 7261.695134104362,
+        "n": 5
+      },
+      "threads": 1
+    },
+    {
+      "name": "BM_ApiListIncidentsThreads/real_time/threads:2",
+      "real_ns": {
+        "max": 156153.2013618925,
+        "median": 156003.67488749622,
+        "min": 155219.58815370325,
+        "n": 5
+      },
+      "requests_per_s": {
+        "max": 12871.597642330122,
+        "median": 12782.760409700644,
+        "min": 12733.084693140747,
+        "n": 5
+      },
+      "threads": 2
+    },
+    {
+      "name": "BM_ApiListIncidentsThreads/real_time/threads:4",
+      "real_ns": {
+        "max": 169593.61136621164,
+        "median": 166832.1076247192,
+        "min": 165985.5945811056,
+        "n": 5
+      },
+      "requests_per_s": {
+        "max": 23698.2906355543,
+        "median": 23587.088577430382,
+        "min": 23070.717084631957,
+        "n": 5
+      },
+      "threads": 4
+    },
+    {
+      "name": "BM_ApiListIncidentsThreads/real_time/threads:8",
+      "real_ns": {
+        "max": 185965.63999125472,
+        "median": 178882.92026598283,
+        "min": 174392.56242307072,
+        "n": 5
+      },
+      "requests_per_s": {
+        "max": 44673.25978868888,
+        "median": 42992.97396285426,
+        "min": 41725.2438284106,
+        "n": 5
+      },
+      "threads": 8
+    }
+  ],
+  "detection": [
+    {
+      "items_per_second": {
+        "max": 39899700.61812959,
+        "median": 39755586.52430571,
+        "min": 39714545.37925873,
+        "n": 5
+      },
+      "name": "BM_RollingWindowPush/60",
+      "real_ns": {
+        "max": 25.181360287819874,
+        "median": 25.15835346487964,
+        "min": 25.09450569315049,
+        "n": 5
+      }
+    },
+    {
+      "items_per_second": {
+        "max": 38352779.71474758,
+        "median": 38311418.24464746,
+        "min": 38271130.13635021,
+        "n": 5
+      },
+      "name": "BM_RollingWindowPush/256",
+      "real_ns": {
+        "max": 26.129376641855824,
+        "median": 26.105254502763348,
+        "min": 26.081135423395533,
+        "n": 5
+      }
+    },
+    {
+      "items_per_second": {
+        "max": 8461913.03300167,
+        "median": 8458552.454249855,
+        "min": 8442031.111155618,
+        "n": 5
+      },
+      "name": "BM_RollingWindowStats/60",
+      "real_ns": {
+        "max": 118.90155239931673,
+        "median": 118.2748896693734,
+        "min": 118.17659391716856,
+        "n": 5
+      }
+    },
+    {
+      "items_per_second": {
+        "max": 1915379.7951878565,
+        "median": 1913143.631242684,
+        "min": 1911275.5056154106,
+        "n": 5
+      },
+      "name": "BM_RollingWindowStats/256",
+      "real_ns": {
+        "max": 523.4828755244199,
+        "median": 522.9021080937574,
+        "min": 522.0892933005035,
+        "n": 5
+      }
+    },
+    {
+      "items_per_second": {
+        "max": 676218.9544682255,
+        "median": 675486.0452779604,
+        "min": 674585.1438591599,
+        "n": 5
+      },
+      "name": "BM_FeatureExtract",
+      "real_ns": {
+        "max": 1483.2414828274527,
+        "median": 1480.4209503284453,
+        "min": 1478.8132521071088,
+        "n": 5
+      }
+    },
+    {
+      "items_per_second": {
+        "max": 9893932.883052181,
+        "median": 9724809.932096556,
+        "min": 9662553.811239516,
+        "n": 5
+      },
+      "name": "BM_RuleEngineEvaluate",
+      "real_ns": {
+        "max": 103.74087899316044,
+        "median": 102.8444147558106,
+        "min": 101.10121784531935,
+        "n": 5
+      }
+    },
+    {
+      "items_per_second": {
+        "max": 114502.98313579938,
+        "median": 114314.89820775043,
+        "min": 114020.79115123996,
+        "n": 5
+      },
+      "name": "BM_LearnedScore/0 (knn)",
+      "real_ns": {
+        "max": 8778.81694822018,
+        "median": 8749.52887288284,
+        "min": 8733.38645472311,
+        "n": 5
+      }
+    },
+    {
+      "items_per_second": {
+        "max": 230864249.729989,
+        "median": 230401685.5666179,
+        "min": 230300870.53328112,
+        "n": 5
+      },
+      "name": "BM_LearnedScore/1 (perceptron)",
+      "real_ns": {
+        "max": 4.344829550690875,
+        "median": 4.340601876891173,
+        "min": 4.337297972970709,
+        "n": 5
+      }
+    },
+    {
+      "items_per_second": {
+        "max": 671275.5981069859,
+        "median": 665151.0960514427,
+        "min": 662020.905923347,
+        "n": 5
+      },
+      "name": "BM_ScenarioEndToEnd - per feature vector",
+      "real_ns": {
+        "max": 4079880.8464355636,
+        "median": 4059955.412358568,
+        "min": 4023060.19170591,
+        "n": 5
+      }
+    }
+  ],
+  "environment": {
+    "build_type": "Release",
+    "cgroup_cpu_max": "n/a",
+    "cmake": "cmake version 4.5.1",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "cpu_model": "Apple M5 Pro",
+    "cxx_flags_release": "-O3 -DNDEBUG",
+    "date_utc": "2026-11-29T21:09:53Z",
+    "git_commit": "5b554987b0e5a1e67e82824884ed0c186585312a",
+    "git_uncommitted_files": "7",
+    "google_benchmark": "v1.9.4 (eddb0241389718a23a42db6af5f0164b6e0139af)",
+    "http_duration_ms": 5000,
+    "http_repetitions": 3,
+    "http_warmup_ms": 1000,
+    "load_average_before": "10.45 3.91 2.66",
+    "logical_cpus": "15",
+    "mem_total_kib": "25165824",
+    "os": "macos",
+    "quick_mode": false,
+    "repetitions": 5,
+    "uname": "Darwin 25.6.0 arm64"
+  },
+  "errors": [],
+  "http": [
+    {
+      "config": "default",
+      "connections": 1,
+      "failed": 0,
+      "http_threads": 2,
+      "log_level": "info",
+      "p50_us": 24.2,
+      "p999_us": 91.3,
+      "p99_us": 35.7,
+      "path": "/healthz",
+      "requests_per_s": {
+        "max": 40970.0,
+        "median": 40764.8,
+        "min": 40494.6,
+        "n": 3
+      }
+    },
+    {
+      "config": "default",
+      "connections": 4,
+      "failed": 0,
+      "http_threads": 2,
+      "log_level": "info",
+      "p50_us": 35.7,
+      "p999_us": 107.5,
+      "p99_us": 66.9,
+      "path": "/healthz",
+      "requests_per_s": {
+        "max": 109374.6,
+        "median": 108446.8,
+        "min": 108366.4,
+        "n": 3
+      }
+    },
+    {
+      "config": "default",
+      "connections": 16,
+      "failed": 0,
+      "http_threads": 2,
+      "log_level": "info",
+      "p50_us": 98.5,
+      "p999_us": 247.4,
+      "p99_us": 157.9,
+      "path": "/healthz",
+      "requests_per_s": {
+        "max": 161070.0,
+        "median": 160749.4,
+        "min": 160694.6,
+        "n": 3
+      }
+    },
+    {
+      "config": "default",
+      "connections": 1,
+      "failed": 0,
+      "http_threads": 2,
+      "log_level": "info",
+      "p50_us": 35.3,
+      "p999_us": 115.6,
+      "p99_us": 52.2,
+      "path": "/api/v1/nodes",
+      "requests_per_s": {
+        "max": 28347.0,
+        "median": 27994.8,
+        "min": 27718.8,
+        "n": 3
+      }
+    },
+    {
+      "config": "default",
+      "connections": 4,
+      "failed": 0,
+      "http_threads": 2,
+      "log_level": "info",
+      "p50_us": 41.8,
+      "p999_us": 131.3,
+      "p99_us": 80.2,
+      "path": "/api/v1/nodes",
+      "requests_per_s": {
+        "max": 93115.4,
+        "median": 92581.0,
+        "min": 92155.8,
+        "n": 3
+      }
+    },
+    {
+      "config": "default",
+      "connections": 16,
+      "failed": 0,
+      "http_threads": 2,
+      "log_level": "info",
+      "p50_us": 125.4,
+      "p999_us": 405.9,
+      "p99_us": 272.9,
+      "path": "/api/v1/nodes",
+      "requests_per_s": {
+        "max": 110029.2,
+        "median": 109036.6,
+        "min": 108412.2,
+        "n": 3
+      }
+    },
+    {
+      "config": "default",
+      "connections": 1,
+      "failed": 0,
+      "http_threads": 2,
+      "log_level": "info",
+      "p50_us": 31.5,
+      "p999_us": 107.5,
+      "p99_us": 49.2,
+      "path": "/api/v1/incidents?limit=50",
+      "requests_per_s": {
+        "max": 30993.2,
+        "median": 30883.0,
+        "min": 30791.2,
+        "n": 3
+      }
+    },
+    {
+      "config": "default",
+      "connections": 4,
+      "failed": 0,
+      "http_threads": 2,
+      "log_level": "info",
+      "p50_us": 39.8,
+      "p999_us": 129.4,
+      "p99_us": 79.8,
+      "path": "/api/v1/incidents?limit=50",
+      "requests_per_s": {
+        "max": 98718.6,
+        "median": 97236.2,
+        "min": 97016.6,
+        "n": 3
+      }
+    },
+    {
+      "config": "default",
+      "connections": 16,
+      "failed": 0,
+      "http_threads": 2,
+      "log_level": "info",
+      "p50_us": 112.5,
+      "p999_us": 376.5,
+      "p99_us": 252.5,
+      "path": "/api/v1/incidents?limit=50",
+      "requests_per_s": {
+        "max": 120863.6,
+        "median": 120367.6,
+        "min": 119924.0,
+        "n": 3
+      }
+    },
+    {
+      "config": "http-threads-4",
+      "connections": 16,
+      "failed": 0,
+      "http_threads": 4,
+      "log_level": "info",
+      "p50_us": 110.4,
+      "p999_us": 227.8,
+      "p99_us": 168.4,
+      "path": "/healthz",
+      "requests_per_s": {
+        "max": 142017.4,
+        "median": 141867.2,
+        "min": 141230.0,
+        "n": 3
+      }
+    },
+    {
+      "config": "no-access-log",
+      "connections": 16,
+      "failed": 0,
+      "http_threads": 2,
+      "log_level": "warn",
+      "p50_us": 95.6,
+      "p999_us": 263.2,
+      "p99_us": 207.5,
+      "path": "/api/v1/nodes",
+      "requests_per_s": {
+        "max": 139895.4,
+        "median": 139065.0,
+        "min": 138837.6,
+        "n": 3
+      }
+    }
+  ],
+  "ingest": [
+    {
+      "config": "pipeline 1 producers x 1 consumers, capacity 1024",
+      "events_per_s": {
+        "max": 7310825.537556584,
+        "median": 7221587.547920348,
+        "min": 6772853.736323439,
+        "n": 5
+      },
+      "lat_p50_us": {
+        "max": 107.459,
+        "median": 106.5,
+        "min": 105.167,
+        "n": 5
+      },
+      "lat_p99_us": {
+        "max": 189.417,
+        "median": 134.584,
+        "min": 132.0,
+        "n": 5
+      },
+      "name": "BM_Pipeline/producers:1/consumers:1/capacity:1024/work:0/iterations:1/repeats:5/process_time/real_time",
+      "work": "0"
+    },
+    {
+      "config": "pipeline 1 producers x 1 consumers, capacity 1024",
+      "events_per_s": {
+        "max": 432889.8527299926,
+        "median": 432539.9282813327,
+        "min": 430396.424604761,
+        "n": 5
+      },
+      "lat_p50_us": {
+        "max": 1908.917,
+        "median": 1901.666,
+        "min": 1899.209,
+        "n": 5
+      },
+      "lat_p99_us": {
+        "max": 2536.125,
+        "median": 2473.667,
+        "min": 2470.167,
+        "n": 5
+      },
+      "name": "BM_Pipeline/producers:1/consumers:1/capacity:1024/work:4096/iterations:1/repeats:5/process_time/real_time",
+      "work": "4096"
+    },
+    {
+      "config": "pipeline 2 producers x 4 consumers, capacity 1024",
+      "events_per_s": {
+        "max": 3287300.6321942853,
+        "median": 3235279.207821414,
+        "min": 2864109.800074891,
+        "n": 5
+      },
+      "lat_p50_us": {
+        "max": 15.25,
+        "median": 14.25,
+        "min": 11.042,
+        "n": 5
+      },
+      "lat_p99_us": {
+        "max": 220.0,
+        "median": 163.625,
+        "min": 151.584,
+        "n": 5
+      },
+      "name": "BM_Pipeline/producers:2/consumers:4/capacity:1024/work:0/iterations:1/repeats:5/process_time/real_time",
+      "work": "0"
+    },
+    {
+      "config": "pipeline 2 producers x 4 consumers, capacity 1024",
+      "events_per_s": {
+        "max": 1569093.5639357332,
+        "median": 1554960.0615368888,
+        "min": 1529352.090049347,
+        "n": 5
+      },
+      "lat_p50_us": {
+        "max": 594.125,
+        "median": 591.583,
+        "min": 587.625,
+        "n": 5
+      },
+      "lat_p99_us": {
+        "max": 944.667,
+        "median": 826.458,
+        "min": 791.083,
+        "n": 5
+      },
+      "name": "BM_Pipeline/producers:2/consumers:4/capacity:1024/work:4096/iterations:1/repeats:5/process_time/real_time",
+      "work": "4096"
+    },
+    {
+      "config": "pipeline 4 producers x 8 consumers, capacity 1024",
+      "events_per_s": {
+        "max": 1624873.3434687362,
+        "median": 1498582.9013050504,
+        "min": 1450009.3867469083,
+        "n": 5
+      },
+      "lat_p50_us": {
+        "max": 19.125,
+        "median": 16.833,
+        "min": 16.5,
+        "n": 5
+      },
+      "lat_p99_us": {
+        "max": 195.416,
+        "median": 120.083,
+        "min": 107.833,
+        "n": 5
+      },
+      "name": "BM_Pipeline/producers:4/consumers:8/capacity:1024/work:0/iterations:1/repeats:5/process_time/real_time",
+      "work": "0"
+    },
+    {
+      "config": "pipeline 4 producers x 8 consumers, capacity 1024",
+      "events_per_s": {
+        "max": 2210716.679924342,
+        "median": 2193142.77964135,
+        "min": 2131982.6926044654,
+        "n": 5
+      },
+      "lat_p50_us": {
+        "max": 471.625,
+        "median": 459.833,
+        "min": 454.583,
+        "n": 5
+      },
+      "lat_p99_us": {
+        "max": 737.958,
+        "median": 691.875,
+        "min": 686.125,
+        "n": 5
+      },
+      "name": "BM_Pipeline/producers:4/consumers:8/capacity:1024/work:4096/iterations:1/repeats:5/process_time/real_time",
+      "work": "4096"
+    },
+    {
+      "config": "single-threaded baseline",
+      "events_per_s": {
+        "max": 11273808.932834698,
+        "median": 10589663.41961855,
+        "min": 10057651.1671095,
+        "n": 5
+      },
+      "lat_p50_us": {
+        "max": 0.083,
+        "median": 0.083,
+        "min": 0.083,
+        "n": 5
+      },
+      "lat_p99_us": {
+        "max": 0.125,
+        "median": 0.125,
+        "min": 0.084,
+        "n": 5
+      },
+      "name": "BM_SingleThreadedBaseline/work:0/iterations:1/repeats:5/process_time/real_time",
+      "work": "0"
+    },
+    {
+      "config": "single-threaded baseline",
+      "events_per_s": {
+        "max": 435190.4024022152,
+        "median": 434816.38579428795,
+        "min": 434296.4797917444,
+        "n": 5
+      },
+      "lat_p50_us": {
+        "max": 2.25,
+        "median": 2.25,
+        "min": 2.25,
+        "n": 5
+      },
+      "lat_p99_us": {
+        "max": 2.541,
+        "median": 2.459,
+        "min": 2.458,
+        "n": 5
+      },
+      "name": "BM_SingleThreadedBaseline/work:4096/iterations:1/repeats:5/process_time/real_time",
+      "work": "4096"
+    }
+  ]
+}
