@@ -161,7 +161,7 @@ the recorded Phase 6 runs.
 | 9.4 | Business-impact summary: user-impact seconds, the part with no alert, unserved writes, RTO / RPO compliance | ✅ measured | `results/phase-09/recovery/summary.md`, report §12 |
 | 9.5 | Byte-identical results on every build (recomputed from the committed datasets) | ✅ tested (Linux) | `cli.recovery_evaluation_reproduces` |
 | 9.6 | All presets pass with GCC and Clang on Linux; clang-tidy and clang-format clean | ✅ tested (Linux container): GCC and Clang, 4 presets each, 476/478 tests | `results/phase-09/{gcc,clang}/` |
-| 9.7 | Builds and tests on the owner's Mac; CI green | ✅ Mac (owner, AppleClang): debug 476/476 incl. `cli.recovery_evaluation_reproduces` (results byte-identical on macOS); lab integration tests skipped (no lab code changed). Pushed as `7bfbe3a` and `5b55498`. ⏳ CI result not yet recorded | `results/phase-09/macos/appleclang-debug.ctest.log` |
+| 9.7 | Builds and tests on the owner's Mac; CI green | ✅ Mac (owner, AppleClang): debug 476/476 incl. `cli.recovery_evaluation_reproduces` (results byte-identical on macOS); lab integration tests skipped (no lab code changed). Pushed as `7bfbe3a` and `5b55498`. CI run #15 on `5b55498` green (12m 35s); run #14 on `7bfbe3a` was cancelled after 2m 18s by the workflow's `cancel-in-progress` rule when #15 started, and `5b55498` contains all of `7bfbe3a` | `results/phase-09/macos/appleclang-debug.ctest.log`, GitHub Actions runs #14, #15 |
 | 9.8 | No AI authorship; no assistant commits; owner approval after independent review | ✅ approved by the owner on 2026-11-29 ("next") | `docs/PROGRESS.md` |
 
 ## Phase 10 — AI explanations and dashboard
@@ -184,7 +184,7 @@ only where a benchmark exposes something.
 | 11.3 | Throughput and latency for ingest and detection on the final code | ✅ measured (Linux container) | `ingest.json`, `detection.json` |
 | 11.4 | Any hardening change justified by a benchmark and kept only with a before/after gain | ✅ one experiment (metrics registry lock), no gain, reverted and reported | `results/phase-11/hardening/`, report §16.5 |
 | 11.5 | All presets pass with GCC and Clang on Linux; clang-format and clang-tidy clean on new code | ✅ tested (Linux container): GCC and Clang, 4 presets each (debug 477, release 481); clang-format clean; clang-tidy clean except `BENCHMARK_MAIN()` internals | `results/phase-11/{gcc,clang}/` |
-| 11.6 | Same benchmark pass on the owner's Mac; tests pass there; CI green | ✅ Mac (owner, Apple M5 Pro, AppleClang 21): debug 477/477, benchmark pass complete, 0 failed of 16.05M HTTP requests. ⏳ CI pending | `results/phase-11/macos/appleclang-debug.ctest.log`, `results/phase-11/benchmarks/macos-clang/` |
+| 11.6 | Same benchmark pass on the owner's Mac; tests pass there; CI green | ✅ Mac (owner, Apple M5 Pro, AppleClang 21): debug 477/477, benchmark pass complete, 0 failed of 16.05M HTTP requests. Pushed as `eed7cb2`; CI run #16 green (10m 10s) | `results/phase-11/macos/appleclang-debug.ctest.log`, `results/phase-11/benchmarks/macos-clang/`, GitHub Actions run #16 |
 | 11.7 | No AI authorship; no assistant commits; owner approval after independent review | ⏳ pending (owner) | `docs/PROGRESS.md` |
 
 ## Phase 12 — Portfolio, documentation and interview preparation

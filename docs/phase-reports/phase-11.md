@@ -277,7 +277,9 @@ Rows API-HTTP-TPUT, API-HTTP-LAT, API-INPROC, DET-COST and ING-TPUT (final) were
 `docs/resume/evidence-ledger.md`, all MEASURED (Linux container), none independently verified.
 
 ## 20. Git status and commit SHA
-Base `5b55498`, uncommitted. The owner commits.
+Base `5b55498`. The owner committed and pushed the change set as `eed7cb2`; CI run #16 on it is
+green (10m 10s), seen in the owner's GitHub Actions screenshot. This CI record is a follow-up
+commit.
 
 ## 21. Known bugs and limitations
 - One shared 4-vCPU container, one run of the script. The load generator and the server share

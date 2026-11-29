@@ -16,9 +16,9 @@ approves it after technical review.
 | 6 | Chaos engineering and dataset generation | Complete | Commit `da972e4`. Linux container: 4 presets × GCC/Clang pass (466/468 tests), sanitizers clean, integration 26/26; campaign 37 scenarios × 2 runs, 72/74 matched predictions, all invariants held. macOS (owner): debug 466/466, integration 26/26. CI green (run #13) |
 | 7 | ML training and native C++ inference | Dropped | Dropped by the owner on 2026-11-29 (software engineering focus, trimmed plan; ADR-0025) |
 | 8 | Custom digital twin | Dropped | Dropped by the owner on 2026-11-29 (trimmed plan, SWE focus; ADR-0026) |
-| 9 | Recovery evaluation and ranking | Complete | Trimmed plan: detection and recovery per fault type from the Phase 6 runs (`faulttwin-recovery`). Commits `7bfbe3a`, `5b55498`. Approved by the owner. Linux container: 4 presets × GCC/Clang pass (476/478). macOS (owner): debug 476/476. CI result not yet recorded |
+| 9 | Recovery evaluation and ranking | Complete | Trimmed plan: detection and recovery per fault type from the Phase 6 runs (`faulttwin-recovery`). Commits `7bfbe3a`, `5b55498`. Approved by the owner. Linux container: 4 presets × GCC/Clang pass (476/478). macOS (owner): debug 476/476. CI green (run #15; #14 cancelled, superseded by #15) |
 | 10 | AI explanations and dashboard | Dropped | Dropped by the owner on 2026-11-29, including the one-page incident summary (ADR-0026) |
-| 11 | Performance optimization and hardening | In review | Trimmed plan: one benchmark pass over ingest, detection, the API and faulttwind over HTTP (`scripts/run-final-benchmarks.sh`). Linux container and the owner's Mac (debug 477/477) measured. CI pending |
+| 11 | Performance optimization and hardening | In review | Trimmed plan: one benchmark pass over ingest, detection, the API and faulttwind over HTTP (`scripts/run-final-benchmarks.sh`). Commit `eed7cb2`. Linux container and the owner's Mac (debug 477/477) measured. CI green (run #16) |
 | 12 | Portfolio, documentation and interview preparation | Not started | |
 
 ## Phase log
@@ -39,7 +39,9 @@ approves it after technical review.
 - Mac (owner, 2026-11-29, Apple M5 Pro, AppleClang 21): debug 477/477; same benchmark pass,
   for example 109.0k requests/s on `/api/v1/nodes` at 16 connections (p99 0.27 ms), 0 failed of
   16.05M, and a 5.0× ingest speed-up at 4 × 8 for heavy work.
-- Not run yet: CI.
+- Owner pushed `eed7cb2`. CI run #16 green (10m 10s). CI run #15 on `5b55498` green (12m 35s);
+  run #14 on `7bfbe3a` was cancelled by `cancel-in-progress` when #15 started.
+- Waiting on: owner approval (11.7).
 - Report: `docs/phase-reports/phase-11.md`.
 
 ### 2026-11-29 — Plan trimmed; Phase 7 dropped; Phase 9 (recovery evaluation) submitted for review
