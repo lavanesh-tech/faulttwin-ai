@@ -165,3 +165,26 @@ MEASURED (owner-run, not independently verified):
 | DET-COST | 1.5 µs per feature vector (features + rules) | "Detection costs 1.5 µs per node per tick" |
 | ING-TPUT (final) | 5.04× (4×8) and 3.57× (2×4) over one thread for CPU-heavy events; 0.31× for near-zero work | "Built a bounded multi-producer pipeline with 5× the throughput of a single thread for CPU-heavy events (and measured where it is slower)" |
 | API-LOG-COST | access log costs 22% of `/api/v1/nodes` throughput (109.0k vs 139.1k) | template only |
+
+## Phase 12 — Resume claims and where each number comes from
+
+Re-checked on 2026-11-29 against the files at `19a5105`. A claim appears in
+[`resume-bullets.md`](resume-bullets.md) only if it has a row here.
+
+| Resume claim | Value | Source file and field | Environment | Status |
+|---|---|---|---|---|
+| Acknowledged writes lost | 0 of 83,533, 74/74 runs | `results/phase-06/datasets/index.csv`: sum of `acked`; `no_acknowledged_write_lost` = 1 in all 74 rows | Linux container lab, 1 campaign | MEASURED |
+| Chaos scenarios and runs | 37 scenarios, 74 runs, 72/74 matched predictions | `results/phase-06/datasets/campaign.json`: `scenario_files`, `runs`, `runs_matching_expected` | same | MEASURED |
+| Fault types, safety guards | 13 fault kinds, 11 guards | ADR-0023, `Phase6/EachGuardRefuses.*` tests | code | TESTED |
+| Recovery target met | RTO (60 s) 74/74; median 1.0 s, max 15.4 s after revert | `results/phase-09/recovery/summary.json`: `rto_met_runs`, `median_ttr_s` 0.996, `max_ttr_s` 15.427 | same | MEASURED |
+| Unalerted user impact | 445.0 of 739.0 s (60.2%) | `summary.json`: `undetected_impact_s` 445.047, `impact_s` 739.0 | same | MEASURED |
+| Client-side network faults never detected | 184.0 s impact, 0 impact runs detected | `results/phase-09/recovery/by-category.csv`: row `network` | same | MEASURED |
+| API throughput and latency | 109.0k req/s on `/api/v1/nodes`, p99 272.9 us (16 connections) | `results/phase-11/benchmarks/macos-clang/summary.md` section 4 | Owner's Mac, Apple M5 Pro, AppleClang 21 Release | MEASURED (owner-run) |
+| API failures | 0 failed of 16,050,143 | `macos-clang/http.jsonl`: sum of `ok` + `errors` + `non_200` over 33 runs; `errors` + `non_200` = 0 | same | MEASURED (owner-run) |
+| Ingest speed-up | 5.04x (2.19M vs 434.82k events/s, 4 x 8, work=4096); 0.31x at work=0 | `macos-clang/summary.md` section 1 | same | MEASURED (owner-run) |
+| Tests and sanitizers | 477 (481 in release) on GCC 13 and Clang 18, all 4 presets incl. ASan+UBSan and TSan; 477 AppleClang 21 debug | `results/phase-11/{gcc,clang}/*.log`, `results/phase-11/macos/appleclang-debug.ctest.log` | Linux container, owner's Mac | TESTED |
+| CI | run #16 on `eed7cb2` green | `docs/PROGRESS.md` | GitHub Actions | TESTED |
+| Code size | about 24,300 lines in `src/` + `include/`, about 8,900 in `tests/` | `git ls-files` of `.cpp`/`.hpp` piped to `wc -l` | `19a5105` | COUNTED |
+
+Not claimed anywhere: ML or prediction (Phase 7 dropped), downtime reduction (no recovery policy
+was compared), production use, independent verification.

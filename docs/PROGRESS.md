@@ -19,9 +19,21 @@ approves it after technical review.
 | 9 | Recovery evaluation and ranking | Complete | Trimmed plan: detection and recovery per fault type from the Phase 6 runs (`faulttwin-recovery`). Commits `7bfbe3a`, `5b55498`. Approved by the owner. Linux container: 4 presets × GCC/Clang pass (476/478). macOS (owner): debug 476/476. CI green (run #15; #14 cancelled, superseded by #15) |
 | 10 | AI explanations and dashboard | Dropped | Dropped by the owner on 2026-11-29, including the one-page incident summary (ADR-0026) |
 | 11 | Performance optimization and hardening | In review | Trimmed plan: one benchmark pass over ingest, detection, the API and faulttwind over HTTP (`scripts/run-final-benchmarks.sh`). Commit `eed7cb2`. Linux container and the owner's Mac (debug 477/477) measured. CI green (run #16) |
-| 12 | Portfolio, documentation and interview preparation | Not started | |
+| 12 | Portfolio, documentation and interview preparation | In review | Trimmed plan: `docs/project-walkthrough.md`, `docs/resume/resume-bullets.md`, `docs/resume/interview-prep.md`, evidence ledger Phase 12 section. Every resume number re-checked against the result files |
 
 ## Phase log
+
+### 2026-11-29 — Phase 12 submitted for review
+- Written: a plain-language walkthrough of Phases 0 to 11 (`docs/project-walkthrough.md`),
+  resume bullets (`docs/resume/resume-bullets.md`), interview prep
+  (`docs/resume/interview-prep.md`) and a Phase 12 section in the evidence ledger that maps every
+  resume number to its result file and field.
+- Re-checked: 0 of 83,533 acknowledged writes lost (index.csv), 74 runs and 72 matches
+  (campaign.json), 445.047 of 739.0 impact seconds unalerted and median recovery 0.996 s
+  (summary.json), 109.0k req/s and 0 failed of 16,050,143 (macos-clang), 477 tests in every
+  Phase 11 log.
+- No code changed.
+- Waiting on: owner approval of Phase 11 (11.7) and owner review of Phase 12.
 
 ### 2026-11-29 — Phase 9 approved; simulator and AI summary dropped; Phase 11 submitted for review
 - The owner approved Phase 9 ("next") and confirmed dropping Phase 8 (replay simulator) and the

@@ -1,76 +1,83 @@
-# FaultTwin AI
+# FaultTwin
 
-**AI-Powered Distributed Database Failure Prediction and Recovery Engine** — an experimental
-reliability-engineering platform, written primarily in C++20, that will collect PostgreSQL cluster
-telemetry, detect anomalies, predict developing failures, simulate recovery strategies on a custom
-discrete-event digital twin and recommend evidence-based actions. It is advisory: it does not
-execute destructive or production recovery actions.
+**A C++20 reliability and chaos-engineering platform for PostgreSQL.** It monitors a primary and
+two streaming replicas, detects failures with a rule engine, records incidents behind a REST API,
+and runs 37 real failure scenarios in a guarded lab to measure what users and the monitor
+actually experienced.
 
-> **Status: Phase 11 (final benchmark pass, trimmed plan) submitted for review. Phases 7 (ML), 8 (simulator) and 10 (AI summary and dashboard) were dropped by the owner.**
-> What exists today is the build system, the telemetry value model with validation, a
-> synthetic-data CLI, a bounded concurrent ingest pipeline, a Docker Compose PostgreSQL lab
-> (primary + 2 streaming replicas), a read-only PostgreSQL and host collector
-> (`faulttwin-monitor`), event-time rolling-window features, a rule-based anomaly detector with an
-> evaluation harness on synthetic scenarios (`faulttwin-detect`), the `faulttwind` daemon (monitor
-> loop, incidents stored in a separate PostgreSQL meta-db, a versioned HTTP API on Drogon,
-> Prometheus metrics, JSON logs), a guarded lab-only fault controller (`ft-faultctl`) with
-> Toxiproxy, a chaos runner (`faulttwin-chaos`) with 37 scenarios that produces labelled datasets, a recovery
-> evaluator (`faulttwin-recovery`) that measures detection and recovery per fault type, and tests, including integration tests against the lab. gRPC is
-> designed for but not built (ADR-0022). Measurements so far come from one cloud container and are not
-> independently reproduced; detection quality has been measured on synthetic data and on one chaos campaign in the lab. Everything
-> else is design. See [`docs/PROGRESS.md`](docs/PROGRESS.md).
+Built by one developer (Lavanesh) from design to benchmarks in 12 phases. Every number on this
+page comes from a result file committed in `results/`.
 
-## What works now
+## The problem
 
-- `faulttwin_telemetry` library: bounded `NodeId`, `NodeRole`, `RawTelemetrySample` →
-  `validate_sample()` → `TelemetrySample` (valid by construction), with explicit missing-vs-zero
-  replication lag and a stale-vs-invalid distinction.
-- `faulttwin-synth`: generates deterministic synthetic telemetry, injects known defects, validates
-  every sample and checks the validator against the injected ground truth.
-- `faulttwin_concurrency`: `BoundedQueue<T>`, a bounded MPMC queue with three overload policies
-  (block with timeout, reject newest, drop oldest), `std::stop_token` cancellation, close/drain,
-  batched pops and full accounting. Refused or evicted items are handed back, never destroyed.
-- `faulttwin_ingest`: `IngestPipeline` (producers call `submit()`, `std::jthread` consumers
-  validate, detect duplicates and out-of-order samples, apply policies and call a sink), graceful
-  shutdown with a drain deadline, and a single-threaded baseline doing identical work.
-- Tests (GoogleTest + CLI tests), clean under ASan+UBSan and TSan with GCC and Clang on Linux,
-  including multi-producer/multi-consumer stress tests.
-- `faulttwin_bench` (Release preset): Google Benchmark suite for Experiments 1 and 2.
-- Lab cluster (`compose.yaml`): PostgreSQL 17.12 primary + 2 asynchronous streaming replicas with
-  physical slots, a least-privilege read-only monitoring role, secrets in `.env`.
-- `faulttwin_collectors`: PostgreSQL collection (availability, role, connections, transaction
-  counters, probe and statement latency, WAL position, replication state, byte and time lag,
-  replay positions, slots), derived rates and topology, and Linux host resources. Every value
-  carries a quality (`ok`, `missing`, `stale`, `invalid`, `not_applicable`) with a reason.
-- `faulttwin-monitor` (needs libpq): collects from the lab and prints text or JSON lines;
-  `--detect` also runs the feature extractor and the rules on every cycle.
-- `faulttwin_features`: event-time rolling windows (fixed-capacity ring buffers, Welford mean and
-  variance with periodic exact re-seed), last/mean/stddev/min/max/rate/slope/missing-ratio/age per
-  metric, a versioned feature schema (`faulttwin.features.v1`, 90 columns, pinned fingerprint) and
-  adapters from collector snapshots and Phase 1 samples. Missing data is never turned into 0.
-- `faulttwin_detection`: rules with sustained violations, hysteresis, cooldown, multi-signal
-  (`all`/`any`, three-valued with missing data), severity and escalation, and stale-telemetry
-  detection; deterministic synthetic fault scenarios with ground truth; alert/episode scoring
-  (precision, recall, F1, false alerts per hour, detection latency) and per-rule tuning.
-- `faulttwin-detect`: tunes the rules on validation scenarios only, then evaluates them and a
-  naive-threshold baseline once on held-out test scenarios. Two learned comparison detectors, a
-  k-NN distance detector (unsupervised) and an averaged perceptron (supervised), train on the
-  first half of the validation seeds, pick their alert thresholds on the second half and are
-  evaluated on the same test splits (ADR-0018).
-- `faulttwin_storage`: incidents (one alert lifetime per rule and node, at most 3 events,
-  write-once acknowledgement), an `IncidentStore` interface with a bounded in-memory store and a
-  PostgreSQL store on a separate meta-db (single-statement writes, bind parameters only,
-  versioned migrations), and a recorder with a bounded, ordered retry queue for store outages
-  (ADR-0020).
-- `faulttwin_api`, `faulttwin_observability`, `faulttwin_core`: the HTTP API as a
-  transport-free service (routing, strict query and body validation, Bearer auth for writes,
-  one error format, request ids), a Prometheus metrics registry with bounded label sets, JSON-lines
-  logging with secret redaction, and a strict bounded JSON parser (ADR-0019, ADR-0021).
-- `faulttwind` (needs libpq and jsoncpp): runs the monitor loop against the lab (or a synthetic
-  scenario), records incidents, and serves `/api/v1`, `/healthz`, `/readyz` and `/metrics` on
-  Drogon. Loopback only unless `--allow-remote`; drains cleanly on SIGTERM.
+When a database cluster has trouble, a business needs two answers: did we lose customer data, and
+how long were customers affected before anyone was alerted? Most teams learn their monitoring
+blind spots during a real outage. FaultTwin measures them beforehand by breaking a lab cluster on
+purpose and comparing what the monitor saw with ground truth.
 
-## Build and test
+## Results at a glance
+
+| What was measured | Result |
+| --- | --- |
+| Data safety in 74 chaos runs (37 scenarios x 2) | **0 of 83,533** acknowledged writes lost |
+| Recovery | 74/74 runs inside the 60 s recovery target; median **1.0 s** after the fault was removed |
+| Monitoring blind spot | **60%** of user-impact seconds (445 of 739) had no alert yet; client-side network faults were never detected |
+| HTTP API (Apple M5 Pro, loopback) | **109.0k requests/s** on `/api/v1/nodes`, p99 0.27 ms, **0 failed of 16,050,143** |
+| Concurrent ingest | **5.0x** a single thread for CPU-heavy events (and slower for tiny events, reported too) |
+| Quality | **477 tests** on GCC, Clang and AppleClang; clean under ASan, UBSan and TSan; GitHub Actions CI |
+
+Measured on one three-node Docker lab; not production. Full context and caveats:
+[project walkthrough](docs/project-walkthrough.md), [verified results](docs/evaluation/verified-results.md),
+[limitations](docs/evaluation/limitations.md).
+
+## How it works
+
+```
+ load generator ──► Toxiproxy ──► PostgreSQL primary ──► replica 1, replica 2
+                        ▲                  │  (replication also through Toxiproxy)
+   ft-faultctl ─────────┘   (13 fault kinds, 11 safety guards, audit log, auto-revert)
+                                           │
+ faulttwin-monitor (read-only role, deadlines, quality per value)
+        │
+        ▼
+ bounded ingest pipeline ──► rolling-window features ──► rule engine
+        │
+        ▼
+ faulttwind: incidents in a separate PostgreSQL meta-db, REST API (/api/v1),
+             Prometheus metrics, JSON logs
+        │
+ faulttwin-chaos (scenarios, ground truth, labelled datasets) ──► faulttwin-recovery
+             (time to detect, time to recover, user-impact seconds, RTO, RPO)
+```
+
+## What I built
+
+- **Concurrency:** a bounded multi-producer, multi-consumer queue with three overload policies,
+  `std::jthread` and `stop_token` cancellation, and exact accounting so nothing is dropped
+  silently.
+- **PostgreSQL collector:** libpq wrapped in RAII, asynchronous queries with client and server
+  deadlines, a least-privilege read-only role, and a quality tag on every value.
+- **Detection:** event-time rolling windows, a versioned 90-feature schema, and rules with
+  sustain, hysteresis, cooldown and three-valued logic for missing data.
+- **Service:** `faulttwind` with a versioned REST API on Drogon, a PostgreSQL incident store with
+  migrations, an ordered retry queue for store outages, Prometheus metrics and JSON logs.
+- **Chaos lab:** a guarded fault controller, Toxiproxy on every network path, 37 scenario files,
+  and a runner that records monitored and ground-truth telemetry for every run.
+- **Evaluation and performance:** a recovery evaluator whose output is byte-identical on Linux and
+  macOS, Google Benchmark suites, and an in-tree HTTP load generator.
+- **Engineering practice:** CMake presets with sanitizers, clang-tidy, clang-format, GitHub
+  Actions, 26 architecture decision records, and a report for every phase.
+
+**Tech stack:** C++20, CMake, GoogleTest, Google Benchmark, PostgreSQL 17, libpq, Drogon, Docker
+Compose, Toxiproxy, Prometheus, Grafana, GitHub Actions, Linux and macOS.
+
+## Project status
+
+Phases 0 to 6, 9 and 11 are built and measured; Phase 12 (documentation) is in review. The
+original plan also had ML prediction, a digital-twin simulator and an AI summary dashboard; those
+were dropped on 2026-11-29 to focus on the systems work. Tracker: [`docs/PROGRESS.md`](docs/PROGRESS.md).
+
+## Build and test (details)
 
 Requirements: CMake ≥ 3.25, Ninja, GCC ≥ 13 or Clang ≥ 18, network access to github.com for the
 first configure (GoogleTest is fetched at a pinned commit). Sanitizer builds with Clang on Ubuntu
@@ -254,6 +261,7 @@ docs/                          Architecture, ADRs, evaluation plan, evidence led
 Directories for later modules are created only when those modules are implemented.
 
 ## Documentation
+- [Project walkthrough](docs/project-walkthrough.md), [full write-up](docs/faulttwin-full-writeup.md), [resume bullets](docs/resume/resume-bullets.md), [interview prep](docs/resume/interview-prep.md)
 - [Requirements and MVP boundaries](docs/architecture/requirements.md)
 - [Architecture (target design)](docs/architecture/overview.md)
 - [Acceptance criteria](docs/architecture/acceptance-criteria.md)
